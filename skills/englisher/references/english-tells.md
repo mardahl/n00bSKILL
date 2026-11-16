@@ -502,14 +502,14 @@ Reporting verbs are not stylistic synonyms. `states`, `reports`, `claims`, `esti
 > Experts point out that the vulnerability is critical. Microsoft states that a patch is available. Microsoft states that the patch should be installed within 14 days.
 
 **After, with only the text above:**
-> Experts point out that the vulnerability is critical. [Which experts?] Microsoft states that a patch is available and that it should be installed within 14 days.
+> Experts point out that the vulnerability is critical. [source?] Microsoft states that a patch is available and that it should be installed within 14 days.
 
 The vague claimant, `point out`, `states`, `should` and `14 days` all stayed. The two `states` sentences were merged, not rewritten as `Microsoft confirms` or `Microsoft recommends`, which would change the evidential relation.
 
 **After, with a supplementary source supplied:**
 > Supplementary source: *Microsoft's security advisory rates the vulnerability as critical with a CVSS score of 9.8.*
 >
-> Experts point out that the vulnerability is critical. [Which experts?] Microsoft's security advisory rates the vulnerability as critical with a CVSS score of 9.8. Microsoft states that a patch is available and that it should be installed within 14 days.
+> Experts point out that the vulnerability is critical. [source?] Microsoft's security advisory rates the vulnerability as critical with a CVSS score of 9.8. Microsoft states that a patch is available and that it should be installed within 14 days.
 
 The original claim and its vague claimant remain. The displayed source supplies the separate advisory sentence, `rates`, `critical` and `9.8`. Without that input, the added sentence would be fabrication.
 
