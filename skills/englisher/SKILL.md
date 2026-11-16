@@ -130,4 +130,4 @@ Generate the draft and run the complete scanner internally. Do not expose a draf
 
 **File mode.** When the user names a file, run the full rewrite process but write only the final text to the file. Change prose only. Keep code blocks, YAML metadata, data and link targets unchanged. Then give a short summary.
 
-**Embedded mode.** When another task uses this skill for a pull request, commit message or document, return only the final text. Embedded mode does not run LOCALIZE and adds no Localizations line.
+**Embedded mode.** When another task uses this skill for a pull request or commit message, return only the final text. Embedded mode does not run LOCALIZE and adds no Localizations line.

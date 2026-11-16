@@ -100,7 +100,7 @@ One instance in isolation is not a tell. Clusters are.
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape.
 
 **After:**
-> A distinctive feature of Somali cuisine is camel meat. Pasta is widely eaten in Somalia, a lasting result of Italian colonial influence.
+> A distinctive feature of Somali cuisine is camel meat. Pasta is widely used in Somali cuisine, a lasting result of Italian colonial influence.
 
 ### E8. Avoiding is and are (verb inflation)
 
@@ -178,7 +178,7 @@ Do not ban the repeated word. Fix the repeated sentence pattern. The remaining s
 > Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.
 
 **After:**
-> We have covered the Big Bang, the cosmic web, the birth and death of stars, and dark matter.
+> We have covered the singularity of the Big Bang, the cosmic web, the birth and death of stars, and dark matter.
 
 ### E13. Passives that hide a known actor
 
@@ -282,7 +282,7 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 > Information about her early life is not publicly available, suggesting she maintains a low profile. She likely grew up in a middle-class household, which shaped her later interest in education reform.
 
 **After:**
-> Her early life is not documented in the available sources.
+> Information about her early life is not publicly available.
 
 Never present a guess as a fact.
 
@@ -384,7 +384,7 @@ A casual phrase such as "one thing that bit me" can have the same problem. Remov
 
 Documentation and comments should describe the current behavior. Mention the previous version only in change logs, release notes, migration guides and other documents about change.
 
-**Task:** *Describe current behavior only.*
+**Task:** *Remove the history of the change; keep the performance reason.*
 
 **Before:**
 > This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance.
