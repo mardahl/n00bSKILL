@@ -1,10 +1,10 @@
-# English tells: E1–E37 with worked examples
+# English tells: E1–E38 with worked examples
 
 Load when auditing or editing English text, or when a scanner check needs a worked example.
 
 AI prose has *specific* tells. Generic dryness without those tells is just dry writing. Do not treat polish as proof.
 
-Every **After** below is derivable from its own **Before**: no new content and no change to attribution, modality, tense, aspect, actor, negation or quantifier scope. When an example removes a claim, a **Task:** line shows the user's request that authorizes it. Without such a request, EDIT keeps the claim.
+Every **After** below is derivable from its own **Before**: no new content and no change to attribution, reporting verb, modality, tense, aspect, stance words, actor, negation or quantifier scope. When an example removes a claim, a **Task:** line shows the user's request that authorizes it. Without such a request, EDIT keeps the claim.
 
 **Fix** lines are defaults for WRITE from a brief. In EDIT and source-bound WRITE, the hard rule in SKILL.md decides: preserve every source proposition and protected string, and apply a fix only when it changes no meaning. Where a fix asks for a concrete fact or a named source, use it only when the input supplies it; otherwise keep the source wording and bracket the gap.
 
@@ -488,6 +488,31 @@ A concrete moment followed by an abstract gloss on what it "says about" identity
 **After:**
 > He locked the shop door and walked home in the rain.
 
+### E38. Vague attribution and swapped reporting verbs
+
+AI writes `according to sources` and `experts point out` where a source could be named, then varies the reporting verb to avoid repetition. Credit concretely when the input supplies the source: `The Register reports`, `Microsoft states`, `according to a report from the National Audit Office`. See also E5.
+
+**Words to watch:** according to sources, experts point out, it is reported that, sources say; a reporting verb that changes from sentence to sentence for the same source
+
+Reporting verbs are not stylistic synonyms. `states`, `reports`, `claims`, `estimates`, `argues`, `confirms`, `suggests` and `warns` each carry a different evidential stance and a different level of commitment. `Microsoft states` is neutral; `Microsoft claims` signals doubt; `Microsoft confirms` implies an earlier report; `Microsoft estimates` marks a figure as approximate. Change the verb only when the source supports the new relation. Repeating `Microsoft states...` in several sentences is safer than reassigning the stance, and it is not a tell.
+
+**Fix:** Keep the claimant and the verb the source uses. Name a source only when the input supplies it; otherwise keep the vague attribution and mark `[source?]`.
+
+**Before:**
+> Experts point out that the vulnerability is critical. Microsoft states that a patch is available. Microsoft states that the patch should be installed within 14 days.
+
+**After, with only the text above:**
+> Experts point out that the vulnerability is critical. [Which experts?] Microsoft states that a patch is available and that it should be installed within 14 days.
+
+The vague claimant, `point out`, `states`, `should` and `14 days` all stayed. The two `states` sentences were merged, not rewritten as `Microsoft confirms` or `Microsoft recommends`, which would change the evidential relation.
+
+**After, with a supplementary source supplied:**
+> Supplementary source: *Microsoft's security advisory rates the vulnerability as critical with a CVSS score of 9.8.*
+>
+> Experts point out that the vulnerability is critical. [Which experts?] Microsoft's security advisory rates the vulnerability as critical with a CVSS score of 9.8. Microsoft states that a patch is available and that it should be installed within 14 days.
+
+The original claim and its vague claimant remain. The displayed source supplies the separate advisory sentence, `rates`, `critical` and `9.8`. Without that input, the added sentence would be fabrication.
+
 ## False positives: what not to flag
 
 A person may use some of these patterns. Do not treat any item below as proof by itself. The target is density and co-occurrence, not zero occurrences. Humans use all of these patterns occasionally. Flag clusters and repetition, not isolated instances. Always preserve the author's voice: rewrite toward the writer's register, never toward a neutral average.
@@ -508,6 +533,8 @@ A person may use some of these patterns. Do not treat any item below as proof by
 - **Real alternatives.** Keep options that a reader may consider in a design document, tutorial, or argument. Remove only an unlikely option the text dismisses and never uses again.
 - **Unsourced claims.** Most of the web is unsourced. Lack of citations doesn't prove anything.
 - **Correct, complex formatting.** Visual editors and templates produce clean output without any AI.
+- **Correct technical terminology.** Domain terms in IT, security, cloud, legal, medical and finance writing are precise and predictable by nature, so they can look flat to a detector and to the lists above. They are not AI tells. Do not replace an established term with a plainer paraphrase: `Conditional Access policy enforces MFA` is accurate, not robotic. Product and feature names keep their official spelling and casing. Repeating the same technical term is correct; swapping it for a synonym is E11. The tells are about register and rhythm, not terminology. Fix the flatness, keep the precision.
+- **Repeated reporting verbs.** `Microsoft states...` several times in a vendor summary is correct practice, not a tell. See E38.
 - **Secondhand text.** Do not rewrite watched phrases inside quotations, titles, proper names, or examples where the phrase is being discussed rather than used.
 
 When unsure, look for several patterns together. One em dash proves nothing. Several stock patterns in the same passage are stronger evidence.

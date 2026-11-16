@@ -4,17 +4,17 @@ description: Use when composing or editing any deliverable containing English pr
 license: CC-BY-SA-4.0
 compatibility: claude-code opencode
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Englisher
 
 ## Overview
 
-AI-written English carries stock AI patterns even when grammar is correct: inflated claims, sales language, vague sources, formulaic rhythm, chatbot artifacts. Fix the patterns, keep the writer's voice. Rewriting every dry or formal sentence as a tell is the most common over-correction and makes text worse.
+AI-written English carries stock AI patterns even when grammar is correct: inflated claims, sales language, vague sources, formulaic rhythm, chatbot artifacts. Fix the patterns, keep the writer's voice. Rewriting every dry or formal sentence as a tell is the most common over-correction and makes text worse. Correct technical terms are not tells either: keep established domain terms and official product names.
 
 Load reference files on demand:
-- `references/english-tells.md` — E1–E37 with worked examples, false positives, human details to keep. Load when auditing or editing English text, or when a scanner check needs a worked example.
+- `references/english-tells.md` — E1–E38 with worked examples, false positives, human details to keep. Load when auditing or editing English text, or when a scanner check needs a worked example.
 - `references/voice.md` — writer's-voice matching, WRITE-mode intake, pre-flight (sender, point first), register table, channel defaults, a worked WRITE example, checklist. Load when composing new English from a brief or matching a writing sample.
 - `references/typography.md` — typography and number-format table, including ranges and spelling variant. Load when the scanner flags dashes, quotes, numbers, dates, currency, spelling or punctuation consistency.
 - `references/localization.md` — LOCALIZE mode: adapt locale-bound content for readers in a given country. Load when the Modes table routes to LOCALIZE or the locale scan finds a marker.
@@ -23,7 +23,7 @@ Load reference files on demand:
 
 You may shorten dull parts, expand useful parts, and merge or split paragraphs. That is a rule about *how to present the available facts*, not a licence to produce new ones.
 
-- **EDIT:** every proposition and every relationship in output must appear in the source. Preserve facts, claims, attribution, modality, tense, aspect, negation, quantifiers, actors, addressees, obligations, permissions, commitments, numbers, dates, names, causes and objects of vague terms. Vague attribution stays vague; mark the gap `[source?]`.
+- **EDIT:** every proposition and every relationship in output must appear in the source. Preserve facts, claims, attribution, reporting verbs, modality, tense, aspect, stance words, negation, quantifiers, actors, addressees, obligations, permissions, commitments, numbers, dates, names, causes and objects of vague terms. Vague attribution stays vague; mark the gap `[source?]`.
 - **Source-bound WRITE:** material in another language plus "in English" uses WRITE's composition method, not its freedom to omit. Preserve every source proposition and protected string. Restructure prose; do not summarize, strengthen, weaken or reassign unless the user names the permitted transformation.
 - **WRITE:** use every fact the brief supplies. For missing facts, write `[X customers]`, `[date]`, `[product name]` and list placeholders at the end. A bracketed gap is correct output. Replacing a supplied figure with a placeholder or inventing a plausible number are both failures.
 - Three classes slip past the obvious check:
@@ -33,8 +33,9 @@ You may shorten dull parts, expand useful parts, and merge or split paragraphs. 
 - **Do not change modality, tense or aspect.** `may contribute to` may not become `contributes`. `will transform` may not become `transforms`. `rolls out next week` may not become `is live`. Remove a stacked hedge only when removed words are genuinely synonymous; if uncertain, leave it. Never remove the last qualification. In legal, contractual, SLA and operational text this is the most damaging edit in the file.
 - **Do not add or remove stance or focus.** In EDIT, preserve existing stance and focus words such as just, only, even, actually, of course, still, already. Do not insert them to meet a style target.
 - **Do not reassign who asserts a claim or who must act.** `It is recommended that the update be prioritized` is agentless. `We recommend you update` invents sender and obligation. In EDIT, activate a passive only when the source already names every role.
+- **Do not swap reporting verbs.** `states`, `reports`, `claims`, `estimates`, `argues`, `confirms`, `suggests` and `warns` carry different evidential stance and commitment; they are not synonyms. `Microsoft states` may not become `Microsoft confirms` or `Microsoft claims` for variety. Change the verb only when the source supports the new relation. Repeating `Microsoft states` is correct. Name a concrete source only when the input supplies it (E38).
 - **Do not widen quantifiers or flip negation scope.** `some customers` may not become `customers`. `certain regions` may not become `all regions`. `no known vulnerabilities` may not become `secure`. `a number of` → specific number only when source states it.
-- **Preserve attributed quotes and mandated wording.** In EDIT, verbatim. In source-bound translation, translate faithfully; preserve attribution, modality, scope and quotation status. A scare-quoted phrase like "set and forget" is not an attributed quote. For statutory, contractual or regulator-supplied wording, ask whether original is retained or a clearly labelled non-authoritative translation.
+- **Preserve attributed quotes and mandated wording.** In EDIT, verbatim. In source-bound translation, translate faithfully; preserve attribution, reporting verbs, modality, tense, aspect, scope and quotation status. A scare-quoted phrase like "set and forget" is not an attributed quote. For statutory, contractual or regulator-supplied wording, ask whether original is retained or a clearly labelled non-authoritative translation.
 - **Preserve functional strings exactly.** Code spans, variables, localization placeholders, commands, flags, URLs, IDs and product identifiers are mandated wording. Preserve characters and surrounding delimiters.
 - **Non-assertive metadata may expose a gap.** Bracketed questions and audit notes may describe the input or the edit; they may not supply an answer or assert an external fact.
 - **Deletion follows the same rule.** Never assume repeated wording is accidental. Delete only when user authorizes shortening and requested emphasis survives. Labels like `positioning`, `filler`, `sales language` and `generic` are not permission to delete source meaning. A tone request changes only the named stance, never facts, claims, promises, recommendations or commitments.
@@ -58,7 +59,7 @@ Sentence-by-sentence translation produces nearly every tell in `references/engli
 
 ## Pre-emit scanner
 
-Run before delivering, in every mode. Mechanical checks first, meaning checks second. Each item passes or fails; fix every failure before emitting. Pattern references (E1–E37) point to worked examples in `references/english-tells.md`.
+Run before delivering, in every mode. Mechanical checks first, meaning checks second. Each item passes or fails; fix every failure before emitting. Pattern references (E1–E38) point to worked examples in `references/english-tells.md`.
 
 **Mechanical**
 
@@ -77,9 +78,9 @@ Run before delivering, in every mode. Mechanical checks first, meaning checks se
 10. No filler phrases or stacked qualifiers (E23–E24). Never remove the last qualification.
 11. No generic positive ending or over-explaining abstract gloss (E25, E37).
 12. No answered-but-unraised objections and no rejected fake alternatives (E34–E35). Keep options that are real or attributed.
-13. Every number, name, date, quote and commitment traceable to input; modality, tense, aspect, quantifiers, negation scope, stance words and actors unchanged; vague attribution still vague or marked `[source?]`. Untraceable → replace with bracketed placeholder or delete.
+13. Every number, name, date, quote and commitment traceable to input; attribution and reporting verbs, modality, tense, aspect, quantifiers, negation scope, stance words and actors unchanged; vague attribution still vague or marked `[source?]`; a named source only when input supplies it (E5, E38). Untraceable → replace with bracketed placeholder or delete.
 14. Register row selected and held; no humor, personality or understatement in operational, status, SLA, legal, regulatory or security text. See `references/voice.md`.
-15. Calibration and not flattened. Density and co-occurrence are the target, not zero occurrences: flag clusters and repetition, not isolated instances. Polish, mixed register, single transition words, auto-curled quotes, lone em dashes, deliberate repetition are not tells by themselves. See the false-positives list in `references/english-tells.md`. EDIT: no sentence split and no long word swapped for a short one only to ease reading; length is not a tell. With a writer's sample: draft passes the dimmer check in `references/voice.md`. Persuasive text without a sample: not a run of even, mid-length sentences with the most obvious word in every slot.
+15. Calibration and not flattened. Density and co-occurrence are the target, not zero occurrences: flag clusters and repetition, not isolated instances. Polish, mixed register, correct technical terms, repeated reporting verbs, single transition words, auto-curled quotes, lone em dashes, deliberate repetition are not tells by themselves. See the false-positives list in `references/english-tells.md`. EDIT: no sentence split and no long word swapped for a short one only to ease reading; length is not a tell. With a writer's sample: draft passes the dimmer check in `references/voice.md`. Persuasive text without a sample: not a run of even, mid-length sentences with the most obvious word in every slot.
 
 ## EDIT mode: editing existing English text
 
@@ -87,7 +88,7 @@ Before rewriting, work out four things from the source. Infer only what the text
 
 1. **Register and audience.** A proposal for a £1m contract and a LinkedIn post get different treatment. Infer from genre and communicative situation. See `references/voice.md`.
 2. **Formality already in use.** Keep it. Do not switch a casual piece to formal mid-edit.
-3. **Meaning-bearing material.** Mark facts, claims, attribution, modality, tense, negation, quantifiers, actors, obligations and protected strings. Rewrite only if all meaning survives.
+3. **Meaning-bearing material.** Mark facts, claims, attribution, reporting verbs, modality, tense, aspect, stance words, negation, quantifiers, actors, obligations and protected strings. Rewrite only if all meaning survives.
 4. **Positioning and stance.** Tighten wording; delete a claim, promise or recommendation only when user explicitly authorizes content reduction. A tone request changes the named stance, not other propositions or commitments. List authorized deletions unless user requests text only.
 
 If the user provides a sample of their own writing, it takes priority over the style rules — match its habits. See `references/voice.md`.
