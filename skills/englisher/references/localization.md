@@ -91,7 +91,7 @@ Deliver:
 2. `**Localizations:**` one line per Adapt, Flag and Remove action, plus time-zone and unit conversions, saying what changed and why.
 3. The placeholder list from `SKILL.md`.
 
-The Localizations list is mandatory in every output format. When the user asks for text only, compress it to one line after the text, for example `Localized: USD price kept, EST converted to AEDT, Thanksgiving greeting removed.`
+The Localizations list is mandatory in every output format. When the user asks for text only, compress it to one line after the text, for example `Localized: $ price kept and currency flagged, EST converted to AEDT, Thanksgiving greeting removed.`
 
 ## Worked example
 
