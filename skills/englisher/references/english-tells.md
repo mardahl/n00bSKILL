@@ -2,7 +2,11 @@
 
 Load when auditing or editing English text, or when a scanner check needs a worked example.
 
-AI prose has *specific* tells. Generic dryness without those tells is just dry writing — do not treat polish as proof.
+AI prose has *specific* tells. Generic dryness without those tells is just dry writing. Do not treat polish as proof.
+
+Every **After** below is derivable from its own **Before**: no new content and no change to attribution, modality, tense, aspect, actor, negation or quantifier scope. When an example removes a claim, a **Task:** line shows the user's request that authorizes it. Without such a request, EDIT keeps the claim.
+
+**Fix** lines are defaults for WRITE from a brief. In EDIT and source-bound WRITE, the hard rule in SKILL.md decides: preserve every source proposition and protected string, and apply a fix only when it changes no meaning. Where a fix asks for a concrete fact or a named source, use it only when the input supplies it; otherwise keep the source wording and bracket the gap.
 
 ## Content tells
 
@@ -10,11 +14,13 @@ AI prose has *specific* tells. Generic dryness without those tells is just dry w
 
 **Words to watch:** stands/serves as, a testament/reminder to, vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, setting the stage for, marks/represents a shift, key turning point, evolving landscape, indelible mark
 
+**Task:** *Remove the unsupported significance claim.*
+
 **Before:**
 > The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain.
 
 **After:**
-> The Statistical Institute of Catalonia was established in 1989, part of a wider decentralization of administrative functions in Spain.
+> The Statistical Institute of Catalonia was officially established in 1989.
 
 ### E2. Name-dropping to prove importance
 
@@ -24,33 +30,37 @@ AI prose has *specific* tells. Generic dryness without those tells is just dry w
 > Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
 
 **After:**
-> Her views have been cited in The New York Times and the BBC.
+> Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu, and she has over 500,000 social media followers.
 
-Keep a citation when it explains what the person said and where. Do not invent context for a shorter version.
+The outlets and the follower count are facts; keep them. Only the "active social media presence" framing goes.
 
 ### E3. Shallow analysis with -ing phrases
 
 **Words to watch:** highlighting/underscoring/emphasizing..., ensuring..., reflecting/symbolizing..., contributing to..., showcasing...
 
+**Task:** *Remove the evaluative phrase; keep what the colors symbolize.*
+
 **Before:**
 > The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes.
 
 **After:**
-> The temple is painted blue, green, and gold, colors meant to evoke Texas bluebonnets and the Gulf of Mexico.
+> The temple is painted blue, green, and gold, colors that symbolize Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes.
 
 ### E4. Sales language and brochure puffery
 
 **Words to watch:** boasts a, vibrant, rich (figurative), profound, enhancing its, showcasing, exemplifies, commitment to, nestled, in the heart of, bustling hub, stands as a testament to, groundbreaking (figurative), renowned, breathtaking, must-visit, stunning
 
-**Fix:** Replace with grounded, unflattering specifics a real person would name when describing the place to a friend.
+**Fix:** Replace puffery with specifics the input supplies. In WRITE, if none are supplied, cut the adjective or write a bracketed gap such as [what is notable?].
 
 **Test:** If the paragraph could be pasted into a travel blog unchanged, rewrite it.
+
+**Task:** *Remove the travel-brochure language.*
 
 **Before:**
 > Nestled within the breathtaking region of Gonder in Ethiopia, Alamata Raya Kobo stands as a bustling hub with a rich cultural heritage and stunning natural beauty.
 
 **After:**
-> Alamata Raya Kobo is a town in the Gonder region of Ethiopia.
+> Alamata Raya Kobo is in the Gonder region of Ethiopia.
 
 ### E5. Vague sources
 
@@ -60,19 +70,21 @@ Keep a citation when it explains what the person said and where. Do not invent c
 > Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.
 
 **After:**
-> Researchers and conservationists study the Haolai River for its unusual characteristics.
+> The Haolai River interests researchers and conservationists because of its unique characteristics. Experts believe it plays a crucial role in the regional ecosystem. [Which experts?]
 
-Name a real source when the source text provides one. Otherwise remove the unsupported claim. Never invent a source.
+In EDIT, keep the claim and its vague attribution, and mark the gap. Name a source only when the input supplies one. Never invent a source.
 
 ### E6. Formulaic challenges and outlook sections
 
 **Words to watch:** Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook
 
+**Task:** *Cut the formulaic outlook sentence.*
+
 **Before:**
 > Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.
 
 **After:**
-> Korattur has recurring traffic congestion and water shortages.
+> Despite its industrial prosperity, Korattur has the traffic congestion and water scarcity typical of urban areas.
 
 ## Language tells
 
@@ -86,7 +98,7 @@ One instance in isolation is not a tell. Clusters are.
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape.
 
 **After:**
-> Somali cuisine also includes camel meat, which is considered a delicacy. Pasta dishes, introduced during Italian colonization, remain common, especially in the south.
+> A distinctive feature of Somali cuisine is camel meat. Pasta is widely eaten, a lasting result of Italian colonial influence.
 
 ### E8. Avoiding is and are (verb inflation)
 
@@ -98,7 +110,7 @@ One instance in isolation is not a tell. Clusters are.
 > Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
 
 **After:**
-> Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms totaling 3,000 square feet.
+> Gallery 825 is LAAA's exhibition space for contemporary art. It has four separate spaces and over 3,000 square feet.
 
 ### E9. Negative parallelism: not X but Y, and clipped negative endings
 
@@ -106,29 +118,35 @@ One instance in isolation is not a tell. Clusters are.
 
 **Fix:** Flag repeat use; state plainly what the thing is. Allow rarely, only at genuinely pivotal moments.
 
+**Task:** *Remove the negative parallelism.*
+
 **Before:**
 > It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
 
 **After:**
-> The heavy beat adds to the aggressive tone.
+> The beat riding under the vocals is part of the aggression and atmosphere. The song is a statement.
 
 **Before (tailing negation):**
 > The options come from the selected item, no guessing.
 
 **After:**
-> The options come from the selected item without forcing the user to guess.
+> The options come from the selected item, so there is no guessing.
+
+Do not insert a subject, actor or modality absent from the source. If the negation cannot be made grammatical without one, keep the wording and flag it.
 
 ### E10. Forced groups of three (mechanical rule-of-three)
 
 **Phrases to watch:** Near-every list forced into triads ("cold, quiet, and unforgiving"; "economically, socially, and culturally"; "innovation, inspiration, and industry insights").
 
-**Fix:** Vary list length and sentence rhythm; break up runs of three-part structures.
+**Fix:** In WRITE, vary list length. In EDIT, keep every supplied item; vary the structure only. Dropping items needs a task that authorizes shortening.
+
+**Task:** *Make the event description less formulaic; cut the promotional second sentence.*
 
 **Before:**
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
 
 **After:**
-> The event includes talks and panels. There's also time for informal networking between sessions.
+> The event has keynote sessions and panel discussions, plus networking opportunities.
 
 ### E11. Synonym cycling (elegant variation) and repeated sentence openings
 
@@ -140,7 +158,7 @@ Use one clear name for the same subject across sentences and paragraphs. AI intr
 > The protagonist faces many challenges. The main character must overcome obstacles. The central figure eventually triumphs. The hero returns home.
 
 **After:**
-> The protagonist faces many challenges but eventually triumphs and returns home.
+> The protagonist faces many challenges and must overcome obstacles, but eventually triumphs and returns home.
 
 **Before (repeated openings):**
 > She noted the door. She noted the lock on it. She filed both away.
@@ -152,25 +170,34 @@ Do not ban the repeated word. Fix the repeated sentence pattern. The remaining s
 
 ### E12. False from X to Y ranges
 
+**Task:** *Remove the false range.*
+
 **Before:**
 > Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.
 
 **After:**
-> The book covers the Big Bang, star formation, and current theories about dark matter.
+> We have covered the Big Bang, the cosmic web, the birth and death of stars, and dark matter.
 
-### E13. Passive voice and missing subjects
+### E13. Passives that hide a known actor
 
 **Before:**
-> No configuration file needed. The results are preserved automatically.
+> No configuration file needed. The results are preserved automatically by the sync service.
 
 **After:**
-> You do not need a configuration file. The system preserves the results automatically.
+> A configuration file is not needed. The sync service preserves the results automatically.
+
+A passive is not a tell by itself. In EDIT, make it active only when the source names every role. Never invent "you", "we" or "the system" as the actor.
 
 ## Style tells
 
 ### E14. Em and en dashes
 
-The final rewrite must not contain em dashes (—) or en dashes (–), unless the writer's own sample uses them — in that case match the sample's rate. Replace with a period, comma, colon, or parentheses, or rewrite the sentence. Also check spaced dashes (` — `) and double hyphens (` -- `).
+In the final text, do not use em dashes (—), spaced en dashes ( – ), double hyphens ( -- ) or spaced hyphens ( - ) as sentence dashes. Use a period, comma, colon or parentheses, or rewrite the sentence. Exception: a separate writing sample from the user that uses dashes; then match its rate and spacing. The EDIT source is the text under review, not a writing sample. Number and date ranges are not sentence dashes: see typography.md.
+
+**Correct dash use (never flag):**
+- Ranges, closed up: `pages 10–20`, `1914–18`. Not after `from` or `between`: `from 10 to 20`.
+- Connections between equal items: `Boston–Hartford route`, `mother–daughter relationship`.
+- Modifiers with an open compound: `post–World War II era`. A prefix on an already hyphenated compound keeps hyphens: `non-English-speaking`.
 
 **Before:**
 > The new policy — announced without warning — affects thousands of workers. The changes -- long overdue according to critics -- will take effect immediately.
@@ -184,7 +211,9 @@ The final rewrite must not contain em dashes (—) or en dashes (–), unless th
 > It blends **OKRs (Objectives and Key Results)**, **KPIs (Key Performance Indicators)**, and visual strategy tools such as the **Business Model Canvas (BMC)** and **Balanced Scorecard (BSC)**.
 
 **After:**
-> It blends OKRs, KPIs, and visual strategy tools like the Business Model Canvas and Balanced Scorecard.
+> It blends OKRs (Objectives and Key Results), KPIs (Key Performance Indicators), and visual strategy tools such as the Business Model Canvas (BMC) and Balanced Scorecard (BSC).
+
+Remove the bold, not the expansions.
 
 ### E16. Lists with bold mini-headings
 
@@ -194,7 +223,7 @@ The final rewrite must not contain em dashes (—) or en dashes (–), unless th
 > - **Security:** Security has been strengthened with end-to-end encryption.
 
 **After:**
-> The update improves the interface, speeds up load times through optimized algorithms, and adds end-to-end encryption.
+> The update significantly improves the user experience with a new interface, enhances performance through optimized algorithms, and strengthens security with end-to-end encryption.
 
 ### E17. Title case in headings
 
@@ -211,7 +240,11 @@ The final rewrite must not contain em dashes (—) or en dashes (–), unless th
 > 💡 **Key Insight:** Users prefer simplicity
 
 **After:**
-> The product launches in Q3. User research showed a preference for simplicity.
+> Launch phase: the product launches in Q3.
+>
+> Key insight: users prefer simplicity.
+
+Remove the emoji and bold; keep the labels and what each label governs.
 
 ### E19. Curly quotation marks (not a tell — see typography)
 
@@ -224,10 +257,10 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 **Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., let me know, here is a...
 
 **Before:**
-> Here is an overview of the French Revolution. I hope this helps! Let me know if you'd like me to expand on any section.
+> Here is an overview of the French Revolution. The revolution began in 1789 amid financial crisis and food shortages. I hope this helps! Let me know if you'd like me to expand on any section.
 
 **After:**
-> The French Revolution began in 1789 when financial crisis and food shortages led to widespread unrest.
+> The French Revolution began in 1789 amid financial crisis and food shortages.
 
 ### E21. Knowledge-limit disclaimers and gap-fill guesses
 
@@ -237,7 +270,9 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 > While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.
 
 **After:**
-> The company's founding date is not documented in the available sources. (Or cut the sentence. State a date only if a source provides one.)
+> The company's founding is not well documented. It appears to date from the 1990s.
+
+**Task:** *Remove the speculation about her background.*
 
 **Before (speculative gap-fill):**
 > Information about her early life is not publicly available, suggesting she maintains a low profile. She likely grew up in a middle-class household, which shaped her later interest in education reform.
@@ -248,6 +283,8 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 Never present a guess as a fact.
 
 ### E22. Overly agreeable openings
+
+**Task:** *Remove the flattery.*
 
 **Before:**
 > Great question! You're absolutely right that this is a complex topic. That's an excellent point about the economic factors.
@@ -277,9 +314,13 @@ Keep a qualifier only when the source supports it and the meaning needs it. Remo
 > It could potentially possibly be argued that the policy might have some effect on outcomes.
 
 **After:**
-> The policy may affect outcomes.
+> It could be argued that the policy might have some effect on outcomes.
+
+"potentially possibly" stacked on "could" adds nothing; "be argued", "might" and "some" each carry meaning and stay.
 
 ### E25. Generic positive endings
+
+**Task:** *Cut the generic ending.*
 
 **Before:**
 > The future looks bright for the company. Exciting times lie ahead as they continue their journey toward excellence. This represents a major step in the right direction.
@@ -301,7 +342,7 @@ Keep the hyphen before a noun (`a high-quality report`). Drop it after the noun 
 > The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
 
 **After:**
-> The question is whether teams can adapt. That mostly depends on whether the organization is ready to change its habits.
+> The question is whether teams can adapt, and what matters most is organizational readiness.
 
 ### E28. Announcing the next point
 
@@ -310,12 +351,14 @@ Keep the hyphen before a noun (`a high-quality report`). Drop it after the noun 
 A casual phrase such as "one thing that bit me" can have the same problem. Remove the announcement, not just its formal tone.
 
 **Before:**
-> Let's dive into how caching works in Next.js. Here's what you need to know.
+> Let's dive into how caching works in Next.js. Here's what you need to know. Next.js caches data at multiple layers, including request memoization, the data cache, and the router cache.
 
 **After:**
 > Next.js caches data at multiple layers, including request memoization, the data cache, and the router cache.
 
 ### E29. A heading repeated in the first sentence
+
+**Task:** *Remove the heading echo.*
 
 **Before:**
 > ## Performance
@@ -337,7 +380,7 @@ Documentation and comments should describe the current behavior. Mention the pre
 > This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance.
 
 **After:**
-> This function uses a hash map for O(1) lookups, avoiding the O(n²) cost of naive iteration.
+> This function avoids iterating through all items, which costs O(n²).
 
 ### E31. Forced punchlines and dramatic fragments
 
@@ -347,17 +390,21 @@ One short sentence can add emphasis. A row of short fragments feels forced.
 > Then AlphaEvolve arrived. It had no preference for symmetry. No aesthetic prior. No nostalgia for human taste. The old rules were gone.
 
 **After:**
-> AlphaEvolve changed the search because it did not favor symmetry or human-looking designs. That made some of the older assumptions less useful.
+> Then AlphaEvolve arrived, with no preference for symmetry, no aesthetic prior and no nostalgia for human taste. The old rules were gone.
 
 ### E32. Formulaic sayings
 
 **Words to watch:** X is the Y of Z, X becomes a trap, X is not a tool but a mirror, the language of, the currency of, the architecture of
 
+**Task:** *Replace the formulaic sayings with plain statements.*
+
 **Before:**
 > Symmetry is the language of trust. Efficiency becomes a trap when teams forget the human layer.
 
 **After:**
-> Symmetric layouts often feel more predictable to users. Teams can over-optimize workflows and miss how people actually use them.
+> Symmetry builds trust. Efficiency causes harm when teams forget the human layer.
+
+Use the plain claim the saying makes. If that claim is unclear, keep the wording and flag it.
 
 ### E33. Fake-candid openings
 
@@ -375,6 +422,8 @@ One short sentence can add emphasis. A row of short fragments feels forced.
 
 Watch for an unattributed statement about what the writer does not mean, especially when the topic appears nowhere else. A direct claim such as "the API is not thread-safe" is not this pattern.
 
+**Task:** *Remove the defensive asides.*
+
 **Before:**
 > This isn't mainly about prompt length, and I'm not arguing that documentation doesn't matter. You could categorize the problem another way, but the issue is whether the agent can use the instruction when it acts.
 
@@ -386,6 +435,8 @@ Remove only the unsupported defense. If it contains a real claim, state that cla
 ### E35. Rejecting fake alternatives
 
 **Phrases to watch:** A tempting option/approach would be, One might be tempted to, An obvious approach would be, You might think... but, It would be easy to just
+
+**Task:** *Remove the rejected alternative.*
 
 **Before:**
 > Session tokens are rotated every 24 hours. A tempting approach would be to rotate them by restarting the auth service on a cron job, but that would drop every active session. Rotation happens in place, and clients refresh transparently.
@@ -403,11 +454,13 @@ Abstract feelings or poetic conceits glued mechanically to inanimate nouns.
 
 **Fix:** Cut most metaphors. Keep only metaphors that reveal something concrete about scene or character.
 
+**Task:** *Cut the metaphors.*
+
 **Before:**
-> The city was breathing with innovation, wrapped in a vibrant tapestry of resilience and ambition.
+> After the factory closures, the city built new transit lines and attracted several software firms. It was breathing with innovation, wrapped in a vibrant tapestry of resilience and ambition.
 
 **After:**
-> The city built new transit lines and attracted several software firms after the factory closures.
+> After the factory closures, the city built new transit lines and attracted several software firms.
 
 ### E37. Over-explaining meaning (abstract gloss)
 
@@ -416,6 +469,8 @@ A concrete moment followed by an abstract gloss on what it "says about" identity
 **Words to watch:** speaks to, says something about, a reminder of our shared, reflection on the human condition, what it says about identity/memory, overall, ultimately, at the end of the day, in the final analysis
 
 **Fix:** End on the action, image, or dialogue. Delete the commentary and verify the passage still works without the abstract lesson.
+
+**Task:** *Delete the abstract gloss.*
 
 **Before:**
 > He locked the shop door and walked home in the rain. Ultimately, this quiet ritual speaks to the enduring resilience of the human condition and the universal search for belonging in an uncertain world.
@@ -435,7 +490,7 @@ A person may use some of these patterns. Do not treat any item below as proof by
 - **Letter-style opening or closing.** Salutations and sign-offs predate ChatGPT by centuries.
 - **Common transition words in isolation.** *Additionally*, *moreover*, *consequently* are AI-coded only when piled up. One *however* is not a tell.
 - **Curly quotes alone.** macOS, Word, Google Docs, and most CMSes auto-curl by default.
-- **Em dashes alone.** Many editors and journalists use them often. Evidence only when paired with formulaic sales-y rhythm.
+- **Em dashes alone.** Many editors and journalists use them. As detection evidence, a lone em dash proves nothing. In output, E14 still applies.
 - **One short sentence for emphasis.** Flag dramatic fragments only when several appear in a row.
 - **Deliberate repeated openings.** "She came. She saw. She conquered." builds rhythm on purpose. Change it only when the repetition adds nothing.
 - **"Honestly" or "look" mid-sentence.** Ordinary in casual writing. The tell is the standalone theatrical opener, not the word itself.
