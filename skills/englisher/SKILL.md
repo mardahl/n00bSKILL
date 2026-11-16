@@ -62,10 +62,10 @@ Run before delivering, in every mode. Mechanical checks first, meaning checks se
 
 **Mechanical**
 
-1. No sentence dashes (em dash, spaced en dash, ` -- `, spaced hyphen; E14). Ranges follow `references/typography.md`. Exception only for a separate writing sample.
+1. No sentence dashes (em dash, spaced en dash, ` -- `, spaced hyphen; E14). Ranges follow `references/typography.md`. Exception only for a separate writing sample or a stated house style.
 2. Quote style consistent (straight vs curly), apostrophe style matching, serial comma held, list punctuation consistent, number/unit notation held. See `references/typography.md`.
 3. Spelling variant matches the target locale and is held throughout; in Embedded mode, the source's variant. See `references/typography.md`.
-4. Locale scan: no format, institution, calendar, commerce or pragmatics marker that does not fit the target reader. Applies in every mode, including the model's own WRITE drafts, because models default to American conventions. See `references/localization.md`.
+4. Locale scan: no format, institution, calendar, commerce or pragmatics marker that does not fit the target reader. Applies in every mode, including the model's own WRITE drafts, because models default to American conventions. See `references/localization.md`. In Embedded mode, check against the source's own conventions.
 5. No bold mini-heading lists or gratuitous bold (E15–E16); sentence-case headings (E17); no decorative emoji (E18).
 6. No chatbot artifacts: greetings, closings, offers, knowledge-limit disclaimers, gap-fill guesses (E20–E22).
 
@@ -124,10 +124,10 @@ Default by length, not mode.
 | --- | --- |
 | Under roughly 200 words | Final text, placeholder list, any authorized deletion list, plus at most three other change bullets |
 | Over roughly 200 words | Final text, any actual audit findings, placeholder list and any authorized deletion list |
-| User says `just the text`, `text only`, `no commentary` | Final text only. Keep unresolved placeholders visible inline; do not add separate lists. |
+| User says `just the text`, `text only`, `no commentary` | Final text only. Keep unresolved placeholders visible inline; do not add separate lists. Exception: after LOCALIZE, add one "Localized: ..." line after the text (see references/localization.md). |
 
 Generate the draft and run the complete scanner internally. Do not expose a draft already known to contain unsupported or altered meaning. Always surface bracketed placeholders, in every format, including the short one. A placeholder the user does not see is the same failure as an invented number.
 
 **File mode.** When the user names a file, run the full rewrite process but write only the final text to the file. Change prose only. Keep code blocks, YAML metadata, data and link targets unchanged. Then give a short summary.
 
-**Embedded mode.** When another task uses this skill for a pull request, commit message or document, return only the final text.
+**Embedded mode.** When another task uses this skill for a pull request, commit message or document, return only the final text. Embedded mode does not run LOCALIZE and adds no Localizations line.

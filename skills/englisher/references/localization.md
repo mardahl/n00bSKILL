@@ -9,6 +9,8 @@ Active when:
 - Any input contains a marker from the scan below that does not fit the target. Then only those elements change; the rest follows its original mode.
 - The model's own WRITE draft contains such a marker.
 
+Not in Embedded mode.
+
 ## Target locale
 
 Supported targets: `en-US`, `en-GB`, `en-IE`, `en-CA`, `en-AU`, `en-NZ`, `en-IN`, `en-SG`, `en-ZA`, and `international` (locale-neutral). For other English locales, apply the same method and flag conventions you are unsure of.
@@ -44,7 +46,7 @@ Every action except a pure notation conversion goes on the Localizations list.
 | --- | --- | --- |
 | **Convert** | Value preserved; only notation changes, or a deterministic conversion with no outside data. | `11/28` → `28 November`; `1.000,50` → `1,000.50`; `kl. 15.00` or `15 Uhr` → `3 pm` or `15:00`; `68 °F` → `20 °C`; `5 miles` → `about 8 km` |
 | **Adapt** | A genuine local equivalent exists and the change alters no factual claim. | `ZIP code` → `postcode`; `cell phone` → `mobile`; `fall` → `autumn`; `reach out` → `contact us`; `ekskl. moms` or `zzgl. MwSt.` → `excl. VAT` |
-| **Flag** | Adapting would need a fact you do not have, or would change a factual, legal or commercial claim. | `$49` → `$49 [price in AUD?]`; `HIPAA compliant` → keep and flag `[US standard: relevant here?]`; `available in all 50 states` → `[available in which regions?]`; `week 7` → `week 7 [dates?]`; `SSN` → keep and flag `[local ID?]` |
+| **Flag** | Adapting would need a fact you do not have, or would change a factual, legal or commercial claim. | `$49` → `$49 [currency: USD or AUD?]`; `HIPAA compliant` → keep and flag `[US standard: relevant here?]`; `available in all 50 states` → `[available in which regions?]`; `week 7` → `week 7 [dates?]`; `SSN` → keep and flag `[local ID?]` |
 | **Remove** | The reference makes sense only to the source locale and carries no claim the reader needs. | `Happy Thanksgiving from the team!` for a UK reader → removed |
 
 Remove only decoration. If a foreign reference carries a claim, such as the reason for a closure, a date or a scope, keep it and add a short gloss if the reader needs one (the US holiday Thanksgiving); list it as Adapt.
@@ -74,7 +76,7 @@ Remove only decoration. If a foreign reference carries a claim, such as the reas
 | en-SG | British | DD/MM/YYYY | SGD `$` | Metric | A4 | GST included | Follow the sample |
 | en-ZA | British | Several orders in use: write the month as a word | ZAR `R`; decimal comma official, decimal point common | Metric | A4 | VAT included | Follow the sample |
 
-The last column applies only when the exception for a writing sample or house style allows sentence dashes (see E14); otherwise sentence dashes stay out.
+The last column applies only when the exception for a writing sample or a stated house style allows sentence dashes (see E14); otherwise sentence dashes stay out.
 
 When several countries use `$`, write the currency code (USD, CAD, AUD, NZD, SGD) unless the context already fixes it. Clock: keep the source's 12- or 24-hour system unless the target document holds the other; always name the time zone when readers span zones. Do not state tax rates or holiday dates; they change. Flag them.
 
@@ -100,7 +102,7 @@ The Localizations list is mandatory in every output format. When the user asks f
 >
 > Hi [name]
 >
-> All plans are 20% off in our [sale name for Australia?]. Prices start at USD 49 a month [price in AUD?] [incl. GST?].
+> All plans are 20% off in our [sale name for Australia?]. Prices start at $49 a month [currency: USD or AUD?] [incl. GST?].
 >
 > The offer ends on 29 November at 3:59 pm Sydney time (AEDT) [confirm target time zone].
 >
@@ -114,8 +116,8 @@ The Localizations list is mandatory in every output format. When the user asks f
 - `Fall Sale` flagged: late November is spring in Australia, and the sale name is the sender's decision.
 - `Free shipping in all 50 states` flagged: a US scope claim that says nothing about Australia.
 - Thanksgiving greeting removed: not observed in Australia.
-- `$49` kept as USD 49: no AUD price or exchange rate in the brief.
+- `$49` kept: the brief does not say whether it is USD or AUD, and gives no exchange rate.
 
-**Missing:** `[name]`, `[sale name for Australia?]`, `[price in AUD?]`, `[incl. GST?]`, `[confirm target time zone]`, `[Shipping terms for Australia?]`.
+**Missing:** `[name]`, `[sale name for Australia?]`, `[currency: USD or AUD?]`, `[incl. GST?]`, `[confirm target time zone]`, `[Shipping terms for Australia?]`.
 
 Not done, on purpose: no AUD price, no Australian shipping promise, no spring-themed sale name.

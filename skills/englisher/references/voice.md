@@ -10,7 +10,7 @@ If the user provides a sample of their own writing, analyze it before rewriting:
 2. Match those habits. Do not replace casual words with formal ones or remove deliberate quirks.
 3. If there is no sample, use the guidance below.
 
-A writing sample takes priority over the style rules in `references/english-tells.md`. If the sample uses sentence dashes, keep them at about the same rate and spacing. If the sample opens sentences with "And" or fragments for rhythm, keep that too. The tells list describes what AI produces by default; a real writer's deliberate habits are not tells.
+A writing sample takes priority over the style rules in `references/english-tells.md`. If the sample uses sentence dashes, keep them at about the same rate and spacing. Spacing when dashes are allowed: follow the sample; without a sample, the house style; without either, the target locale's column in localization.md. If the sample opens sentences with "And" or fragments for rhythm, keep that too. The tells list describes what AI produces by default; a real writer's deliberate habits are not tells.
 
 ### Dimmer check
 
@@ -60,7 +60,7 @@ Intake answers steer form. They are never written into the copy. Do not ask for 
 
 ## Pre-flight
 
-- **Sender.** `we` only when the brief names the writing organization as claimant; `I` only for a named individual; otherwise impersonal or `[sender]`. Never invent a sender or addressee to make a passive active.
+- **Sender.** `we` only when the brief speaks as or names the writing organization; `I` only for a named individual; otherwise impersonal or `[sender]`. Never invent a sender or addressee to make a passive active.
 - **Point first.** The point comes in the first or second sentence.
 - **Concrete beats adjectives.** Use supplied numbers and names instead of adjectives; otherwise `[number]`.
 
@@ -90,7 +90,7 @@ Brief-based WRITE defaults. They do not apply in source-bound modes.
 
 **Intake:** the brief names LinkedIn, so question 2 is answered. "For small businesses" describes the market, not necessarily the addressee, so questions 1, 3 and 4 stay open. Answers here: a company or team; get the reader to act; worldwide.
 
-**Pre-flight:** register marketing/social; sender `we` (the brief names the writing organization); target international English. The brief gives no product name, scope or requested action, so those stay bracketed.
+**Pre-flight:** register marketing/social; sender `we` (the brief speaks as `we`); target international English. The brief gives no product name, scope or requested action, so those stay bracketed.
 
 **Final version:**
 > We are launching [product name]: backup for small businesses. [What does it cover?]

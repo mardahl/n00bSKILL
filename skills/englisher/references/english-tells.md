@@ -26,6 +26,8 @@ Every **After** below is derivable from its own **Before**: no new content and n
 
 **Words to watch:** independent coverage, local/regional/national media outlets, written by a leading expert, active social media presence
 
+**Task:** *Remove the "active social media presence" framing.*
+
 **Before:**
 > Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.
 
@@ -44,7 +46,7 @@ The outlets and the follower count are facts; keep them. Only the "active social
 > The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes.
 
 **After:**
-> The temple is painted blue, green, and gold, colors that symbolize Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes.
+> The temple's colors, blue, green, and gold, symbolize Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes.
 
 ### E4. Sales language and brochure puffery
 
@@ -70,7 +72,7 @@ The outlets and the follower count are facts; keep them. Only the "active social
 > Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.
 
 **After:**
-> The Haolai River interests researchers and conservationists because of its unique characteristics. Experts believe it plays a crucial role in the regional ecosystem. [Which experts?]
+> The Haolai River interests researchers and conservationists because of its unique characteristics. Experts believe it plays a crucial role in the regional ecosystem. [source?]
 
 In EDIT, keep the claim and its vague attribution, and mark the gap. Name a source only when the input supplies one. Never invent a source.
 
@@ -98,7 +100,7 @@ One instance in isolation is not a tell. Clusters are.
 > Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape.
 
 **After:**
-> A distinctive feature of Somali cuisine is camel meat. Pasta is widely eaten, a lasting result of Italian colonial influence.
+> A distinctive feature of Somali cuisine is camel meat. Pasta is widely eaten in Somalia, a lasting result of Italian colonial influence.
 
 ### E8. Avoiding is and are (verb inflation)
 
@@ -124,7 +126,7 @@ One instance in isolation is not a tell. Clusters are.
 > It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.
 
 **After:**
-> The beat riding under the vocals is part of the aggression and atmosphere. The song is a statement.
+> It is about the beat riding under the vocals and also part of the aggression and atmosphere. It is a song and also a statement.
 
 **Before (tailing negation):**
 > The options come from the selected item, no guessing.
@@ -192,7 +194,7 @@ A passive is not a tell by itself. In EDIT, make it active only when the source 
 
 ### E14. Em and en dashes
 
-In the final text, do not use em dashes (—), spaced en dashes ( – ), double hyphens ( -- ) or spaced hyphens ( - ) as sentence dashes. Use a period, comma, colon or parentheses, or rewrite the sentence. Exception: a separate writing sample from the user that uses dashes; then match its rate and spacing. The EDIT source is the text under review, not a writing sample. Number and date ranges are not sentence dashes: see typography.md.
+In the final text, do not use em dashes (—), spaced en dashes ( – ), double hyphens ( -- ) or spaced hyphens ( - ) as sentence dashes. Use a period, comma, colon or parentheses, or rewrite the sentence. Exception: the user's writing sample or a stated house style that uses dashes; then match its rate and spacing. Spacing when dashes are allowed: follow the sample; without a sample, the house style; without either, the target locale's column in localization.md. The EDIT source is the text under review, not a writing sample. Number and date ranges are not sentence dashes: see typography.md.
 
 **Correct dash use (never flag):**
 - Ranges, closed up: `pages 10–20`, `1914–18`. Not after `from` or `between`: `from 10 to 20`.
@@ -223,7 +225,7 @@ Remove the bold, not the expansions.
 > - **Security:** Security has been strengthened with end-to-end encryption.
 
 **After:**
-> The update significantly improves the user experience with a new interface, enhances performance through optimized algorithms, and strengthens security with end-to-end encryption.
+> The user experience has been significantly improved with a new interface, performance has been enhanced through optimized algorithms, and security has been strengthened with end-to-end encryption.
 
 ### E17. Title case in headings
 
@@ -256,6 +258,8 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 
 **Words to watch:** I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., let me know, here is a...
 
+**Task:** *Remove the chatbot framing.*
+
 **Before:**
 > Here is an overview of the French Revolution. The revolution began in 1789 amid financial crisis and food shortages. I hope this helps! Let me know if you'd like me to expand on any section.
 
@@ -270,7 +274,7 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 > While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.
 
 **After:**
-> The company's founding is not well documented. It appears to date from the 1990s.
+> The company's founding is not well documented in readily available sources. It appears to date from the 1990s.
 
 **Task:** *Remove the speculation about her background.*
 
@@ -278,7 +282,7 @@ Curly quotes come from Word, macOS, Google Docs and most CMSes auto-curling huma
 > Information about her early life is not publicly available, suggesting she maintains a low profile. She likely grew up in a middle-class household, which shaped her later interest in education reform.
 
 **After:**
-> Her early life is not documented in the available sources. (Or omit the section.)
+> Her early life is not documented in the available sources.
 
 Never present a guess as a fact.
 
@@ -290,7 +294,7 @@ Never present a guess as a fact.
 > Great question! You're absolutely right that this is a complex topic. That's an excellent point about the economic factors.
 
 **After:**
-> The economic factors you mentioned are relevant here.
+> This is a complex topic. You raised a point about the economic factors.
 
 ## Filler and hedging tells
 
@@ -338,17 +342,21 @@ Keep the hyphen before a noun (`a high-quality report`). Drop it after the noun 
 
 **Phrases to watch:** The real question is, at its core, in reality, what really matters, fundamentally, the deeper issue
 
+**Task:** *Remove the deeper-truth framing.*
+
 **Before:**
 > The real question is whether teams can adapt. At its core, what really matters is organizational readiness.
 
 **After:**
-> The question is whether teams can adapt, and what matters most is organizational readiness.
+> The question is whether teams can adapt, and what matters is organizational readiness.
 
 ### E28. Announcing the next point
 
 **Phrases to watch:** Let's dive in, let's explore, here's what you need to know, now let's look at, without further ado, quick note
 
 A casual phrase such as "one thing that bit me" can have the same problem. Remove the announcement, not just its formal tone.
+
+**Task:** *Remove the announcements.*
 
 **Before:**
 > Let's dive into how caching works in Next.js. Here's what you need to know. Next.js caches data at multiple layers, including request memoization, the data cache, and the router cache.
@@ -376,11 +384,13 @@ A casual phrase such as "one thing that bit me" can have the same problem. Remov
 
 Documentation and comments should describe the current behavior. Mention the previous version only in change logs, release notes, migration guides and other documents about change.
 
+**Task:** *Describe current behavior only.*
+
 **Before:**
 > This function was added to replace the previous approach of iterating through all items, which caused O(n²) performance.
 
 **After:**
-> This function avoids iterating through all items, which costs O(n²).
+> This function does not iterate through all items, the approach that caused O(n²) performance.
 
 ### E31. Forced punchlines and dramatic fragments
 
@@ -396,13 +406,13 @@ One short sentence can add emphasis. A row of short fragments feels forced.
 
 **Words to watch:** X is the Y of Z, X becomes a trap, X is not a tool but a mirror, the language of, the currency of, the architecture of
 
-**Task:** *Replace the formulaic sayings with plain statements.*
+**Task:** *Replace the formulaic sayings with plain statements. The writer explains: symmetric layouts make users trust them; over-efficient processes fail when teams ignore how people actually work.*
 
 **Before:**
 > Symmetry is the language of trust. Efficiency becomes a trap when teams forget the human layer.
 
 **After:**
-> Symmetry builds trust. Efficiency causes harm when teams forget the human layer.
+> Symmetric layouts make users trust them. Over-efficient processes fail when teams ignore how people actually work.
 
 Use the plain claim the saying makes. If that claim is unclear, keep the wording and flag it.
 
@@ -428,7 +438,7 @@ Watch for an unattributed statement about what the writer does not mean, especia
 > This isn't mainly about prompt length, and I'm not arguing that documentation doesn't matter. You could categorize the problem another way, but the issue is whether the agent can use the instruction when it acts.
 
 **After:**
-> The issue is whether the agent can use the instruction when it acts.
+> The issue is not mainly prompt length; it is whether the agent can use the instruction when it acts.
 
 Remove only the unsupported defense. If it contains a real claim, state that claim directly. Keep an objection when the text names its source or answers it in full.
 
