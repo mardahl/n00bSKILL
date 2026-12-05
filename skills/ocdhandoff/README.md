@@ -31,7 +31,7 @@ Works on macOS and Windows.
 
   On Windows only `.exe` files count; `.cmd` and `.ps1` shims from an npm install are skipped. For such an install, set `OPENCODE_BIN` to the real executable.
 
-Tested on macOS with OpenCode v2.4.5 and Python 3.9.6. Windows test results for this version are pending.
+Tested with OpenCode v2.4.5 on macOS (Python 3.9.6, zsh) and on Windows 11 (Python 3.12.10, PowerShell 7.7.0, CLI found inside OpenCode Desktop, not on `PATH`). On Windows the system code page was UTF-8 (65001); a cp1252 code page was only simulated through Python's I/O settings.
 
 ## Install
 
@@ -149,7 +149,6 @@ The skill ID `ocdhandoff`, the plugin ID `ocdhandoff`, the metadata `{"handoff":
 - `scripts/opencode_server.py`: shared helper that finds the CLI and calls the OpenCode server
 - `plugin/index.js`: server part of the plugin (context watch and handoff offer)
 - `plugin/gui-experimental.cjs`: desktop part of the plugin (background tab)
-- `tests/acceptance.py`: acceptance checks for macOS and Windows; not installed
 - `LICENSE.txt`: licence terms and a ready-made credit line
 - `README.md`: this landing page
 
