@@ -1,0 +1,4 @@
+# ocdhandoff is copied from a clone into the OpenCode config folders. Keep LF
+# line endings on every platform, so installed files match the repository
+# byte for byte, including with Git for Windows' core.autocrlf=true.
+skills/ocdhandoff/** text eol=lf

@@ -6,15 +6,18 @@ the tokens the model processed on its latest step: input, cached input and
 output. That is the size the next model call starts from.
 
 Uses the session named by OPENCODE_SESSION_ID unless a session ID is given.
+Works on macOS and Windows.
 """
 
-import json
 import os
-import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import opencode_server  # noqa: E402  (shared helper next to this script)
 
 
 def main():
+    opencode_server.use_utf8_output()
     if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__)
         return
@@ -22,17 +25,10 @@ def main():
     if not session_id:
         sys.exit("No session ID: pass one as the first argument or set OPENCODE_SESSION_ID")
 
-    proc = subprocess.run(
-        ["opencode", "api", "get", f"/api/session/{session_id}/context"],
-        capture_output=True,
-        text=True,
-    )
-    if proc.returncode != 0:
-        sys.exit(f"opencode api failed: {proc.stderr.strip() or proc.stdout.strip()}")
-    try:
-        messages = json.loads(proc.stdout)["data"]
-    except (json.JSONDecodeError, KeyError):
-        sys.exit(f"Unexpected reply from opencode api: {proc.stdout[:300]}")
+    server = opencode_server.connect()
+    messages = server.get(f"/api/session/{opencode_server.quote(session_id)}/context")
+    if not isinstance(messages, list):
+        sys.exit(f"Unexpected reply from the OpenCode server: {str(messages)[:300]}")
 
     steps = [m["tokens"] for m in messages if m.get("type") == "assistant" and m.get("tokens")]
     if not steps:

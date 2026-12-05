@@ -22,7 +22,7 @@ Credit line:
 
 CODE: MIT
 
-Code in this skill (scripts/launch.py, scripts/context.py, plugin/index.js, plugin/gui-experimental.cjs and code blocks inside the Markdown files) is licensed under the MIT License below.
+Code in this skill (scripts/launch.py, scripts/context.py, scripts/opencode_server.py, tests/acceptance.py, plugin/index.js, plugin/gui-experimental.cjs and code blocks inside the Markdown files) is licensed under the MIT License below.
 
 MIT License
 

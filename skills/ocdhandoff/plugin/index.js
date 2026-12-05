@@ -21,6 +21,15 @@ const DEFAULT_THRESHOLD = 400_000
 const DEFAULT_STEP = 100_000
 const ENTRY_KEY = "handoff"
 
+// Windows paths are case-insensitive and accept both slash styles, so "c:/work"
+// and "C:\Work" name the same folder. Elsewhere the comparison stays exact.
+const samePath = (a, b) => {
+  if (a === b) return true
+  if (typeof process === "undefined" || process.platform !== "win32") return false
+  const norm = (p) => p.replace(/\//g, "\\").replace(/\\+$/, "").toLowerCase()
+  return norm(a) === norm(b)
+}
+
 const positive = (value, fallback) => (typeof value === "number" && Number.isFinite(value) && value > 0 ? value : fallback)
 
 const contextSize = (tokens) =>
@@ -74,7 +83,7 @@ export default {
 
     const handle = async (event) => {
       // Each location runs its own plugin instance; act only on this one's sessions.
-      if (here && event.location?.directory && event.location.directory !== here) return
+      if (here && event.location?.directory && !samePath(event.location.directory, here)) return
 
       const sessionID = event.data?.sessionID
       if (!sessionID) return
