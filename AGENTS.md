@@ -57,7 +57,7 @@ Every skill has its own semantic version. Repo-level files (`README.md`, `AGENTS
 
 ### When to bump
 
-- Bump when anything the agent loads changes: `SKILL.md` (body or frontmatter) or any file in `references/`, `reference/`, `scripts/` or `assets/`. Every file in those folders counts, including a `README.md` inside them.
+- Bump when anything the agent loads changes: `SKILL.md` (body or frontmatter) or any file in `references/`, `reference/`, `scripts/`, `assets/` or `plugin/` (a companion OpenCode plugin). Every file in those folders counts, including a `README.md` inside them.
 - Do not bump for a change to the skill's `README.md` alone, or for repo-level files.
 - Bump only the skills that changed. When one commit changes several skills, each one gets its own bump, changelog entry, package rebuild and tag.
 
