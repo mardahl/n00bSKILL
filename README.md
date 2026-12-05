@@ -11,6 +11,7 @@ Skills for AI agents. Most of them are about writing, in Danish and in English. 
 | [`danish-report-writer`](skills/danish-report-writer/) | Helps plan, draft, revise, and review reports that follow Danish conventions: the *problemformulering* (research question), the *synopsis*, sources and citations, report language, and front and back matter such as the title page, table of contents, and appendices. |
 | [`presentation-design`](skills/presentation-design/) | Helps with slide structure, storytelling, and visual hierarchy. It has extra guidance for Microsoft technical decks and a script that fetches official Microsoft and Azure icons. |
 | [`self-contained-output`](skills/self-contained-output/) | Removes leftover chat references from files that have to stand on their own, so scripts, READMEs, configs, and UI copy make sense to someone who never saw the conversation. |
+| [`ocdhandoff`](skills/ocdhandoff/) | Hands a long conversation off to a fresh OpenCode session instead of letting it be compacted. For OpenCode Desktop only; ships with a companion plugin that opens the new session as a background tab and asks the model to offer a handoff when the context grows large. |
 | [`pnp-powershell-expert`](skills/pnp-powershell-expert/) | Helps write and debug PnP.PowerShell scripts for SharePoint Online. It covers the traps that fail silently or give misleading errors: `ReadOnlyEnforced` fields, video thumbnails, playlist lists, `Invoke-PnPSPRestMethod`, subweb scope, SPFx deploys, and link rewriting. |
 
 ## Repo layout
@@ -18,6 +19,7 @@ Skills for AI agents. Most of them are about writing, in Danish and in English. 
 - `skills/<skill-name>/README.md`: what the skill is for and how to install it
 - `skills/<skill-name>/SKILL.md`: the source skill
 - `skills/<skill-name>/package/`: upload-ready `.skill` files, where a skill has one
+- `skills/<skill-name>/plugin/`: a companion OpenCode plugin, where a skill has one. Skill and plugin form one item and are installed together, each to its own folder; the skill's README gives the steps.
 
 ## Versioning
 
