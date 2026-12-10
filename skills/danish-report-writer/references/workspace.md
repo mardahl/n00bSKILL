@@ -15,7 +15,7 @@ Default `rapport/` inside the current working folder. The writer may choose anot
 | `fakta.md` | Facts register | Material reader (schema below) |
 | `kilder.md` | Source register | Material reader, then main agent |
 | `disposition.md` | Outline: sections, question each answers, fact IDs | Main agent |
-| `rapport.md` | Markdown master. All checks run on it | Section writers / main agent (coach mode: the writer only) |
+| `rapport.md` | Markdown master. All checks run on it | Section writers / main agent in `write` mode only; in `coach` and `audit` mode the writer only |
 | `tjek.md` | `## Statisk tjek` (script) and `## Faglig gennemgang` (reviewer) | Script / reviewer |
 
 Rules:
@@ -38,7 +38,7 @@ Rules:
 
 **Captions**: a line starting `Tabel N:` or `Figur N:` (N integer). Appendices: headings `## Bilag N` (any level ≥2) under a level-1 or level-2 heading `Bilag`.
 
-**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
+**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer` and `## Kendte huller`. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
 
 ### `brief.md` body
 
@@ -59,9 +59,9 @@ After the header block: `## Beslutninger`, `## Åbne huller`, `## Opgaver` (`- [
 1. `start`: run `python3 scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Check danisher (`danisher-handoff.md`). Look for an existing workspace.
 2. `interview` (`interview.md`) / `materiale` (material reader, then one gap round) / audit.
 3. `disposition`: build `disposition.md` from the profile (`profiles.md`) and the question. Writer approves.
-4. `udkast`: section by section. Each section writer gets only `brief.md`, its part of `disposition.md` and its fact entries. Coach mode: guidance only, no drafting.
+4. `udkast`: section by section. Each section writer gets only `brief.md`, its part of `disposition.md` and its fact entries. `coach` or `audit` mode: guidance only, no drafting.
 5. `tjek`: `python3 scripts/check_report.py <workspace>`; then fresh reviewer subagent for review rules (`rules.md`).
-6. Fix loop: fix, rerun 5. Stop when no blocking finding remains, or the writer accepts the rest as `## Kendte huller` in `status.md`. Run `--final` once before export (see `rules.md` for E05).
+6. Fix loop: fix (in `coach` or `audit` mode propose, the writer applies), rerun 5. Stop when no blocking finding remains, or the writer accepts the rest as `## Kendte huller` in `status.md`. Run `--final` once before export (see `rules.md` for E05).
 7. `sprog`: danisher or the basic pass in `readability.md` (`danisher-handoff.md`).
 8. `eksport` on request, then `færdig`.
 

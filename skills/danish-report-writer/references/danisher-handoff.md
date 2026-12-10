@@ -73,4 +73,4 @@ Give `danisher` `rapport.md` (or a copy) and these constraints, as text in your 
 After the pass:
 1. Run `python3 scripts/check_report.py <workspace>`. A new blocking finding means the polish broke something: restore the affected passage from the pre-polish copy.
 2. Update `status.md`: `danisher brugt, tag <x.y.z>` (or `ikke brugt`), `phase: sprog` done.
-3. Coach mode: `danisher` must not rewrite the writer's `rapport.md`. Comments only: in the chat and in a `## Sprogkommentarer` section in `tjek.md`; the writer applies them.
+3. `coach` or `audit` mode: `danisher` must not rewrite `rapport.md`. Comments only: in the chat and in a `## Sprogkommentarer` section in `tjek.md`; the writer applies them.

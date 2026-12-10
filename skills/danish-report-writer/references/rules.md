@@ -22,7 +22,7 @@ Modes come from `mode:` in `brief.md`: `write`, `coach`, `audit`. A missing or u
 | E05 | static | blocking at `--final` only | No `[MANGLER: …]` placeholders remain | advisory without `--final`; blocking with `--final` |
 | E06 | review | advisory | Each source's contribution is clear | all modes |
 | E07 | static | blocking | Only fact markers as HTML comments in `rapport.md` (any other `<!--` is a finding); no unclosed code fence. Code blocks are ignored | all modes |
-| L01 | review | blocking (workplace profiles) | Main answer in a summary at the start | only profiles `notat`, `beslutningsoplaeg`, `evalueringsrapport`, `statusrapport`, `analyserapport` |
+| L01 | review | blocking (workplace profiles) | Main answer in a summary at the start | only profiles under `Workplace and public-sector profiles` in `profiles.md` |
 | L02 | static | advisory | Abbreviation (2–6 capitals) defined at first use: a `(` in the same sentence. Allowed: EU, DK, FN, USA, OK, PDF | all modes |
 | L03 | review | advisory | Terms explained before use | all modes |
 | L04 | static | blocking | Every `Tabel N:` / `Figur N:` caption is mentioned in the preceding, same or next paragraph. Mentioned only elsewhere: advisory | all modes |
@@ -30,18 +30,18 @@ Modes come from `mode:` in `brief.md`: `write`, `coach`, `audit`. A missing or u
 | L06 | review | advisory | Each section answers one question; transitions lead to the next | all modes |
 | L07 | static | advisory | Cross-references (`se afsnit`, `jf. afsnit`, `se kapitel`, `se bilag`) are listed; the reviewer checks that none points forward to content the reader needs now | all modes |
 | L08 | static | blocking | Every `## Bilag N` appendix is mentioned as `bilag N` in body text outside the appendix section | all modes |
-| I01 | review | blocking | Coach mode: no report prose written by the agent in `rapport.md`. The reviewer reads the file-write log in `status.md` `## AI-hjælp` and flags any agent write to `rapport.md` | `mode: coach` only. Authorship of pasted text is not detected |
+| I01 | review | blocking | Coach and audit mode: no report prose written by the agent in `rapport.md`. The reviewer reads the file-write log in `status.md` `## AI-hjælp` and flags any agent write to `rapport.md` | `mode: coach` and `mode: audit`. Authorship of pasted text is not detected |
 | I02 | static | advisory | `ai_declaration: ja` in `brief.md` and `status.md` has no heading `AI-hjælp` | when `ai_declaration` is `ja` |
 
 ## Blocking list (for the hub)
 
 Static: `Q04`, `E01` and `E02` (write mode), `E03`, `E04`, `E05` (final), `E07`, `L04`, `L08`.
-Review: `Q01`, `Q02`, `Q03`, `L01` (workplace), `I01` (coach).
+Review: `Q01`, `Q02`, `Q03`, `L01` (workplace), `I01` (coach, audit).
 
 ## Fix loop
 
 1. Run the script; rewrite findings for the writer in plain Danish (rule ID only if asked).
 2. Run the reviewer; it writes `## Faglig gennemgang` with the same finding format and a fix per finding.
-3. Fix: for E01/E02 add or correct the fact entry or marker (never invent a fact); for E03 add or remove the source; for `[MANGLER: …]` ask for the missing evidence; for L04/L08 add the reference or remove the item.
+3. Fix: for E01/E02 add or correct the fact entry or marker (never invent a fact); for E03 add or remove the source; for `[MANGLER: …]` ask for the missing evidence; for L04/L08 add the reference or remove the item. In `coach` or `audit` mode, propose the fix to the writer; the writer applies it. Never edit `rapport.md`, `fakta.md` markers or prose yourself in those modes.
 4. Rerun both. Stop when no blocking finding remains.
 5. A blocking finding the writer chooses to keep: add a line to `## Kendte huller` in `status.md` with the rule ID and the writer's words, and say it in the final message. Never claim the report is clean.

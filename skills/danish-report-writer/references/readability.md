@@ -53,7 +53,7 @@ Do not make a first draft sound finished.
 
 ## Basic rapportsprog pass (when `danisher` is not used)
 
-Run on `rapport.md`; never change a fact marker, number, quote or `[@key]`.
+Run on `rapport.md`; never change a fact marker, number, quote or `[@key]`. In `coach` or `audit` mode the pass is comments-only: give the comments in the chat and in a `## Sprogkommentarer` section in `tjek.md`; do not edit `rapport.md`; the writer applies them.
 - Write for the `målgruppe` in `brief.md`, not for everyone.
 - Use `fagsprog` only when the reader can use it. Do not simplify the subject; simplify the language.
 - Prefer active wording where responsibility matters.
