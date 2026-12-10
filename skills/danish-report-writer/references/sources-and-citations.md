@@ -4,7 +4,7 @@ Load when: you classify material, fill `kilder.md`, write or audit citations, or
 
 ## What counts as a source
 
-- Google, image search, chatbots and other AI tools are discovery tools, not sources (rule `E04`, blocking). Never list them in `kilder.md`. Find the real document they pointed to and cite that. If an AI tool was used, record it as a tool in the AI-help log in `status.md` and mention it per local policy; do not put it in the kildefortegnelse as evidence.
+- Google, image search, chatbots and other AI tools are discovery tools, not sources (rule `E04`). Never list them in `kilder.md`. Find the real document they pointed to and cite that. AI tool use is noted in the text or in the AI declaration, never in `kilder.md`.
 - Known limit: `E04` matches tool names in the entry text. If a legitimate source's title mentions a chatbot (for example a report about ChatGPT), the finding appears; review it, and if the source is genuine, record it under `## Kendte huller` in `status.md` as accepted.
 - Every external claim, quote, graph, figure, dataset, interview, web page, PDF, broadcast or observation needs a traceable source.
 - Use exact digital locations (page URL or DOI), not vague homepage links.
@@ -21,7 +21,7 @@ The bibliography is evidence infrastructure: plan it while selecting sources, au
 - In text: `[@key]` or `[@key, s. 12]`; several: `[@a; @b]`.
 - Register: `kilder.md`, one line per source: `- [@key] <full reference>`. Key pattern `[A-Za-z0-9_-]+`, e.g. `dst2025`.
 - The master never holds rendered citations. On export render the style from `brief.md` `citation_style` and build the kildefortegnelse.
-- Audit mode with a report that has native citations (no `[@key]`): `E03` is only a heuristic; compare by hand and give advisory findings.
+- Audit mode with a report that has native citations (no `[@key]`): `E03` is only a heuristic; compare by hand and note differences for the writer.
 
 ## Style choice
 
@@ -57,4 +57,4 @@ Use local `formalia` first. If none are given, default to APA 7 for higher educa
 - Data set: author or owner, year, title, `[Datasæt]`, publisher, URL or table id, retrieval date. Example APA: `Danmarks Statistik. (2025). FOLK1A: Befolkningen [Datasæt]. https://…`
 - Internal company document: `Virksomhed. (2025). Titel [Internt dokument]. Version/dato. Placering.` State that it is not public. Do not cite a document the reader cannot reach unless the formalia allow it; attach it as an appendix if allowed (and reference the appendix).
 - Interview: `Efternavn, F. (2026, 4. marts). Interview med <rolle>. [Personlig kommunikation]`. Many styles keep personal communication out of the reference list and cite it in text only; follow the local rule. Consent and anonymisation: `method-and-data.md`.
-- AI tool: cite only as a tool, per local policy: name, version, date, purpose, e.g. `Brugt til feedback på disposition (Claude, 5. marts 2026).` Never as source for a fact.
+- AI tool: mention only as a tool, per local policy, in the text or the AI declaration: name, version, date, purpose, e.g. `Brugt til feedback på disposition (Claude, 5. marts 2026).` Never in `kilder.md`, never as source for a fact.

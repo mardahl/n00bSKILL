@@ -32,7 +32,7 @@ Repair recipe when a conclusion only summarises: (1) copy the question, (2) writ
 
 ## Summary first (workplace profiles)
 
-For `notat`, `beslutningsoplaeg`, `evalueringsrapport`, `statusrapport`, `analyserapport` (rule `L01`, blocking): start with a `Resumé` or `Sammenfatning` of at most one page that gives the answer, the reason, and what the reader must decide or do. A reader who stops after it must still have the main answer. Headings state the point (rule `L05`), e.g. `Salget faldt 8 % i marts`, not `Salgstal`. School profiles keep the order their formalia require.
+For the profiles under `Workplace and public-sector profiles` in `profiles.md` (rule `L01`): start with a `Resumé` or `Sammenfatning` of at most one page that gives the answer, the reason, and what the reader must decide or do. A reader who stops after it must still have the main answer. Headings state the point (rule `L05`), e.g. `Salget faldt 8 % i marts`, not `Salgstal`. School profiles keep the order their formalia require.
 
 ## Serviceafsnit
 
@@ -42,9 +42,9 @@ For `notat`, `beslutningsoplaeg`, `evalueringsrapport`, `statusrapport`, `analys
 
 Rules:
 - Draft `hovedafsnit` before `serviceafsnit`.
-- Every appendix is referenced from the main text (rule `L08`, blocking). Remove appendices that only show effort.
+- Every appendix is referenced from the main text (rule `L08`). Remove appendices that only show effort.
 - Match table-of-contents depth to report length.
-- Every table and figure has a caption (`Tabel N:` / `Figur N:`) and is mentioned in the text before or next to it (rule `L04`, blocking).
+- Every table and figure has a caption (`Tabel N:` / `Figur N:`) and is mentioned in the text before or next to it (rule `L04`).
 - Ask for local `retningslinjer`, rubric, template, page count, citation style and layout before you finalise.
 
 ## 9-part synopsis (planning only)

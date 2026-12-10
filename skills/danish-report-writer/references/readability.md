@@ -6,37 +6,37 @@ Test: a reader who knows the field but not the writer can read the report once, 
 
 ## L rules with examples
 
-Each rule: ID, type, level. Full table in `rules.md`.
+Type, level and mode effects of every rule are in `rules.md` only.
 
-**L01** review, blocking (workplace profiles): main answer in a summary at the start.
+**L01** (profiles marked workplace in `profiles.md`): main answer in a summary at the start.
 - Dårligt: Rapporten starter med baggrund og metode; anbefalingen står på side 9.
 - Godt: Side 1: `Resumé: Vi anbefaler leverandør B, fordi den er 12 % billigere og leverer hurtigere. Beslutning ønskes senest 1. marts.`
 
-**L02** static, advisory: define an abbreviation at first use.
+**L02** define an abbreviation at first use.
 - Dårligt: `Vi sender data til KMD i marts.`
 - Godt: `Vi sender data til KMD (Kommunedata) i marts.`
 
-**L03** review, advisory: explain a term before it is used.
+**L03** explain a term before it is used.
 - Dårligt: `Resultatet viser en høj churn. Churn er forklaret i bilag 2.`
 - Godt: `Churn, altså andelen kunder der forlader os, var høj.`
 
-**L04** static, blocking: every table and figure is referenced in the text, before it or next to it.
+**L04** every table and figure is referenced in the text, before it or next to it.
 - Dårligt: `Tabel 2: Salg pr. måned` står alene; teksten nævner den aldrig.
 - Godt: `Salget steg hver måned (se tabel 2).` og derefter `Tabel 2: Salg pr. måned`.
 
-**L05** review, advisory (workplace): headings state the point.
+**L05** (workplace profiles): headings state the point.
 - Dårligt: `## Økonomi`
 - Godt: `## Projektet overholder budgettet med 40.000 kr. til overs`
 
-**L06** review, advisory: each section answers one question; the end leads on to the next.
+**L06** each section answers one question; the end leads on to the next.
 - Dårligt: Afsnittet blander mål, budget og risici og slutter midt i en liste.
 - Godt: Afsnittet svarer kun på `Hvad koster det?` og slutter: `Næste afsnit viser, hvad det koster ikke at gøre noget.`
 
-**L07** static, advisory: no forward references to content the reader needs now. The script lists every cross-reference for review.
+**L07** no forward references to content the reader needs now. The script lists every cross-reference for review.
 - Dårligt: `Som forklaret i afsnit 6 er modellen vigtig; se afsnit 6 for resultatet.`
 - Godt: `Modellen forudsiger salget med 5 % usikkerhed; antagelserne står i metodeafsnittet foran.`
 
-**L08** static, blocking: every appendix is referenced from the main text.
+**L08** every appendix is referenced from the main text.
 - Dårligt: `## Bilag 3` findes, men teksten nævner kun bilag 1 og 2.
 - Godt: `Spørgeskemaet står i bilag 3.` i brødteksten, eller fjern bilag 3.
 

@@ -22,11 +22,11 @@ Ask exactly: `Skal jeg installere danisher automatisk? Den bruges til den sidste
 
 ## 3. Install steps (harness with shell and network)
 
-1. Find the latest released tag: `git ls-remote --tags https://github.com/mardahl/n00bSKILL 'danisher-v*'`. Strip `refs/tags/` and `^{}`. Pick the highest semantic version by comparing numbers (`danisher-v1.10.0` > `danisher-v1.9.0`). Use the latest, not a pinned version. No tag found: stop, go to section 5.
+1. Find the latest released tag: `git ls-remote --tags https://github.com/mardahl/n00bSKILL 'danisher-v*'`. Strip `refs/tags/` and `^{}`. Keep only tags matching exactly `danisher-vX.Y.Z` (digits only); skip suffixed tags such as `-rc1` or `-ms`. Pick the highest by comparing the numbers (`danisher-v1.10.0` > `danisher-v1.9.0`). Use the latest, not a pinned version. No tag found: stop, go to section 5.
 2. Fetch that tag only, into a new empty temporary folder outside the workspace: `git clone --depth 1 --branch <tag> https://github.com/mardahl/n00bSKILL <tmp>`.
-3. Build the target folder `<skills-folder>/danisher/` (paths in section 4). If it already exists, tell the writer and ask before replacing it.
+3. Build the target folder `<skills-folder>/danisher/` (paths in section 4). If it already exists, tell the writer and ask; only with the writer's yes, rename it to `danisher.bak-<YYYYMMDD>` first, then install.
 4. Copy ONLY these files from `<tmp>/skills/danisher/`: `SKILL.md`, `README.md`, `LICENSE.txt`, and `references/*.md`.
-5. Reject and skip: symlinks, dotfiles and dot-folders, `scripts/`, hooks, binaries, anything else. Check each source entry is a regular file before copying (`test -f` and not `test -L`).
+5. Reject and skip: symlinks, dotfiles and dot-folders, `scripts/`, hooks, binaries, anything else. Refuse any name starting with `.` or containing `..`. Check that `skills/danisher/` and `references/` are real directories (not symlinks) and each file is a regular file (`test -f` and not `test -L`) before copying.
 6. Verify: `SKILL.md` exists in the target and starts with `---` and `name: danisher`. Delete the temporary folder.
 7. Tell the writer in Danish, in one message: which tag (`danisher-v<x.y.z>`), which folder it went to, and that a restart of the program (or reload of skills) may be needed before it appears. Write the same in `status.md`.
 
@@ -34,7 +34,7 @@ If any step fails: say what failed, change nothing further, go to section 5.
 
 ## 4. User skill folders per harness
 
-Verified against the official docs on 2026-12-10. Use the first path unless the writer says otherwise.
+Verified against the official docs on 2026-12-10. Use the first path unless the writer says otherwise. If you do not know which program you run in, ask the writer which one they use before choosing a path.
 
 | Harness | User skill folder | Source |
 |---|---|---|
@@ -73,4 +73,4 @@ Give `danisher` `rapport.md` (or a copy) and these constraints, as text in your 
 After the pass:
 1. Run `python3 scripts/check_report.py <workspace>`. A new blocking finding means the polish broke something: restore the affected passage from the pre-polish copy.
 2. Update `status.md`: `danisher brugt, tag <x.y.z>` (or `ikke brugt`), `phase: sprog` done.
-3. Coach mode: `danisher` must not rewrite the writer's `rapport.md`. Offer it as comments the writer applies, or skip.
+3. Coach mode: `danisher` must not rewrite the writer's `rapport.md`. Comments only: in the chat and in a `## Sprogkommentarer` section in `tjek.md`; the writer applies them.
