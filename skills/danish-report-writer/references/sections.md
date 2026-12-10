@@ -4,6 +4,8 @@ Load when: you draft, outline or repair `indledning`, `analyse`, `konklusion`, `
 
 Local `formalia` always win. Section order and required headings come from `profiles.md` and `brief.md`.
 
+Never state a length or size limit for any section (resumé, indledning, analyse, etc.) in an outline, draft or reply unless `brief.md` or the chosen profile in `profiles.md` gives it. Otherwise write `tjek lokale formalia`.
+
 ## Problemformulering
 
 Narrowing path: `emne` → problem → affected reader → `problemformulering` → `afgrænsning`.

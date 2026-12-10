@@ -20,7 +20,7 @@ Existing report + the writer wants it rewritten: keep `mode: audit` until the wr
 
 - One message = one round. Number every question. Ask the whole frontier at once (section 3). Only exception: if the frontier has more than 6 questions, ask the 6 with highest priority and the rest next round. Priority order: context, AI-use, reader, purpose, report type, formalia, then `afsender` and everything else.
 - Every question has a recommended answer, worded so that "ja" accepts it. Make it concrete and drawn from what you know. Never ask an open blank question.
-- A recommended answer never invents formalia (length, page limit, deadline, subject, citation style) or facts. When nothing known supports a proposal, recommend: `du sender opgaveformuleringen eller skabelonen` or `du tjekker skolens/arbejdspladsens regler og fortæller mig dem`.
+- A recommended answer never invents formalia (length, page limit, section size, deadline, subject, citation style) or facts. Same for outlines and drafts: a section limit appears only if `brief.md` or the profile gives it; otherwise `tjek lokale formalia`. When nothing known supports a proposal, recommend: `du sender opgaveformuleringen eller skabelonen` or `du tjekker skolens/arbejdspladsens regler og fortæller mig dem`.
 - Education, round 1: also ask reader (`målgruppe`, e.g. underviser, censor) and deadline. Do not drop them because a profile has a default reader.
 - Danisher: when not yet recorded in `status.md` `## Beslutninger`, add the danisher line after the two closing lines. It is not numbered and not counted in the 6 (`danisher-handoff.md` section 2).
 - Count: state a number of questions in the intro only if it equals the numbered questions you list (danisher line excluded). Safer: no number.
