@@ -2,7 +2,7 @@ Load when: you run or read a check, brief the reviewer, fix findings, or must kn
 
 # Rules
 
-Static rules run in `scripts/check_report.py` (`python3 scripts/check_report.py <workspace> [--final]`). Review rules are run by a fresh reviewer subagent (`reviewer.md`). Finding format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
+Static rules run in `scripts/check_report.py` (`python3 scripts/check_report.py <workspace> [--final]`). Review rules are run by a fresh reviewer subagent (`reviewer.md`). Finding format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`. Reviewer findings (not script findings) may add a second indented line `  Fix: <Danish, one concrete step>`.
 
 Exit codes of the script: `0` no blocking finding, `1` blocking finding, `2` workspace error. It writes only `## Statisk tjek` in `tjek.md`.
 

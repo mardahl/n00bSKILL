@@ -30,7 +30,7 @@ Rules:
 
 **Fact marker** in `rapport.md`: `<!-- F12 -->` placed right after the claim; regex `<!--\s*F\d+\s*-->`. Any other HTML comment in `rapport.md` is a finding (E07). Derived numbers get their own fact entry whose `Kilde` column reads `beregnet: F3/F4`.
 
-**`fakta.md`**: header line `# Fakta`, then one Markdown table with columns `ID | Fakta | Værdi | Kilde | Placering`. ID pattern `F\d+`. Values from material are wrapped as `«…»` (untrusted-data delimiters).
+**`fakta.md`**: header line `# Fakta`, then one Markdown table with columns `ID | Fakta | Værdi | Kilde | Placering`. ID pattern `F\d+`. Every `Værdi` is wrapped as `«…»` (untrusted-data delimiters), including derived values.
 
 **`kilder.md`**: header `# Kilder`, one entry per line: `- [@key] <full reference>`. Key pattern `[A-Za-z0-9_-]+`.
 
@@ -38,7 +38,7 @@ Rules:
 
 **Captions**: a line starting `Tabel N:` or `Figur N:` (N integer). Appendices: headings `## Bilag N` (any level ≥2) under a level-1 or level-2 heading `Bilag`.
 
-**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer`. Accepted blocking findings go in `## Kendte huller` in `status.md`, not here. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
+**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer`. Accepted blocking findings go in `## Kendte huller` in `status.md`, not here. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`. Reviewer findings (not script findings) may add a second indented line `  Fix: <Danish, one concrete step>`.
 
 ### `brief.md` body
 
