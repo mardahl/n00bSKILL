@@ -38,7 +38,7 @@ Rules:
 
 **Captions**: a line starting `Tabel N:` or `Figur N:` (N integer). Appendices: headings `## Bilag N` (any level ≥2) under a level-1 or level-2 heading `Bilag`.
 
-**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer` and `## Kendte huller`. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
+**`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer`. Accepted blocking findings go in `## Kendte huller` in `status.md`, not here. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`.
 
 ### `brief.md` body
 
