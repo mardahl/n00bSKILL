@@ -371,6 +371,55 @@ class RuleE02Tests(unittest.TestCase):
         self.assertFalse(findings[0].blocking)
 
 
+class RuleE02FalsePositiveTests(unittest.TestCase):
+    def assert_clean(self, text):
+        self.assertEqual(cr.rule_e02(ws_of(text), False), [], text)
+
+    def test_e02_multiline_ordinals_after_text_line(self):
+        self.assert_clean("Intro:\n1. a\n2. b\n3) c\n")
+
+    def test_e02_bulleted_ordinal(self):
+        self.assert_clean("- 3. punkt\n* 4) punkt\n")
+
+    def test_e02_numeric_dates(self):
+        self.assert_clean("Mødet var 12.5.2026 og igen 12.05.26.\n")
+
+    def test_e02_times(self):
+        self.assert_clean("Start kl. 14.30 og slut kl. 14:30.\n")
+
+    def test_e02_abbreviated_months(self):
+        for m in ("jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"):
+            self.assert_clean(f"Den 7. {m}. var det.\n")
+            self.assert_clean(f"Den 7. {m} var det.\n")
+
+    def test_e02_year_ranges(self):
+        self.assert_clean("I skoleåret 2025/26 og perioden 2025-2026.\n")
+
+    def test_e02_standards_and_versions(self):
+        self.assert_clean("Standarden ISO 27001 og DS 484 samt EN 1090. Se version 2.1 og v2.1.\n")
+
+    def test_e02_still_flags_real_numbers(self):
+        findings = cr.rule_e02(ws_of("Tal: 1.234,5 og 12 % og 3,5 mio.\n"), False)
+        self.assertEqual(len(findings), 1)
+        for n in ("1.234,5", "12 %", "3,5"):
+            self.assertIn(n, findings[0].message)
+
+    def test_e02_blocking_only_with_explicit_write_mode(self):
+        text = "Tal 1.234,5 her.\n"
+        for brief in ({}, {"mode": "ukendt"}):
+            f = cr.rule_e02(ws_of(text, brief=brief), False)
+            self.assertEqual(len(f), 1)
+            self.assertFalse(f[0].blocking)
+        self.assertTrue(cr.rule_e02(ws_of(text, brief={"mode": "write"}), False)[0].blocking)
+
+    def test_e01_unknown_marker_advisory_without_explicit_write(self):
+        for brief in ({}, {"mode": "ukendt"}):
+            f = cr.rule_e01(ws_of("T <!-- F9 -->\n", brief=brief, fakta={}), False)
+            self.assertEqual(len(f), 1)
+            self.assertFalse(f[0].blocking)
+        self.assertTrue(cr.rule_e01(ws_of("T <!-- F9 -->\n", fakta={}), False)[0].blocking)
+
+
 class RuleE03E04E05Tests(unittest.TestCase):
     def test_e03_unknown_key_blocks(self):
         findings = cr.rule_e03(ws_of("Tekst [@ukendt].\n", kilder={"a": "x"}), False)

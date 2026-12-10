@@ -256,13 +256,21 @@ CITE_KEY_RE = re.compile(r"@([A-Za-z0-9_-]+)")
 NUMBER_RE = re.compile(
     r"(?<!\w)(?<!\d[.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:(\s?%))?(?!\w)"
 )
-MONTHS = "januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december"
+MONTHS = (
+    "januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december"
+    "|jan|feb|mar|apr|jun|jul|aug|sept|sep|okt|nov|dec"
+)
 E02_EXCLUDE_RES = [
+    re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})\b"),
+    re.compile(r"\bkl\.?\s*\d{1,2}[.:]\d{2}\b", re.IGNORECASE),
+    re.compile(r"\b(?:19|20)\d\d\s*[/–-]\s*(?:(?:19|20)\d\d|\d\d)\b"),
+    re.compile(r"\b(?:ISO|DS|EN)\s*\d+(?:[:-]\d+)*\b"),
+    re.compile(r"\b(?:version\s+|v)\d+(?:\.\d+)*\b", re.IGNORECASE),
     re.compile(r"\b(?:bilag|tabel|figur)\s+\d+", re.IGNORECASE),
     re.compile(r"\bs\.\s*\d+(?:\s*[-–]\s*\d+)?", re.IGNORECASE),
     re.compile(r"\b(?:afsnit|kapitel|sektion)\s+\d+(?:\.\d+)*", re.IGNORECASE),
-    re.compile(r"\b\d{1,2}\.\s*(?:" + MONTHS + r")\b", re.IGNORECASE),
-    re.compile(r"^\s*\d[.)](?=\s)"),
+    re.compile(r"\b\d{1,2}\.\s*(?:" + MONTHS + r")\b\.?", re.IGNORECASE),
+    re.compile(r"^\s*(?:[-*+]\s+)?\d{1,2}[.)](?=\s)", re.MULTILINE),
 ]
 YEAR_RE = re.compile(r"(?:19|20)\d\d")
 BAD_SOURCE_RE = re.compile(
@@ -342,7 +350,7 @@ def rule_q04(ws: Workspace, final: bool) -> List[Finding]:
 
 
 def rule_e01(ws: Workspace, final: bool) -> List[Finding]:
-    advisory = _mode(ws) in ("coach", "audit")
+    advisory = _mode(ws) != "write"
     if ws.fakta is None:
         blocking = _mode(ws) == "write"
         return [Finding("E01", blocking, "fakta.md", "fakta.md mangler. Faktamarkører kan ikke tjekkes.")]
@@ -373,7 +381,7 @@ def _numbers_in(text: str) -> List[str]:
 
 
 def rule_e02(ws: Workspace, final: bool) -> List[Finding]:
-    advisory = _mode(ws) in ("coach", "audit") or ws.fakta is None
+    advisory = _mode(ws) != "write" or ws.fakta is None
     stripped = strip_code(ws.rapport)
     findings: List[Finding] = []
     for block in _blocks(stripped, split_rows=True):
