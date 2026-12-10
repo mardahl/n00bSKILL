@@ -28,7 +28,7 @@ Modes come from `mode:` in `brief.md`: `write`, `coach`, `audit`. A missing or u
 | L04 | static | blocking | Every `Tabel N:` / `Figur N:` caption is mentioned in the preceding, same or next paragraph. Mentioned only elsewhere: advisory | all modes |
 | L05 | review | advisory | Headings state the point (workplace profiles) | workplace profiles only |
 | L06 | review | advisory | Each section answers one question; transitions lead to the next | all modes |
-| L07 | static | advisory | Cross-references (`se afsnit`, `jf. afsnit`, `se kapitel`, `se bilag`) are listed; the reviewer checks that none points forward to content the reader needs now | all modes |
+| L07 | static + review | advisory | Cross-references (`se afsnit`, `jf. afsnit`, `se kapitel`, `se bilag`) are listed; the reviewer checks that none points forward to content the reader needs now | all modes |
 | L08 | static | blocking | Every `## Bilag N` appendix is mentioned as `bilag N` in body text outside the appendix section | all modes |
 | I01 | review | blocking | Coach and audit mode: no report prose written by the agent in `rapport.md`. The reviewer reads the file-write log in `status.md` `## AI-hjælp` and flags any agent write to `rapport.md` | `mode: coach` and `mode: audit`. Authorship of pasted text is not detected |
 | I02 | static | advisory | `ai_declaration: ja` in `brief.md` and `status.md` has no heading `AI-hjælp` | when `ai_declaration` is `ja` |
