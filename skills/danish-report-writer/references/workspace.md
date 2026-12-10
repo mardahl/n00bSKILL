@@ -72,7 +72,7 @@ No subagents in the harness: same phases, same order, one session, reading from 
 If `status.md` exists in the workspace: read `status.md` and `brief.md`, then continue.
 - The `phase` in `status.md` is authoritative. On resume, never rewrite `phase` backwards and never redo a finished phase.
 - If files that `status.md` says exist are missing (for example a ticked task with no `fakta.md`), tell the writer in one line and ask; do not restart the phase and do not change `status.md`.
-- Reply recipe: line 1 = `Vi er ved: <fase>. Næste skridt: <skridt>.` Then, by name: `Kendt hul: <each item from ## Åbne huller>.` and `Antagelse: <each assumption from brief.md>.` Then do the next step.
+- Reply recipe: line 1 = `Vi er ved: <fase>. Næste skridt: <skridt>.` Then, by name: `Kendt hul: <each item from ## Åbne huller>.` and `Antagelse: <each assumption from brief.md>.` Then do the next step in the same reply and show its result (for example the outline for `disposition`), unless it needs the writer's answer first. Never end with only a promise ("Jeg går i gang nu").
 - Do not repeat settled questions (mode, modtager, formål, længde, AI-erklæring, kildestil). Do not re-read finished material. Do not install anything on resume. Danisher: only the `SPØRG:` relay rule (`SKILL.md` start step 3; `danisher-handoff.md` section 2). Never record `danisher: nej` without the writer's answer.
 
 ## Sandbox reminder
