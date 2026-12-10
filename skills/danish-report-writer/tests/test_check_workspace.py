@@ -112,5 +112,22 @@ class SecurityTests(unittest.TestCase):
             self.assertEqual(list(real.iterdir()), [])
 
 
+class CwdGuardTests(unittest.TestCase):
+    def test_refuses_when_cwd_is_a_workspace(self):
+        for name in ("status.md", "brief.md"):
+            with self.subTest(marker=name):
+                with tempfile.TemporaryDirectory() as tmp:
+                    cwd = Path(tmp).resolve()
+                    (cwd / name).write_text("# x\n", encoding="utf-8")
+                    result = run_cli(cwd, "rapport")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("FEJL", result.stdout)
+                    self.assertIn(
+                        "IKKE KLAR: Kør fra projektmappen, ikke fra rapportmappen.",
+                        result.stdout,
+                    )
+                    self.assertFalse((cwd / "rapport").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

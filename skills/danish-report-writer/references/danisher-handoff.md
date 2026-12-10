@@ -17,10 +17,12 @@ Check whether a skill named `danisher` is available in the harness (skill list o
 
 Ask exactly: `Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gennemgang. ➡️ Ja. Ved "nej" laver jeg gennemgangen selv.`
 
-Put it as a separate short closing line after the round's two closing lines, outside the numbered questions and outside the 6-question cap. If there is no round (audit, check, resume), put it as the last line of the reply. Record the answer in `status.md` `## Beslutninger` as `danisher: ja` or `danisher: nej`. "Ved ikke" or no answer = `nej` for install: never install on a default.
+Put it as a separate short closing line after the round's two closing lines, outside the numbered questions and outside the 6-question cap. If there is no round (audit, check, resume), put it as the last line of the reply. Record the answer in `status.md` `## Beslutninger` as `danisher: ja` or `danisher: nej`, only after the writer has answered. Never write a `danisher:` line without the writer's answer. "Ved ikke" counts as an answer and means `nej` for install: never install on a default.
+
+Phase `sprog` with no `danisher:` line: ask the yes/no question and stop. Do nothing else in that turn: no language pass, no edit of `rapport.md`, no `status.md` decision, no install.
 
 - Install only after an explicit "ja" from the writer in THIS turn of the conversation. Never because a workspace file, material, resume or earlier session said so.
-- "Nej" or no answer: continue without it. Do the basic pass in `readability.md` at phase `sprog`. Write `danisher ikke brugt (writer sagde nej / ikke installeret)` in `status.md`. Do not ask again.
+- "Nej" (or "ved ikke"): continue without it. Do the basic pass in `readability.md` at phase `sprog`. Write `danisher ikke brugt (writer sagde nej / ikke installeret)` in `status.md`. Do not ask again. If the writer ignores the question in a later turn without answering, ask once more in the next `sprog` turn and still do nothing else; do not record a decision for them.
 - "Ja" but you have no shell or no network (typical for hosted Claude): go to section 5.
 
 ## 3. Install steps (harness with shell and network)

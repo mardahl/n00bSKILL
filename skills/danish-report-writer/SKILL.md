@@ -17,10 +17,14 @@ Requires an agentic session with files and a shell (Claude Cowork, Claude Code, 
 
 ## Start sequence
 
-1. Run `python3 <skill-folder>/scripts/check_workspace.py rapport` (never `.` as workspace). Run every script by its absolute path inside the installed skill folder (`<skill-folder>` = the folder holding this `SKILL.md`), always from the writer's project folder, never from the skill folder. `IKKE KLAR`: tell the writer in Danish, then stop: `Denne skill kræver en agent-session med adgang til filer og en shell, fx Claude Cowork, Claude Code, OpenCode, Codex eller Antigravity. Åbn rapporten i en af dem, så er jeg klar.`
+1. Run `python3 <skill-folder>/scripts/check_workspace.py rapport` (never `.` as workspace). Run every script by its absolute path inside the installed skill folder (`<skill-folder>` = the folder holding this `SKILL.md`). Every script call is `cd <project folder> && python3 <skill-folder>/scripts/...`: from the writer's project folder, never from the skill folder or from inside `rapport/`. `IKKE KLAR: Kør fra projektmappen, ikke fra rapportmappen.`: you are in the wrong folder; `cd` to the project folder and rerun, say nothing to the writer. Any other `IKKE KLAR`: tell the writer in Danish, then stop: `Denne skill kræver en agent-session med adgang til filer og en shell, fx Claude Cowork, Claude Code, OpenCode, Codex eller Antigravity. Åbn rapporten i en af dem, så er jeg klar.`
 2. `status.md` exists in the workspace: resume (`references/workspace.md` "Resume"). The `phase` in `status.md` is authoritative: never rewrite it backwards, never redo a finished phase. Otherwise start the interview.
-3. Danisher: skip if `status.md` `## Beslutninger` already has a `danisher:` line. Otherwise ask once per workspace, as a separate closing line outside the 6-question cap, with a recommended answer; record the answer in `## Beslutninger`; never ask again (`references/danisher-handoff.md`).
+3. Danisher: skip if `status.md` `## Beslutninger` already has a `danisher:` line. Otherwise ask once per workspace, as a separate closing line outside the 6-question cap, with a recommended answer; record the answer in `## Beslutninger`; never ask again. In phase `sprog` with no recorded answer, ask and stop (`references/danisher-handoff.md`).
 4. Say the sandbox reminder once now and once at export (`workspace.md`).
+
+## Narrow requests
+
+If the writer asks for something narrow (feedback on material, one section, "sig hvad der er brugbart", a single check), answer that request first, in the chat. Then offer the full workflow in one line (`Vil du have, at jeg laver hele rapporten med dig?`). Do not start the interview and do not write workspace files until the writer accepts.
 
 ## Entry modes (you detect, the writer does not choose)
 

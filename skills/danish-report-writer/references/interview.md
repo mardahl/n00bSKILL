@@ -20,6 +20,7 @@ Existing report + the writer wants it rewritten: keep `mode: audit` until the wr
 
 - One message = one round. Number every question. Ask the whole frontier at once (section 3). Only exception: if the frontier has more than 6 questions, ask the 6 with highest priority and the rest next round. Priority order: context, AI-use, reader, purpose, report type, formalia, then `afsender` and everything else.
 - Every question has a recommended answer, worded so that "ja" accepts it. Make it concrete and drawn from what you know. Never ask an open blank question.
+- A recommended answer never asserts a fact about the writer's material or situation (consent obtained, context, reader, year, who wrote it) unless the writer's input shows it. Otherwise phrase the recommendation as a request: `Fortæl mig …`, never `ja, det er sket`. Propose context or reader only when the input shows it.
 - A recommended answer never invents formalia (length, page limit, section size, deadline, subject, citation style) or facts. Same for outlines and drafts: a section limit appears only if `brief.md` or the profile gives it; otherwise `tjek lokale formalia`. When nothing known supports a proposal, recommend: `du sender opgaveformuleringen eller skabelonen` or `du tjekker skolens/arbejdspladsens regler og fortæller mig dem`.
 - Education, round 1: also ask reader (`målgruppe`, e.g. underviser, censor) and deadline. Do not drop them because a profile has a default reader.
 - Danisher: when not yet recorded in `status.md` `## Beslutninger`, add the danisher line after the two closing lines. It is not numbered and not counted in the 6 (`danisher-handoff.md` section 2).
@@ -31,6 +32,8 @@ Existing report + the writer wants it rewritten: keep `mode: audit` until the wr
 - Novice rule: one idea per question, no jargon. If you use a term like `problemformulering`, add a six-word explanation in the same question.
 
 ### Example round 1: student, topic first
+
+EXAMPLE ONLY. Do not copy its content (school, reader, subjects, wording) into a real round; every proposal must come from the writer's input.
 
 ```
 Jeg hjælper som vejleder (coach), indtil du bekræfter, at AI må skrive tekst i opgaven. Det betyder, at jeg stiller spørgsmål og giver feedback, men du skriver selv teksten.
@@ -51,6 +54,8 @@ Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gen
 
 ### Example round 1: business owner, topic first
 
+EXAMPLE ONLY. Do not copy its content into a real round; every proposal must come from the writer's input.
+
 ```
 Jeg går ud fra, at det er en rapport til brug på arbejdet, og at du skriver den som virksomhedens ejer. Ja?
 
@@ -69,6 +74,8 @@ Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gen
 ```
 
 ### Example gap round: material first
+
+EXAMPLE ONLY. Do not copy its content into a real round; the gaps must be the real gaps in the writer's material.
 
 Rule: name each gap and its consequence; recommend an answer for each. Gaps only: do not ask for what the material answers or for things that are not gaps (report type and sender are asked only if unknown).
 

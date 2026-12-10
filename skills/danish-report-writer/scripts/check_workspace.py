@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 DEFAULT_WORKSPACE = "rapport"
+WORKSPACE_MARKERS = ("status.md", "brief.md")
 MIN_PYTHON = (3, 9)
 SELFTEST_TIMEOUT = 30
 SELFTEST_SCRIPT = Path(__file__).resolve().parent / "check_report.py"
@@ -112,10 +113,20 @@ def run(arg: str, cwd: Path) -> Tuple[List[str], List[str]]:
     return lines, failures
 
 
+def cwd_is_workspace(cwd: Path) -> bool:
+    """True når den aktuelle mappe selv er en arbejdsmappe (indeholder status.md eller brief.md)."""
+    return any((cwd / name).is_file() for name in WORKSPACE_MARKERS)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     arg = args[0] if args else DEFAULT_WORKSPACE
-    lines, failures = run(arg, Path.cwd().resolve())
+    cwd = Path.cwd().resolve()
+    if cwd_is_workspace(cwd):
+        print("FEJL  Den aktuelle mappe er selv en arbejdsmappe (status.md eller brief.md findes)")
+        print("IKKE KLAR: Kør fra projektmappen, ikke fra rapportmappen.")
+        return 1
+    lines, failures = run(arg, cwd)
     for line in lines:
         print(line)
     if failures:

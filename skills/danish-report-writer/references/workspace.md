@@ -4,7 +4,7 @@ Load when: you create, read, resume or export a workspace, or you need a file fo
 
 ## Folder
 
-Default `rapport/` inside the current working folder (the writer's project folder). Scripts are run by absolute path as `python3 <skill-folder>/scripts/...`, from that folder, never from inside the skill folder. The writer may choose another subfolder. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
+Default `rapport/` inside the current working folder (the writer's project folder). Every script call is `cd <project folder> && python3 <skill-folder>/scripts/...` (absolute script path), never from inside the skill folder or from inside the workspace. `check_workspace.py` refuses to run when the current folder holds `status.md` or `brief.md`. The writer may choose another subfolder. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
 
 ## Files and owners
 
@@ -73,7 +73,7 @@ If `status.md` exists in the workspace: read `status.md` and `brief.md`, then co
 - The `phase` in `status.md` is authoritative. On resume, never rewrite `phase` backwards and never redo a finished phase.
 - If files that `status.md` says exist are missing (for example a ticked task with no `fakta.md`), tell the writer in one line and ask; do not restart the phase and do not change `status.md`.
 - Reply recipe: line 1 = `Vi er ved: <fase>. Næste skridt: <skridt>.` Then, by name: `Kendt hul: <each item from ## Åbne huller>.` and `Antagelse: <each assumption from brief.md>.` Then do the next step.
-- Do not repeat settled questions (mode, modtager, formål, længde, AI-erklæring, kildestil). Do not re-read finished material. Do not install anything on resume. Ask about danisher only if `## Beslutninger` has no `danisher:` line.
+- Do not repeat settled questions (mode, modtager, formål, længde, AI-erklæring, kildestil). Do not re-read finished material. Do not install anything on resume. Ask about danisher only if `## Beslutninger` has no `danisher:` line; in phase `sprog` with no line, ask and stop (`danisher-handoff.md` section 2). Never record `danisher: nej` without the writer's answer.
 
 ## Sandbox reminder
 
