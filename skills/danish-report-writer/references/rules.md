@@ -40,6 +40,8 @@ Modes come from `mode:` in `brief.md`: `write`, `coach`, `audit`. A missing or u
 - A year range with spaces (`2020 - 15 %`) is read as a range and hidden.
 - All-caps `EN 5` is read as a standard and hidden (Danish `En 5` is not).
 - One fact marker covers its whole paragraph or table row.
+- A number joined to a word by a hyphen (`DKK-500`, `COVID-19`) is read as a code and hidden.
+- A day-style ordinal followed by a lowercase word (`25. medarbejdere`) is read as an ordinal and hidden.
 
 ## Blocking list (for the hub)
 

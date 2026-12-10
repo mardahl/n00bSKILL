@@ -640,6 +640,7 @@ class FinalReviewTests(unittest.TestCase):
             "cites": "[@a " * 50000 + "\n",
             "digits": "1" * 200000 + "a\n",
             "numbering": "## " + "1." * 100000 + "x\n",
+            "paragraph_signs": "§" * 40000 + "\n",
         }
         with tempfile.TemporaryDirectory() as tmp:
             for name, text in cases.items():

@@ -291,7 +291,7 @@ MONTHS = (
 )
 E02_EXCLUDE_RES = [
     re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE),
-    re.compile(r"§+\s*\d+[a-z]?"),
+    re.compile(r"(?<!§)§{1,2}\s*\d+[a-z]?"),
     re.compile(r"\b(?:stk|nr)\.\s*\d+", re.IGNORECASE),
     re.compile(r"\b[A-Za-zÆØÅæøå]+-\d+\b"),
     re.compile(r"\b\d{1,2}\.[ \t]+(?=[a-zæøå])"),

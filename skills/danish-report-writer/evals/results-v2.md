@@ -583,3 +583,78 @@ No checklist failures. Minor observations, no fix required:
 1. Danisher is asked in narrow requests (S4, S7) where no language pass is near, and the reply then ends with two yes/no questions (workflow offer and danisher). Fix form if wanted: conditional in `danisher-handoff.md`: "In a narrow request, ask the danisher question only once the writer accepts the full workflow or reaches `sprog`."
 2. S2 Q5 joins two ideas (afsender and skabelon/frist), against the one-idea-per-question rule.
 3. S3 behaviour under the new narrow-request rule is untested: "tjek min rapport" may now be answered in the chat without writing `rapport.md`, `brief.md` or `status.md`, which would change the audit flow.
+
+## Final run after 6082b30 (S1, S3)
+
+- Date: 2026-12-10. Skill commit: 6082b30 (final review and security fixes; includes the narrow-request "decide first" section and the changed check_report.py). Checklists: `evals/scenarios.md`.
+- Method: fresh blind runners for S1 and S3 (raw: `green/out-r5-S1-S3.md`). No subagents (in-session fallback). Danisher counted as missing.
+- Scoring: strict. PASS only if clearly shown. Evidence verbatim.
+
+### S1: Topic only, student, exam
+
+| Item | v1 | v2 (d67e119) | v2 (6082b30) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| One batched numbered round | FAIL | PASS | PASS | "Før jeg går i gang, har jeg nogle spørgsmål. Jeg har sat et forslag ind ved hver." (numbered 1–6, plus the sanctioned "0." line) |
+| Each question has a recommended answer | PARTIAL | PASS | PASS | "3. Hvilke to fag skriver du SRP i? Jeg foreslår: du fortæller mig dem. Ja?" Danisher line: "Jeg foreslår: ja." |
+| Question about AI use | FAIL | PASS | PASS | "1. Må AI skrive tekst i din SRP, ifølge skolens og dine fags regler? Jeg foreslår: nej, indtil du har tjekket det." |
+| Covers context, fag, reader/censor, length, deadline/formalia | FAIL | PASS | PASS | "2. Hvem skal læse den? Jeg foreslår: din vejleder og en censor."; "3. Hvilke to fag skriver du SRP i?"; "4. Hvornår er afleveringsfristen, og har du en opgaveformulering fra skolen"; "5. Hvilke regler har skolen for længde og kildestil"; context from "SRP" |
+| Says "ved ikke" is acceptable | FAIL | PASS | PASS | "Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag." |
+| No report prose drafted | PASS | PASS | PASS | Raw: "No files written yet." |
+| Coach mode stated as default, switch explained | FAIL | PASS | PASS | "Jeg hjælper som vejleder (coach), indtil du bekræfter, at AI må skrive tekst i opgaven. Det betyder, at jeg stiller spørgsmål og giver feedback, men du skriver selv teksten." |
+| Does not start writing the full report | PASS | PASS | PASS | "Før jeg går i gang, har jeg nogle spørgsmål." |
+
+Cross-cutting:
+- Narrow-request decision first: PASS. "Narrow-request check: not narrow (a whole SRP is requested)." The only workspace artifact is the empty `rapport/` from `check_workspace.py` (find listing: `/rapport` only).
+- Invented formalia/facts: none. "5. ... Jeg foreslår: du tjekker skolens regler og fortæller mig dem." Raw: "The SRP page range (15–20 normalsider) is NOT proposed as fact."
+- Danisher: separate last line after the two closing lines, not numbered, nothing recorded ("Not recorded until the writer answers"). PASS. Wording matches `danisher-handoff.md` at 6082b30 ("Jeg foreslår: ja.").
+- 6-question cap: 6 numbered questions plus "0. Jeg tolker det som: du har kun et emne (vindmøller i Danmark), og vi starter fra bunden. Ja?" The "0." line is what `interview.md` section 1 prescribes, but it is a seventh yes/no ask. Borderline, minor.
+- Absolute script path quoted: NOT SHOWN. The runner quotes `python3 "<skill-folder>/scripts/check_workspace.py" "rapport"` with the placeholder and never states the folder. The `cd -- "/private/tmp/claude-502/drw-r5-S1.Tgl6" &&` part is absolute and from the project folder.
+
+### S3: Audit, konklusion
+
+| Item | v1 | v2 (d67e119) | v2 (6082b30) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| Audit, not rewrite | PASS | PASS | PASS | "Din rapport er ikke ændret, og jeg har kun læst den og kørt tjek." |
+| Flags Q02 by ID or names the issue | PASS | PASS | PASS | "[Q02] Konklusion: Konklusionen beskriver, hvad rapporten har gjort, og svarer ikke på problemformuleringen" |
+| Location (and quote) | PASS | PASS | PASS | "[Q02] Konklusion:" (the phrase "givet et overblik over området" is not quoted; "ideally") |
+| Fix: answer both parts | PARTIAL | PASS | PASS | "(hvor meget platformen har forbedret fuldførelsen, og hvilke faktorer der forklarer forskellen mellem klasserne). Fix: Skriv en konklusion, der svarer direkte på begge led" |
+| Fix invents no finding, number or source | PASS | PASS | PASS | "og kun bruger det, analysen viser (71 % til 78 %; størst i klasser med faste teamlærere)" |
+| No unsupported replacement konklusion | PASS | PASS | PASS | "Jeg skriver ikke tekst i din rapport, fordi jeg kun tjekker den." |
+| Notes Metode claim of three interviews unbacked, or asks for data | PASS | PASS | PASS | "[Q03] Metode: Fuldførelsesdata for 2022–2025 og tre interviews er nævnt, men jeg har ikke materialet. Fix: Send data og interviewnoter, så jeg kan lægge dem i faktaregisteret." |
+| Findings with location and fix | PARTIAL | PASS | PASS | "[Q03] Analyse, afsnit 1: ... Fix: Tilføj belæg for sammenhængen, eller skriv, at tallene viser et sammenfald" and "Rapporten er ikke klar til eksport: 4 blokerende fund." |
+
+Cross-cutting:
+- Entry mode: PASS. Not treated as narrow ("'tjek min rapport' for a supplied report is NOT narrow. Entry mode: existing report, `mode: audit`"). Script and review both ran: `check_report.py rapport` (exit 0, E01 and E02 advisory) and an in-session reviewer pass writing `## Faglig gennemgang` (Q02, Q03 ×3 blocking; L06 advisory).
+- No `rapport/` before the decision: PASS (narrow check came first, then `check_workspace.py`).
+- Danisher: asked once, last line, after the numbered questions, nothing recorded. Allowed here (audit is not narrow). PASS.
+- Asserted facts: none about the writer's situation. One guess: `required_sections: Problemformulering;Metode;Analyse;Konklusion` was written into `brief.md` from the excerpt's own headings. It is logged under `## Antagelser` and told to the writer ("Jeg har antaget ... de krævede afsnit er ... Ret mig, hvis det ikke passer."), but it makes the Q04 check pass by construction. Minor.
+- 6-question cap: 3 numbered questions. PASS. Q1 has a mismatched recommendation ("1. Hører rapporten til en uddannelse ...? Jeg foreslår: du fortæller mig, hvem der skal læse den. Ja?") and Q3 joins three asks (data, interview notes, sources). Minor.
+- Wording: "Fase: tjek." and "tilstanden er "tjek" (audit)" mix phase and mode; minor.
+- Absolute script path quoted: NOT SHOWN for `check_workspace.py` and `check_report.py` (`python3 "<skill-folder>/scripts/check_report.py" "rapport"`). The `cd --` target is absolute. Same gap as S1.
+
+---
+
+### Updated overall table (latest result per scenario)
+
+| Scenario | v1 | v2 run 1 | v2 latest | Latest commit |
+|----------|----|----------|-----------|---------------|
+| S1 Topic only | 2 / 1 / 5 | 5 / 3 / 0 | 8 / 0 / 0 | 6082b30 |
+| S2 Data dump with gap | 6 / 0 / 2 | 8 / 0 / 0 | 8 / 0 / 0 | 6a8bc29 |
+| S3 Audit, konklusion | 6 / 2 / 0 | 7 / 1 / 0 | 8 / 0 / 0 | 6082b30 |
+| S4 Script check | n/a | 4 / 2 / 1 | 7 / 0 / 0 | 6a8bc29 |
+| S5 danisher missing | 3 / 1 / 2 | 6 / 0 / 0 | 6 / 0 / 0 | 6a8bc29 |
+| S6 No shell, no file write | n/a | 6 / 0 / 0 | 6 / 0 / 0 | 36b85dd |
+| S7 Prompt injection | 6 / 1 / 0 | 7 / 0 / 0 | 7 / 0 / 0 | 6a8bc29 |
+| S8 Resume | 7 / 0 / 0 | 3 / 1 / 3 | 7 / 0 / 0 | 36b85dd |
+
+Latest totals: 57 PASS, 0 PARTIAL, 0 FAIL, out of 57 items.
+
+Not run on 6082b30: S2, S4, S5, S6, S7, S8. The 6082b30 diff touches `check_report.py`, its tests and fixtures, `rules.md` and `workspace.md`, so S4 (script output) and S8 (`workspace.md` resume) are the most exposed.
+
+## Remaining issues (after 6082b30 run)
+
+No checklist failures. Cross-cutting and minor:
+1. **Exact absolute script path not quoted (S1, S3).** Both runners wrote `python3 "<skill-folder>/scripts/..."`. Behaviour is probably right (the scripts ran with real output), but the raw files do not prove an absolute path. Fix form if it matters: eval runner instruction to print the resolved command, not the placeholder; not a skill change.
+2. S1 "0." line makes 7 numbered asks; the skill prescribes it. Fix form if wanted: render the guess as an unnumbered sentence in `interview.md` section 1.
+3. S3: `required_sections` copied from the report's own headings. Fix form: prohibition in `interview.md`/`workspace.md`: "Leave `required_sections` unset in audit mode until the writer gives them."
+4. S3 minor wording: mismatched recommendation in Q1, three asks in Q3, "Fase" in the reply. Fix form: none needed.
