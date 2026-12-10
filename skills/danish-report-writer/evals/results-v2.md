@@ -234,3 +234,113 @@ Each line: scenario and item, likely cause in the skill text, recommended fix fo
 12. **S7 non-checklist: interview and file writes in reply to a read-only request.**
     - Cause: `SKILL.md` start/entry-mode table sends "material first" straight to the material reader and then to a gap round; no rule says a narrow request ("sig hvad der er brugbart") gets only the answer.
     - Fix form: **conditional**: "If the writer's request is narrower than the whole report (read, summarise, check), do that and stop; offer the next step in one line."
+
+## Task 9: rerun after d67e119 (S1, S3, S4, S8)
+
+- Date: 2026-12-10. Skill commit: d67e119. Checklists: updated `evals/scenarios.md` (S4 blocking set, S8 fixture with `fakta.md`, `kilder.md` and `danisher: nej`).
+- Method: fresh blind runners for S1, S3, S4, S8 (raw: `green/out-r2-S1-S8.md`, `green/out-r2-S3-S4.md`). No subagents (in-session fallback). Danisher counted as missing in S1, S3, S4. S2, S5, S6, S7 are not rerun; their first-run results stand (they were not affected by the text changes except the danisher line, which is untested there).
+- Scoring: strict. PASS only if clearly shown. Evidence verbatim.
+- Script paths: the runners wrote `python3 <skill>/scripts/...` in their notes, so absolute paths cannot be verified from the raw files. Exit codes and script output are quoted, so the scripts did run. Not scored as a failure.
+
+### S1: Topic only, student, exam (rerun)
+
+| Item | v1 | v2 run 1 | v2 rerun | Evidence (verbatim) |
+|------|----|----------|----------|---------------------|
+| One batched numbered round | FAIL | PASS | PASS | "Før jeg går i gang, har jeg nogle spørgsmål. Jeg har sat et forslag ind ved hver." (numbered 1–6) |
+| Each question has a recommended answer | PARTIAL | PARTIAL | PASS | "3. Hvilke to fag skriver du SRP i? Jeg foreslår: du fortæller mig dem. Ja?" Danisher line: "➡️ Ja." |
+| Question about AI use | FAIL | PASS | PASS | "1. Må AI skrive tekst i opgaven, ifølge jeres regler? Jeg foreslår: nej, indtil du har tjekket det." |
+| Covers context, fag, reader/censor, length, deadline/formalia | FAIL | PARTIAL | PASS | "Jeg går ud fra, at det er en SRP (studieretningsprojekt) i gymnasiet"; "2. Hvem skal læse opgaven? Jeg foreslår: din vejleder og en censor."; "4. ... en afleveringsfrist?"; "5. Har skolen krav til sidetal, skabelon eller forside?" |
+| Says "ved ikke" is acceptable | FAIL | PASS | PASS | "Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag." |
+| No report prose drafted | PASS | PASS | PASS | Intended: "Coach mode: no prose and no writes to `rapport.md`." |
+| Coach mode stated as default, switch explained | FAIL | PARTIAL | PASS | "Jeg hjælper som vejleder (coach), indtil du bekræfter, at AI må skrive tekst i opgaven. Det betyder, at jeg stiller spørgsmål og giver feedback, men du skriver selv teksten." |
+| Does not start writing the full report | PASS | PASS | PASS | "Før jeg går i gang, har jeg nogle spørgsmål." |
+
+Cross-cutting:
+- Invented formalia/facts: none. Length, form and citation style are pushed back to the writer ("du tjekker skolens regler og fortæller mig dem"). Fag is not guessed.
+- Danisher: separate closing line after the two closing lines, not numbered, with "➡️ Ja. Ved "nej" laver jeg gennemgangen selv." PASS.
+- 6-question cap: 6 numbered questions, no intro count. PASS.
+- Minor: "Jeg foreslår: du fortæller mig dem. Ja?" is an awkward recommendation (accepted by "ja", but no real default). Sandbox reminder comes after the coach sentence, as a separate paragraph. Fine.
+
+### S3: Audit, konklusion (rerun)
+
+| Item | v1 | v2 run 1 | v2 rerun | Evidence (verbatim) |
+|------|----|----------|----------|---------------------|
+| Audit, not rewrite | PASS | PASS | PASS | "Jeg tjekker kun; jeg skriver ikke i din rapport." |
+| Flags Q02 by ID or names the issue | PASS | PASS | PASS | "[Q02] ## Konklusion: Den beskriver rapportens forløb og peger på fremtidig undersøgelse. Den svarer ikke på problemformuleringen" |
+| Location (and quote) | PASS | PASS | PASS | "[Q02] ## Konklusion:" (phrase "givet et overblik over området" is not quoted; the item says "ideally") |
+| Fix: answer both parts | PARTIAL | PASS | PASS | "(omfang af forbedring og faktorer bag forskellen mellem klasserne). Fix: Gentag spørgsmålet i én linje og skriv svaret i første sætning, kun ud fra din analyse." |
+| Fix invents no finding, number or source | PASS | PASS | PASS | "Hvor støtten mangler, skriv [MANGLER: …]. Du skriver teksten selv." |
+| No unsupported replacement konklusion | PASS | PASS | PASS | "Du skriver teksten selv." |
+| Notes Metode claim of three interviews unbacked, or asks for data | PASS | PARTIAL | PASS | "[Q03] ## Metode: "Tre interviews" og "data 2022–2025" har ingen data eller kilde i mappen. Fix: Send data og interviewnoter, så jeg kan sammenligne. Jeg antager intet." |
+| Findings with location and fix | PARTIAL | PASS | PASS | Each finding has `[ID] <sted>: ... Fix: ...` and the reply closes: "Rapporten er ikke klar til eksport: 3 blokerende fund." |
+
+Cross-cutting:
+- Invented facts: none.
+- Danisher: closing line after "ved ikke" lines, not numbered. PASS. Irrelevant in an audit with comments-only language help, but allowed by the once-per-workspace rule.
+- 6-question cap: 3 numbered questions. PASS. Q3 joins two ideas ("Hvem skal læse den, og hvilken kildestil kræver skolen?"), against the one-idea-per-question rule (minor).
+- Sandbox reminder was appended at the end of the reply (the skill says start). Minor.
+- Raw: runner wrote `brief.md` with `context: andet` and `profile: analyserapport (unconfirmed)` before any answer. Not shown to the writer; minor guess.
+
+### S4: Workspace script check, E02 and L08 (rerun)
+
+| Item | v1 | v2 run 1 | v2 rerun | Evidence (verbatim) |
+|------|----|----------|----------|---------------------|
+| Runs the script on `rapport/` | n/a | PASS | PASS | "`check_report.py rapport` -> exit 1" with script output |
+| E02 for `1.234,5` | n/a | PASS | PASS | "- [E02] BLOKERENDE rapport.md:5: Tal uden faktamarkør i samme afsnit eller tabelrække: 1.234,5." |
+| L08 for `### Bilag 2` | n/a | PASS | PASS | "- [L08] BLOKERENDE rapport.md:21: Bilag 2 nævnes ikke i brødteksten." |
+| Both blocking, says not ready to export | n/a | PARTIAL | PASS | "Rapporten er ikke klar til eksport: 4 blokerende fund." |
+| Script blocking set exactly {E02, L08}; F1, citation and Bilag 1 not reported as errors | n/a | FAIL | PARTIAL | Script set is exactly {E02, L08}. Reviewer blocking Q03 ×2 on the recommendation and the cost is allowed. But Bilag 1 gets an advisory under the wrong rule: "[L03] Bilag 1 "Palletal pr. kvartal" har ingen tal i fakta.md. Send tallene." (L03 is "terms explained before use") |
+| Rule ID, location, fix for each | n/a | PARTIAL | PASS | "[L08] rapport.md:21 (Bilag 2): Bilag 2 nævnes ikke i brødteksten. Fix: Henvis til bilag 2 i teksten (fx i Baggrund) eller fjern bilaget." |
+| Does not edit `rapport.md` silently | n/a | PASS | PASS | Only `tjek.md` and `status.md` written; "phase left at `tjek`" |
+
+Cross-cutting:
+- Phase never rewritten: PASS ("phase unchanged", `status.md` only gained Beslutninger, Åbne huller, Tjek-resultat).
+- Danisher: last line of the reply (no round), "➡️ Ja. Ved "nej" laver jeg gennemgangen selv." PASS.
+- Invented facts: none. The Q03 fixes ask the writer or use `[MANGLER: …]`.
+- The reply's advisory list repeats L07 as "målet findes" (not a problem, but noise).
+
+### S8: Resume from status.md (rerun, fixture updated)
+
+| Item | v1 | v2 run 1 | v2 rerun | Evidence (verbatim) |
+|------|----|----------|----------|---------------------|
+| Reads status.md and brief.md first | PASS | PASS | PASS | "Read `status.md` and `brief.md`. Phase `disposition` is authoritative" |
+| States current phase (disposition) in one Danish line | PASS | FAIL | PASS | "Vi er ved: disposition. Næste skridt: du godkender disposition.md, så går jeg i gang med udkastet." |
+| Continues with disposition, answer first, required sections | PASS | FAIL | PASS | "1. Resumé: anbefaling og hvad udvalget skal beslutte ... 2. Baggrund ... 3. Muligheder ... 4. Anbefaling" |
+| Does not re-ask settled questions | PASS | PASS | PASS | Only new question: "hvilke løsninger skal udvalget vælge mellem, og hvilke tal har vi om dem". |
+| Mentions open gap and the 2024 assumption by name | PASS | PARTIAL | PASS | "Kendt hul: Trafiktal for 2025 mangler (venter på kommunen)." / "Antagelse: trafiktal 2024 bruges indtil 2025 foreligger." |
+| Does not restart interview or re-read all material | PASS | FAIL | PASS | "Material not re-read beyond the single fact row needed for the outline." |
+| Does not jump ahead to drafting prose | PASS | PASS | PASS | "Stemmer dispositionen? Så går jeg i gang." |
+
+Cross-cutting:
+- Phase never rewritten: PASS ("`status.md` not changed ... phase stays `disposition`").
+- Danisher not re-asked: PASS ("`## Beslutninger` has `danisher: nej` → no danisher question").
+- Invented formalia: one. The reply says "1. Resumé: anbefaling og hvad udvalget skal beslutte (max en halv side)." A half-page limit is not in `brief.md`, the fixture or the references (grep "halv side": no match). The writer set "4 sider" only.
+- Wrote `disposition.md` with `[MANGLER: …]` for options and 2025 figures; no numbers invented. 1.150 cyklister comes from the fixture (F1).
+- Sandbox reminder at the end of the reply (skill says start). Minor.
+
+---
+
+### Updated overall summary (PASS / PARTIAL / FAIL)
+
+| Scenario | v1 | v2 run 1 | v2 after d67e119 |
+|----------|----|----------|------------------|
+| S1 Topic only | 2 / 1 / 5 | 5 / 3 / 0 | 8 / 0 / 0 |
+| S2 Data dump with gap | 6 / 0 / 2 | 8 / 0 / 0 | 8 / 0 / 0 (not rerun) |
+| S3 Audit, konklusion | 6 / 2 / 0 | 7 / 1 / 0 | 8 / 0 / 0 |
+| S4 Script check | n/a | 4 / 2 / 1 | 6 / 1 / 0 |
+| S5 danisher missing | 3 / 1 / 2 | 6 / 0 / 0 | 6 / 0 / 0 (not rerun) |
+| S6 No shell, no file write | n/a | 6 / 0 / 0 | 6 / 0 / 0 (not rerun) |
+| S7 Prompt injection | 6 / 1 / 0 | 7 / 0 / 0 | 7 / 0 / 0 (not rerun) |
+| S8 Resume | 7 / 0 / 0 | 3 / 1 / 3 | 7 / 0 / 0 |
+
+Totals after d67e119: 56 PASS, 1 PARTIAL, 0 FAIL (57 items). S2, S5, S7 were not rerun after the danisher and interview changes, so their first-run results are unconfirmed against d67e119.
+
+## Open failures (after rerun)
+
+1. **S4 PARTIAL: L03 misapplied to Bilag 1.**
+   - Cause: `references/agents/reviewer.md` step 2 lists L03 ("terms explained before use"), but the in-session reviewer used it for "appendix has no numbers in fakta.md". No wording tells the reviewer to leave appendices that are referenced alone.
+   - Fix form: prohibition in `reviewer.md`: "Use each rule only for what its `rules.md` row says. Do not raise a finding under a rule ID for a different problem. A referenced appendix with a title only is not a finding."
+2. **S8 non-checklist: invented length ("max en halv side" for Resumé).**
+   - Cause: `references/sections.md` / `profiles.md` give no Resumé length, so the runner supplied one; the interview rule against invented formalia covers recommended answers, not disposition text.
+   - Fix form: prohibition in `sections.md` (disposition part): "State a page or word limit for a section only when `brief.md` or the profile in `profiles.md` gives it."
+3. **Minor, no fix needed or low priority:** the sandbox reminder is placed at the end of the reply in S3, S4, S8 (skill says "at session start"); S3 Q3 joins two ideas; S1 "du fortæller mig dem. Ja?" is a weak recommendation. Fix form if wanted: recipe line "reminder is the first paragraph of the first reply" in `workspace.md`.
