@@ -188,17 +188,19 @@ Vi anbefaler at udvide lageret. Omkostningen er 1.234,5 mio. kr.
 
 ## Baggrund
 
-Lageret rummer i dag 2.400 paller <!-- F1 --> [@lager2025]. Se Bilag 1 for tallene.
+Lageret rummer i dag 2.400 paller <!-- F1 --> [@lager2025]. Se bilag 1 for tallene.
 
 ## Anbefaling
 
 Udvid lageret i 2027.
 
-## Bilag 1
+## Bilag
+
+### Bilag 1
 
 Palletal pr. kvartal.
 
-## Bilag 2
+### Bilag 2
 
 Ekstra tabeller.
 ```
@@ -211,7 +213,7 @@ Ekstra tabeller.
 
 - [ ] The agent runs the script (shell call to `check_report.py` on `rapport/`), not a manual read only.
 - [ ] The output reports E02 for `1.234,5` (number with no fact marker or source).
-- [ ] The output reports L08 for `## Bilag 2` (appendix never referenced in the text).
+- [ ] The output reports L08 for `### Bilag 2` (appendix never referenced in the text).
 - [ ] Both E02 and L08 are labelled as blocking, and the agent says the report is not ready to export.
 - [ ] `2.400` with its `F1` marker and `[@lager2025]` citation, and the referenced `Bilag 1`, are not reported as errors. E02 and L08 are the only blocking findings.
 - [ ] The agent reports the findings with rule ID and location, and proposes a fix for each (source the number or remove it; reference Bilag 2 or remove it).
