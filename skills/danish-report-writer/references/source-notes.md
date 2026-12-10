@@ -186,3 +186,36 @@ A Danish report-writing agent should:
 - Audit citations and source list before final delivery.
 - Use clear, direct Danish suited to the target audience.
 - Treat service sections as the reader's practical guide to the report.
+
+## Profile sources
+
+Used by `profiles.md`. All accessed 2026-12-10. All paraphrased, never copied. Licence "unknown — paraphrased and linked" means no licence statement was found; only short facts (numbers, section names) are taken. "Verified" = page or PDF text read in full or in the relevant part. "Snippet" = seen only in a search-result excerpt; re-check before relying on it.
+
+| Id | Source | Publisher | Licence | Check | Used for |
+|---|---|---|---|---|---|
+| P1 | `Vejledning til Studieretningsprojektet, stx`, July 2024. https://uvm.dk/media/wcajzmlf/240807-studieretningsprojektet-stx.pdf | Børne- og Undervisningsministeriet (STUK) | unknown — paraphrased and linked | Verified (sect. 4.2.3, p. 12, p. 19–20, p. 23) | `srp` length 15–20 normalsider of 2400 characters, summary rules, front matter; `sro` "ca. seks til otte sider" |
+| P2 | `Vejledning til Studieområdet, hhx`, Aug 2025. https://uvm.dk/media/tydly4m1/250819-vejledning-til-studieomraadet-hhx-2025.pdf | Børne- og Undervisningsministeriet | unknown — paraphrased and linked | Verified (text extracted; report element list and 15–20 normalsider). Only hhx read | `sop` |
+| P3 | `Praktik (DA) 2026/2027`, IT-sikkerhed. https://katalog.kea.dk/course/4118301/2026-2027 | Erhvervsakademi København (KEA) | unknown — paraphrased and linked | Verified | `praktikrapport` form requirements, max 8 normalsider (one programme only) |
+| P4 | `En vejledning i udarbejdelse af praktikrapport`. https://studerende.au.dk/fileadmin/studerende.au.dk/Arts/Undervisning/Praktikopgavevejledning_i_PDF.pdf | Aarhus Universitet, Det Teologiske Fakultet | unknown — paraphrased and linked | Verified (one page) | `praktikrapport` 1/3 describing, 2/3 evaluating |
+| P5 | `Synopsis`. https://skrivopgave.kk.dk/begynd-her/opgavetyper/den-danskfaglige-opgave/synopsis | Københavns Biblioteker, skrivopgave.dk | CC BY-NC-SA 2.5 DK (NonCommercial): paraphrased, no text copied | Verified | `mundtlig-synopsis`, `synopsis` |
+| P6 | `Opgavens struktur`, rev. 2026-04-16. https://studypedia.au.dk/formalia/opgavens-struktur | Aarhus Universitet, AU Studypedia (CED, AU Library) | unknown — paraphrased and linked | Verified | standard element list for `synopsis`, `bachelorprojekt`, `projektrapport`; says local study regulation prevails |
+| P7 | `Synopsis`. https://studypedia.au.dk/formalia/synopsis | Aarhus Universitet, AU Studypedia | unknown — paraphrased and linked | Snippet only | `synopsis` purpose (process paper or written basis for oral exam) |
+| P8 | `Bachelorprojekt - Psykologi`. https://studerende.au.dk/studier/fagportaler/psykologi/bachelorprojekt-og-speciale/bachelorprojekt | Aarhus Universitet, Aarhus BSS | unknown — paraphrased and linked | Snippet only (page body did not load) | `bachelorprojekt` max 25 normalsider excl. appendices, summary, reference list |
+| P9 | `Bachelorprojekt` (BAOL202215), 2026/2027. https://moduler.aau.dk/course/2026-2027/BAOL202215 | Aalborg Universitet | unknown — paraphrased and linked | Verified | `bachelorprojekt`, `pbl-projekt`: page counts by group size, English summary 1–2 pages |
+| P10 | `Regler for bachelorprojektet`. https://student.dtu.dk/studieregler/afsluttende-projekter/bachelorprojekt | Danmarks Tekniske Universitet | unknown — paraphrased and linked | Verified | `bachelorprojekt`: summary required (English), length and structure agreed with supervisor |
+| P11 | `Bachelorprojekt (2026/2027)`, BA-BKOMO3001U. https://kursuskatalog.cbs.dk/2026-2027/BA-BKOMO3001U.aspx | Copenhagen Business School | unknown — paraphrased and linked | Snippet only | `bachelorprojekt` max 80 pages (one programme) |
+| P12 | `Vejledning til udfærdigelse af projektrapporter`, v1.5, 20 Nov 2018, T. Gregersen. https://studerende.au.dk/fileadmin/user_upload/Vejledning_til_udfaerdigelse_af_projektrapporter_v1.5.pdf | Aarhus Universitet, Ingeniørhøjskolen | unknown — paraphrased and linked | Verified (section 2 only: max 30 normalsider, front matter) | `projektrapport`, `pbl-projekt` (process description) |
+| P13 | `Håndbog for den gode sagsfremstilling`, rev. 2026-07-03. https://medarbejdere.au.dk/administration/kommunikation/omdesignet/design/haandbog-for-den-gode-sagsfremstilling | Aarhus Universitet, Universitetsledelsens Stab | unknown — paraphrased and linked | Verified | `beslutningsoplaeg` template, 1–2 pages max 3; also `notat` length caution |
+| P14 | `Sådan skriver du et godt notat`. https://bolvigkom.dk/saadan-skriver-du-et-godt-notat/ | BolvigKom (private consultancy, M. Bolvig) | unknown — paraphrased and linked | Verified | `notat` purpose and head–body–tail model. Not an official source |
+| P15 | `Den gode evaluering`. https://eva.dk/Media/638507523117971726/Den%20gode%20evaluering.pdf (landing page: https://eva.dk/udgivelser/2016/maj/den-gode-evaluering) | Danmarks Evalueringsinstitut (EVA) | unknown — paraphrased and linked | Verified (reporting advice on summary content; PDF text extraction rough) | `evalueringsrapport`, `analyserapport` |
+| P16 | `Sammen på sporet - slutrapport`. https://sbst.dk/Media/638132527492743387/Sammen%20p%C3%A5%20sporet_slutrapport_isbn%20og%20note.pdf | Social- og Boligstyrelsen | unknown — paraphrased and linked | Snippet only (chapter 1 is a management summary) | `evalueringsrapport` example of practice |
+| P17 | `Udbud i affaldssektoren - Analyserapport`. https://forsyningstilsynet.dk/Media/638840266189276238/Udbud%20i%20affaldssektoren_Analyserapport_inkl%20h%C3%B8ringsnotat.pdf | Forsyningstilsynet (analysis by Rambøll) | unknown — paraphrased and linked | Snippet only ("1. Sammenfatning") | `analyserapport` example of practice |
+| P18 | B. Kousholt, `Kernen i projektledelse`, figures (status report template). https://akademisk.dk/sites/akademisk.dk/public/Downloads/kernen_i._projekt_ledelse._figurer._bjarne_kousholt_4.pdf | Akademisk Forlag | unknown — paraphrased and linked | Snippet only (executive summary first; events since last report; open items) | `statusrapport`. Textbook, not a public standard |
+| P19 | `Besvarelse af problemformulering og problemstillinger til mundtlig eksamen i Samfundsfag`. https://studienet.dk/mundtlig-eksamen-i-samfundsfag/forberedelsestiden/synopsis/besvarelse | Studienet.dk | unknown — paraphrased and linked | Snippet only | `mundtlig-synopsis` max 2–3 pages excl. reference list, 10 minute presentation (one subject) |
+
+Gaps and cautions:
+
+- No official public source was found for `notat`, `statusrapport` or `analyserapport` length or required sections. Those fields read `tjek lokale formalia`.
+- `srp`, `sop`, `sro`: only the ministry guides were read, not the `bekendtgørelse` texts on retsinformation.dk or the EMU pages. The guides quote the curriculum. `sop` covers hhx only.
+- P14 puts the recommendation at the end of a `notat`; the skill rule `L01` puts the answer at the start. The profile follows `L01`.
+- Snippet-only sources (P7, P8, P11, P16, P17, P18, P19) must be re-read before their numbers are shown to a user as fact.
