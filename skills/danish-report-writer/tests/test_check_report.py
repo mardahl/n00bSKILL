@@ -258,5 +258,276 @@ class WriteErrorTests(unittest.TestCase):
             self.assertNotIn("Traceback", proc.stderr)
 
 
+def ws_of(rapport, brief=None, fakta="default", kilder="default", status_text=""):
+    if fakta == "default":
+        fakta = {}
+    if kilder == "default":
+        kilder = {}
+    return cr.Workspace(
+        brief=brief if brief is not None else {"mode": "write"},
+        status={},
+        rapport=rapport,
+        fakta=fakta,
+        kilder=kilder,
+        status_text=status_text,
+    )
+
+
+def rules_of(findings, blocking=None):
+    return {f.rule for f in findings if blocking is None or f.blocking == blocking}
+
+
+class RuleQ04Tests(unittest.TestCase):
+    def test_q04_missing_section_blocks(self):
+        ws = ws_of("# Titel\n\n## Baggrund\n", brief={"mode": "write", "required_sections": "Baggrund;Konklusion"})
+        findings = cr.rule_q04(ws, False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+        self.assertIn("Konklusion", findings[0].message)
+
+    def test_q04_present_case_insensitive_passes(self):
+        ws = ws_of("### baggrund\n", brief={"required_sections": "Baggrund"})
+        self.assertEqual(cr.rule_q04(ws, False), [])
+
+    def test_q04_missing_key_is_advice(self):
+        findings = cr.rule_q04(ws_of("# T\n", brief={}), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+
+class RuleE01Tests(unittest.TestCase):
+    def test_e01_unknown_marker_blocks(self):
+        ws = ws_of("Tekst <!-- F9 -->\n", fakta={"F1": {}})
+        findings = cr.rule_e01(ws, False)
+        self.assertEqual(rules_of(findings, True), {"E01"})
+
+    def test_e01_known_marker_passes(self):
+        self.assertEqual(cr.rule_e01(ws_of("Tekst <!-- F1 -->\n", fakta={"F1": {}}), False), [])
+
+    def test_e01_missing_fakta_blocks_in_write_mode(self):
+        findings = cr.rule_e01(ws_of("Tekst\n", fakta=None), False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+        self.assertIn("fakta.md mangler", findings[0].message)
+
+    def test_e01_missing_fakta_is_advice_in_coach_mode(self):
+        findings = cr.rule_e01(ws_of("Tekst\n", brief={"mode": "coach"}, fakta=None), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+    def test_e01_unknown_marker_is_advice_in_audit_mode(self):
+        findings = cr.rule_e01(ws_of("T <!-- F9 -->\n", brief={"mode": "audit"}, fakta={}), False)
+        self.assertEqual(rules_of(findings, False), {"E01"})
+        self.assertEqual(rules_of(findings, True), set())
+
+
+class RuleE02Tests(unittest.TestCase):
+    def test_e02_danish_formats(self):
+        text = (
+            "Omkostning 1.234,5 mio. og 12 % stigning.\n\n"
+            "I 2026 blev det besluttet den 7. december, se s. 12 og afsnit 3.2.\n\n"
+            "Tabel 1 viser data.\n\n"
+            "Kode `55.000` her.\n\n"
+            "```\n99.999 tal\n```\n"
+        )
+        findings = cr.rule_e02(ws_of(text), False)
+        self.assertEqual(rules_of(findings), {"E02"})
+        self.assertTrue(all(f.blocking for f in findings))
+        joined = " ".join(f.message for f in findings)
+        self.assertIn("1.234,5", joined)
+        self.assertIn("12 %", joined)
+        for ignored in ("2026", "7.", "55.000", "99.999", "3.2"):
+            self.assertNotIn(ignored, joined)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].location, "rapport.md:1")
+
+    def test_e02_marker_same_paragraph_ok(self):
+        text = "Befolkning 5.903.000 <!-- F1 --> og vækst 3,5 %.\n"
+        self.assertEqual(cr.rule_e02(ws_of(text), False), [])
+
+    def test_e02_table_row_needs_own_marker(self):
+        text = "| A | 5 |\n| B | 7 <!-- F1 --> |\n"
+        findings = cr.rule_e02(ws_of(text), False)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].location, "rapport.md:1")
+
+    def test_e02_ignores_headings_captions_citations_and_ordinals(self):
+        text = (
+            "## Afsnit 12 om 500 sager\n\n"
+            "Tabel 3: Udvalg af 400 poster\n\n"
+            "1. Første punkt\n\n"
+            "Se [@dst2025, s. 14] og Bilag 2 samt kapitel 4.\n"
+        )
+        self.assertEqual(cr.rule_e02(ws_of(text), False), [])
+
+    def test_e02_advisory_in_coach_mode(self):
+        findings = cr.rule_e02(ws_of("Tal 1.234,5 her.\n", brief={"mode": "coach"}), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+    def test_e02_advisory_without_fakta(self):
+        findings = cr.rule_e02(ws_of("Tal 1.234,5 her.\n", fakta=None), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+
+class RuleE03E04E05Tests(unittest.TestCase):
+    def test_e03_unknown_key_blocks(self):
+        findings = cr.rule_e03(ws_of("Tekst [@ukendt].\n", kilder={"a": "x"}), False)
+        self.assertEqual(sum(1 for f in findings if f.blocking and "ukendt" in f.message), 1)
+
+    def test_e03_uncited_source_blocks(self):
+        findings = cr.rule_e03(ws_of("Tekst [@a].\n", kilder={"a": "x", "b": "y"}), False)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("b", findings[0].message)
+
+    def test_e03_multiple_keys_and_pages(self):
+        text = "Tekst [@a, s. 12] og [@a; @b].\n"
+        self.assertEqual(cr.rule_e03(ws_of(text, kilder={"a": "x", "b": "y"}), False), [])
+
+    def test_e03_missing_kilder_with_citation_blocks(self):
+        findings = cr.rule_e03(ws_of("Tekst [@a].\n", kilder=None), False)
+        self.assertTrue(findings and findings[0].blocking)
+
+    def test_e03_missing_kilder_without_citation_ok(self):
+        self.assertEqual(cr.rule_e03(ws_of("Tekst.\n", kilder=None), False), [])
+
+    def test_e04_flags_chatgpt_source(self):
+        ws = ws_of("T [@x].\n", kilder={"x": "ChatGPT. (2025). Svar.", "y": "Forfatter. (2024). Bog."})
+        findings = cr.rule_e04(ws, False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+        self.assertIn("x", findings[0].message)
+
+    def test_e05_blocking_only_final(self):
+        ws = ws_of("Tekst [MANGLER: kilde]\n")
+        draft = cr.rule_e05(ws, False)
+        final = cr.rule_e05(ws, True)
+        self.assertEqual(len(draft), 1)
+        self.assertFalse(draft[0].blocking)
+        self.assertEqual(len(final), 1)
+        self.assertTrue(final[0].blocking)
+
+
+class RuleLTests(unittest.TestCase):
+    def test_l02_flags_unexplained_abbreviation(self):
+        findings = cr.rule_l02(ws_of("Vi bruger KPI i alt. Se også EU.\n"), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+        self.assertIn("KPI", findings[0].message)
+
+    def test_l02_explained_abbreviation_ok(self):
+        text = "Nøgletal (KPI) bruges. Senere KPI igen.\n"
+        self.assertEqual(cr.rule_l02(ws_of(text), False), [])
+
+    def test_l04_caption_without_mention_blocks(self):
+        text = "Indledning.\n\nTabel 1: Data\n\nSlut.\n"
+        findings = cr.rule_l04(ws_of(text), False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+
+    def test_l04_mention_in_previous_paragraph_ok(self):
+        text = "Som tabel 1 viser.\n\nTabel 1: Data\n\n| a | b |\n"
+        self.assertEqual(cr.rule_l04(ws_of(text), False), [])
+
+    def test_l04_mention_in_next_paragraph_ok(self):
+        text = "Start.\n\nFigur 2: Graf\n\nFigur 2 viser udvikling.\n"
+        self.assertEqual(cr.rule_l04(ws_of(text), False), [])
+
+    def test_l04_mention_elsewhere_is_advice(self):
+        text = "Se figur 1 her.\n\nMellem.\n\nMere.\n\nFigur 1: Graf\n\nSlut.\n\nEnd.\n"
+        findings = cr.rule_l04(ws_of(text), False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+    def test_l07_lists_cross_references(self):
+        findings = cr.rule_l07(ws_of("Se afsnit 2 og jf. afsnit 3. Se bilag 1.\n"), False)
+        self.assertEqual(len(findings), 3)
+        self.assertFalse(any(f.blocking for f in findings))
+
+    def test_l08_unreferenced_appendix_blocks(self):
+        text = "# R\n\nSe bilag 1.\n\n## Bilag\n\n### Bilag 1\n\nA\n\n### Bilag 2\n\nB\n"
+        findings = cr.rule_l08(ws_of(text), False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+        self.assertIn("Bilag 2", findings[0].message)
+
+    def test_l08_mention_inside_appendix_does_not_count(self):
+        text = "# R\n\n## Bilag\n\n### Bilag 1\n\nSe bilag 1 her.\n"
+        self.assertEqual(len(cr.rule_l08(ws_of(text), False)), 1)
+
+
+class RuleI02Tests(unittest.TestCase):
+    def test_i02_advises_when_declaration_missing(self):
+        ws = ws_of("T\n", brief={"ai_declaration": "ja"}, status_text="# Status\n")
+        findings = cr.rule_i02(ws, False)
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].blocking)
+
+    def test_i02_ok_with_heading(self):
+        ws = ws_of("T\n", brief={"ai_declaration": "ja"}, status_text="# Status\n\n## AI-hjælp\n")
+        self.assertEqual(cr.rule_i02(ws, False), [])
+
+    def test_i02_silent_when_nej(self):
+        self.assertEqual(cr.rule_i02(ws_of("T\n", brief={"ai_declaration": "nej"}), False), [])
+
+
+S4_FILES = {
+    "brief.md": (
+        "---\nmode: write\nprofile: notat\ncontext: arbejde\n"
+        "required_sections: Resumé;Baggrund;Anbefaling\ncitation_style: apa7\nai_declaration: nej\n---\n\n"
+        "# Brief\nModtager: ledelsen. Formål: beslutning om nyt lager.\n"
+    ),
+    "status.md": "---\nphase: tjek\nupdated: 2026-12-07\n---\n\n# Status\nUdkast færdigt. Tjek mangler.\n",
+    "fakta.md": (
+        "# Fakta\n\n| ID | Fakta | Værdi | Kilde | Placering |\n"
+        "|----|-------|-------|-------|-----------|\n"
+        "| F1 | Nuværende lagerkapacitet | «2.400 paller» | lager2025 | «s. 3» |\n"
+    ),
+    "kilder.md": "# Kilder\n\n- [@lager2025] Logistik. (2025). Lagerrapport 2025. Intern rapport.\n",
+    "rapport.md": (
+        "# Notat om nyt lager\n\n## Resumé\n\n"
+        "Vi anbefaler at udvide lageret. Omkostningen er 1.234,5 mio. kr.\n\n"
+        "## Baggrund\n\n"
+        "Lageret rummer i dag 2.400 paller <!-- F1 --> [@lager2025]. Se bilag 1 for tallene.\n\n"
+        "## Anbefaling\n\nUdvid lageret i 2027.\n\n"
+        "## Bilag\n\n### Bilag 1\n\nPalletal pr. kvartal.\n\n### Bilag 2\n\nEkstra tabeller.\n"
+    ),
+}
+
+
+class RegressionTests(unittest.TestCase):
+    def test_s4_eval_workspace(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            ws_dir = make_ws(root, S4_FILES, "rapport")
+            ws = cr.load_workspace(ws_dir, cwd=root)
+            findings = cr.run_checks(ws, False)
+            self.assertEqual(rules_of(findings, True), {"E02", "L08"})
+            e02 = " ".join(f.message for f in findings if f.rule == "E02")
+            self.assertIn("1.234,5", e02)
+            self.assertNotIn("2027", e02)
+            self.assertNotIn("2.400", e02)
+
+    def test_selftest_passes_on_shipped_fixtures(self):
+        fixtures = SCRIPTS / "fixtures"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            pass_ws = cr.load_workspace(fixtures / "pass", cwd=fixtures)
+            fail_ws = cr.load_workspace(fixtures / "fail", cwd=fixtures)
+            self.assertEqual(rules_of(cr.run_checks(pass_ws, True), True), set())
+            self.assertEqual(
+                rules_of(cr.run_checks(fail_ws, True), True),
+                {"E02", "E03", "E04", "L04", "L08", "Q04"},
+            )
+            self.assertTrue(cr.selftest(fixtures))
+            proc = subprocess.run(
+                [sys.executable, str(CLI), "--selftest"], cwd=str(root), env=ENV, capture_output=True, text=True
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertTrue(proc.stdout.strip())
+            self.assertEqual(list(root.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

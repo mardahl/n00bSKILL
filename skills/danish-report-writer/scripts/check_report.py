@@ -247,7 +247,297 @@ def rule_e07(ws: Workspace, final: bool) -> List[Finding]:
     return findings
 
 
-RULES: List[Callable[[Workspace, bool], List[Finding]]] = [rule_e07]
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+CAPTION_RE = re.compile(r"^\s*(Tabel|Figur)\s+(\d+)\s*:", re.IGNORECASE)
+MARKER_ID_RE = re.compile(r"<!--\s*(F\d+)\s*-->")
+COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+CITE_RE = re.compile(r"\[(@[^\]\n]*)\]")
+CITE_KEY_RE = re.compile(r"@([A-Za-z0-9_-]+)")
+NUMBER_RE = re.compile(
+    r"(?<!\w)(?<!\d[.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:(\s?%))?(?!\w)"
+)
+MONTHS = "januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december"
+E02_EXCLUDE_RES = [
+    re.compile(r"\b(?:bilag|tabel|figur)\s+\d+", re.IGNORECASE),
+    re.compile(r"\bs\.\s*\d+(?:\s*[-–]\s*\d+)?", re.IGNORECASE),
+    re.compile(r"\b(?:afsnit|kapitel|sektion)\s+\d+(?:\.\d+)*", re.IGNORECASE),
+    re.compile(r"\b\d{1,2}\.\s*(?:" + MONTHS + r")\b", re.IGNORECASE),
+    re.compile(r"^\s*\d[.)](?=\s)"),
+]
+YEAR_RE = re.compile(r"(?:19|20)\d\d")
+BAD_SOURCE_RE = re.compile(
+    r"google\.[a-z.]+/search|images\.google|chatgpt|chat\.openai|claude\.ai|gemini\.google"
+    r"|copilot\.microsoft|bing\.com/search|billedsøgning",
+    re.IGNORECASE,
+)
+ABBREV_RE = re.compile(r"\b[A-ZÆØÅ]{2,6}\b")
+ABBREV_ALLOW = {"EU", "DK", "FN", "USA", "OK", "PDF"}
+XREF_RE = re.compile(r"\b(?:se afsnit|jf\. afsnit|se kapitel|se bilag)\b", re.IGNORECASE)
+BILAG_HEADING_RE = re.compile(r"^bilag\s+(\d+)\b", re.IGNORECASE)
+
+
+def _mode(ws: Workspace) -> str:
+    return ws.brief.get("mode", "").strip().lower()
+
+
+def _blank(pattern: "re.Pattern[str]", text: str) -> str:
+    """Erstat match med mellemrum, men bevar linjeskift (linjetal ændres ikke)."""
+    return pattern.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+
+
+def _lineno(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def _headings(stripped: str) -> List[Tuple[int, int, str]]:
+    result: List[Tuple[int, int, str]] = []
+    for i, line in enumerate(stripped.splitlines(), start=1):
+        m = HEADING_RE.match(line)
+        if m:
+            result.append((i, len(m.group(1)), m.group(2).strip()))
+    return result
+
+
+def _blocks(stripped: str, split_rows: bool) -> List[List[Tuple[int, str]]]:
+    """Afsnit som lister af (linjenummer, tekst). Overskrifter og tomme linjer skiller afsnit."""
+    blocks: List[List[Tuple[int, str]]] = []
+    current: List[Tuple[int, str]] = []
+    for i, line in enumerate(stripped.splitlines(), start=1):
+        if not line.strip() or HEADING_RE.match(line):
+            if current:
+                blocks.append(current)
+                current = []
+            continue
+        if split_rows and line.strip().startswith("|"):
+            if current:
+                blocks.append(current)
+                current = []
+            blocks.append([(i, line)])
+            continue
+        current.append((i, line))
+    if current:
+        blocks.append(current)
+    return blocks
+
+
+def _body_text(stripped: str) -> str:
+    """Brødtekst: uden overskrifter og billedtekster, linjetal bevaret."""
+    lines = []
+    for line in stripped.splitlines():
+        lines.append("" if HEADING_RE.match(line) or CAPTION_RE.match(line) else line)
+    return "\n".join(lines)
+
+
+def rule_q04(ws: Workspace, final: bool) -> List[Finding]:
+    raw = ws.brief.get("required_sections")
+    if raw is None:
+        return [Finding("Q04", False, "brief.md", "required_sections mangler i brief.md. Tjek af obligatoriske afsnit er sprunget over.")]
+    required = [s.strip() for s in raw.split(";") if s.strip()]
+    present = {h[2].lower() for h in _headings(strip_code(ws.rapport))}
+    return [
+        Finding("Q04", True, "rapport.md", f"Obligatorisk afsnit mangler: {name}.")
+        for name in required
+        if name.lower() not in present
+    ]
+
+
+def rule_e01(ws: Workspace, final: bool) -> List[Finding]:
+    advisory = _mode(ws) in ("coach", "audit")
+    if ws.fakta is None:
+        blocking = _mode(ws) == "write"
+        return [Finding("E01", blocking, "fakta.md", "fakta.md mangler. Faktamarkører kan ikke tjekkes.")]
+    text = strip_code(ws.rapport)
+    findings: List[Finding] = []
+    seen = set()
+    for m in MARKER_ID_RE.finditer(text):
+        fid = m.group(1)
+        if fid in ws.fakta or fid in seen:
+            continue
+        seen.add(fid)
+        findings.append(
+            Finding("E01", not advisory, f"rapport.md:{_lineno(text, m.start())}", f"Faktamarkør {fid} findes ikke i fakta.md.")
+        )
+    return findings
+
+
+def _numbers_in(text: str) -> List[str]:
+    for rx in E02_EXCLUDE_RES:
+        text = rx.sub(" ", text)
+    found: List[str] = []
+    for m in NUMBER_RE.finditer(text):
+        num, pct = m.group(1), m.group(2)
+        if not pct and YEAR_RE.fullmatch(num):
+            continue
+        found.append(num + (" %" if pct else ""))
+    return found
+
+
+def rule_e02(ws: Workspace, final: bool) -> List[Finding]:
+    advisory = _mode(ws) in ("coach", "audit") or ws.fakta is None
+    stripped = strip_code(ws.rapport)
+    findings: List[Finding] = []
+    for block in _blocks(stripped, split_rows=True):
+        raw = "\n".join(t for _, t in block if not CAPTION_RE.match(t))
+        if FACT_MARKER_RE.search(raw):
+            continue
+        cleaned = CITE_RE.sub(" ", COMMENT_RE.sub(" ", raw))
+        nums = _numbers_in(cleaned)
+        if not nums:
+            continue
+        line = block[0][0]
+        for ln, t in block:
+            if _numbers_in(CITE_RE.sub(" ", COMMENT_RE.sub(" ", t))):
+                line = ln
+                break
+        if advisory:
+            msg = "Tal at kontrollere mod kilde: " + ", ".join(nums) + "."
+        else:
+            msg = "Tal uden faktamarkør i samme afsnit eller tabelrække: " + ", ".join(nums) + "."
+        findings.append(Finding("E02", not advisory, f"rapport.md:{line}", msg))
+    return findings
+
+
+def _cited_keys(text: str) -> List[Tuple[str, int]]:
+    out: List[Tuple[str, int]] = []
+    for m in CITE_RE.finditer(text):
+        line = _lineno(text, m.start())
+        for km in CITE_KEY_RE.finditer(m.group(1)):
+            out.append((km.group(1), line))
+    return out
+
+
+def rule_e03(ws: Workspace, final: bool) -> List[Finding]:
+    cited = _cited_keys(strip_code(ws.rapport))
+    if ws.kilder is None:
+        if not cited:
+            return []
+        return [Finding("E03", True, f"rapport.md:{cited[0][1]}", "Der er henvisninger, men kilder.md mangler.")]
+    findings: List[Finding] = []
+    seen = set()
+    for key, line in cited:
+        if key not in ws.kilder and key not in seen:
+            seen.add(key)
+            findings.append(Finding("E03", True, f"rapport.md:{line}", f"Henvisning [@{key}] findes ikke i kilder.md."))
+    used = {k for k, _ in cited}
+    for key in ws.kilder:
+        if key not in used:
+            findings.append(Finding("E03", True, "kilder.md", f"Kilden [@{key}] bruges ikke i rapporten."))
+    return findings
+
+
+def rule_e04(ws: Workspace, final: bool) -> List[Finding]:
+    if not ws.kilder:
+        return []
+    return [
+        Finding("E04", True, "kilder.md", f"Kilden [@{key}] er en søgemaskine eller AI-tjeneste, ikke en kilde.")
+        for key, entry in ws.kilder.items()
+        if BAD_SOURCE_RE.search(entry)
+    ]
+
+
+def rule_e05(ws: Workspace, final: bool) -> List[Finding]:
+    text = strip_code(ws.rapport)
+    findings: List[Finding] = []
+    pos = text.find("[MANGLER:")
+    while pos != -1:
+        findings.append(
+            Finding("E05", final, f"rapport.md:{_lineno(text, pos)}", "Markeret som manglende ([MANGLER: …]). Løs det før aflevering.")
+        )
+        pos = text.find("[MANGLER:", pos + 1)
+    return findings
+
+
+def rule_l02(ws: Workspace, final: bool) -> List[Finding]:
+    text = _blank(CITE_RE, _blank(COMMENT_RE, _body_text(strip_code(ws.rapport))))
+    findings: List[Finding] = []
+    seen = set()
+    for m in ABBREV_RE.finditer(text):
+        tok = m.group(0)
+        if tok in seen or tok in ABBREV_ALLOW:
+            continue
+        seen.add(tok)
+        start = max(text.rfind(c, 0, m.start()) for c in ".!?\n") + 1
+        ends = [e for e in (text.find(c, m.end()) for c in ".!?\n") if e != -1]
+        end = min(ends) if ends else len(text)
+        if "(" not in text[start:end]:
+            findings.append(
+                Finding("L02", False, f"rapport.md:{_lineno(text, m.start())}", f"Forkortelsen {tok} er ikke forklaret ved første brug.")
+            )
+    return findings
+
+
+def _mentions(text: str, kind: str, num: str) -> bool:
+    return re.search(r"\b" + kind + r"\s+" + num + r"\b", text, re.IGNORECASE) is not None
+
+
+def rule_l04(ws: Workspace, final: bool) -> List[Finding]:
+    stripped = strip_code(ws.rapport)
+    blocks = _blocks(stripped, split_rows=False)
+    texts = ["\n".join(t for _, t in b if not CAPTION_RE.match(t)) for b in blocks]
+    findings: List[Finding] = []
+    for idx, block in enumerate(blocks):
+        for ln, t in block:
+            m = CAPTION_RE.match(t)
+            if not m:
+                continue
+            kind, num = m.group(1).lower(), m.group(2)
+            near = texts[max(0, idx - 1) : idx + 2]
+            label = f"{m.group(1).capitalize()} {num}"
+            if any(_mentions(x, kind, num) for x in near):
+                continue
+            if any(_mentions(x, kind, num) for x in texts):
+                findings.append(
+                    Finding("L04", False, f"rapport.md:{ln}", f"{label} nævnes i teksten, men ikke ved siden af billedteksten.")
+                )
+            else:
+                findings.append(Finding("L04", True, f"rapport.md:{ln}", f"{label} henvises ikke til i teksten."))
+    return findings
+
+
+def rule_l07(ws: Workspace, final: bool) -> List[Finding]:
+    text = strip_code(ws.rapport)
+    return [
+        Finding("L07", False, f"rapport.md:{_lineno(text, m.start())}", f"Krydshenvisning «{m.group(0)}». Tjek at målet findes.")
+        for m in XREF_RE.finditer(text)
+    ]
+
+
+def rule_l08(ws: Workspace, final: bool) -> List[Finding]:
+    stripped = strip_code(ws.rapport)
+    heads = _headings(stripped)
+    appendices = [(ln, lvl, m.group(1)) for ln, lvl, txt in heads if lvl >= 2 for m in [BILAG_HEADING_RE.match(txt)] if m]
+    if not appendices:
+        return []
+    total = len(stripped.splitlines())
+    start, end = appendices[0][0], total + 1
+    for ln, lvl, txt in heads:
+        if lvl <= 2 and txt.lower() == "bilag":
+            start = ln
+            end = next((l2 for l2, v2, _ in heads if l2 > ln and v2 <= lvl), total + 1)
+            break
+    lines = _body_text(stripped).splitlines()
+    outside = "\n".join(t for i, t in enumerate(lines, start=1) if i < start or i >= end)
+    return [
+        Finding("L08", True, f"rapport.md:{ln}", f"Bilag {num} nævnes ikke i brødteksten.")
+        for ln, _, num in appendices
+        if not _mentions(outside, "bilag", num)
+    ]
+
+
+def rule_i02(ws: Workspace, final: bool) -> List[Finding]:
+    if ws.brief.get("ai_declaration", "").strip().lower() != "ja":
+        return []
+    for line in ws.status_text.splitlines():
+        m = HEADING_RE.match(line)
+        if m and m.group(2).strip().lower() == "ai-hjælp":
+            return []
+    return [Finding("I02", False, "status.md", "AI-erklæring er sat til ja, men status.md har ingen overskrift «AI-hjælp».")]
+
+
+RULES: List[Callable[[Workspace, bool], List[Finding]]] = [
+    rule_e07, rule_q04, rule_e01, rule_e02, rule_e03, rule_e04, rule_e05,
+    rule_l02, rule_l04, rule_l07, rule_l08, rule_i02,
+]
 
 
 def run_checks(ws: Workspace, final: bool) -> List[Finding]:
@@ -313,11 +603,51 @@ def _write_tjek(path: Path, section: str) -> None:
         raise
 
 
+EXPECTED_FAIL_RULES = {"E02", "E03", "E04", "L04", "L08", "Q04"}
+
+
+def selftest(fixtures_dir: Path) -> bool:
+    """Kør tjekket på de medfølgende eksempler. Skriver ingen filer."""
+    fixtures_dir = Path(fixtures_dir)
+    try:
+        pass_ws = load_workspace(fixtures_dir / "pass", cwd=fixtures_dir)
+        fail_ws = load_workspace(fixtures_dir / "fail", cwd=fixtures_dir)
+    except WorkspaceError as err:
+        print(f"Selvtest fejlede: {err.message_da}")
+        return False
+    pass_rules = {f.rule for f in run_checks(pass_ws, True) if f.blocking}
+    fail_rules = {f.rule for f in run_checks(fail_ws, True) if f.blocking}
+    ok = True
+    if pass_rules:
+        ok = False
+        print("Selvtest fejlede: godkendt eksempel har blokerende fund: " + ", ".join(sorted(pass_rules)))
+    else:
+        print("Godkendt eksempel: ingen blokerende fund (som forventet).")
+    if fail_rules != EXPECTED_FAIL_RULES:
+        ok = False
+        print(
+            "Selvtest fejlede: fejlende eksempel gav "
+            + (", ".join(sorted(fail_rules)) or "ingen")
+            + "; forventet "
+            + ", ".join(sorted(EXPECTED_FAIL_RULES))
+            + "."
+        )
+    else:
+        print("Fejlende eksempel: " + ", ".join(sorted(fail_rules)) + " (som forventet).")
+    print("Selvtest bestået." if ok else "Selvtest ikke bestået.")
+    return ok
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Statisk tjek af rapportarbejdsmappe.")
-    parser.add_argument("workspace")
+    parser.add_argument("workspace", nargs="?")
     parser.add_argument("--final", action="store_true")
+    parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args(argv)
+    if args.selftest:
+        return 0 if selftest(Path(__file__).resolve().parent / "fixtures") else 1
+    if not args.workspace:
+        parser.error("arbejdsmappe mangler")
     ws_path = Path(args.workspace)
     try:
         ws = load_workspace(ws_path, cwd=Path.cwd())
