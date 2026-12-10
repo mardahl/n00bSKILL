@@ -24,7 +24,7 @@ Order inside the analysis: `redegørelse` (what is known) → `undersøgelse` (w
 
 Must answer the `problemformulering` directly (rule `Q02`). Echo the question in one line, then answer in the first sentence. Use only findings that exist in the analysis or `fakta.md` (rule `Q03`).
 
-Repair recipe when a conclusion only summarises: (1) copy the question, (2) write an answer sentence only from existing analysis/facts, (3) where support is missing, insert `[MANGLER: <what evidence is missing>]` and ask the writer or the material reader for it. Never invent causes, findings or recommendations. In coach mode, show the recipe and let the writer write the text.
+Repair recipe when a conclusion only summarises: (1) copy the question, (2) write an answer sentence only from existing analysis/facts, (3) where support is missing, insert `[MANGLER: <what evidence is missing>]` and ask the writer or the material reader for it. Never invent causes, findings or recommendations. In `coach` or `audit` mode, show the recipe and let the writer write the text.
 
 ## Optional sections
 
@@ -49,7 +49,7 @@ Rules:
 
 ## 9-part synopsis (planning only)
 
-Use as a planning gate for a `synopsis` or before drafting. Each point is one to three full sentences, not keywords. In coach mode the writer writes the sentences; you ask the questions.
+Use as a planning gate for a `synopsis` or before drafting. Each point is one to three full sentences, not keywords. In `coach` or `audit` mode the writer writes the sentences; you ask the questions.
 
 1. `Mit emne er …`
 2. `Det er et "problem", at …`
