@@ -18,7 +18,7 @@ import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 MAX_BYTES = 10 * 1024 * 1024
 STATIC_HEADING = "## Statisk tjek"
@@ -30,7 +30,7 @@ INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 FAKTA_ID_RE = re.compile(r"F\d+")
 KILDE_RE = re.compile(r"^\s*-\s*\[@([A-Za-z0-9_-]+)\]\s*(.*?)\s*$")
 TABLE_SEP_RE = re.compile(r"^:?-+:?$")
-FAKTA_DEFAULT_HEADER = ["ID", "Fakta", "Værdi", "Kilde", "Placering"]
+UNCLOSED_FENCE_MSG = "Kodeblok er ikke lukket. Luk den, ellers kan tjekket ikke læse resten korrekt."
 
 
 class WorkspaceError(Exception):
@@ -73,22 +73,44 @@ def parse_header(text: str) -> Dict[str, str]:
     return {}
 
 
-def strip_code(text: str) -> str:
-    out: List[str] = []
-    fence: Optional[str] = None
-    for line in text.splitlines():
-        if fence is None:
-            m = FENCE_RE.match(line)
-            if m:
-                fence = m.group(1)
-                out.append("")
-                continue
-            out.append(INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), line))
-        else:
-            stripped = line.strip()
+def _scan_fences(lines: List[str]) -> Tuple[List[bool], Optional[int]]:
+    """Markerer linjer i fenced kode. Returnerer (maske, 1-baseret linje for første ulukkede fence)."""
+    mask = [False] * len(lines)
+    i = 0
+    n = len(lines)
+    while i < n:
+        m = FENCE_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        fence = m.group(1)
+        close = None
+        for j in range(i + 1, n):
+            stripped = lines[j].strip()
             if stripped.startswith(fence) and set(stripped) <= {fence[0]}:
-                fence = None
+                close = j
+                break
+        if close is None:
+            return mask, i + 1
+        for k in range(i, close + 1):
+            mask[k] = True
+        i = close + 1
+    return mask, None
+
+
+def find_unclosed_fence(text: str) -> Optional[int]:
+    return _scan_fences(text.splitlines())[1]
+
+
+def strip_code(text: str) -> str:
+    lines = text.splitlines()
+    mask, _ = _scan_fences(lines)
+    out: List[str] = []
+    for line, in_code in zip(lines, mask):
+        if in_code:
             out.append("")
+        else:
+            out.append(INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), line))
     return "\n".join(out) + ("\n" if text.endswith("\n") else "")
 
 
@@ -117,8 +139,7 @@ def parse_fakta(text: str) -> Dict[str, Dict[str, str]]:
             continue
         if not cells or not FAKTA_ID_RE.fullmatch(cells[0]):
             continue
-        columns = header if header else FAKTA_DEFAULT_HEADER
-        row = {name: (cells[i] if i < len(cells) else "") for i, name in enumerate(columns)}
+        row = {name: (cells[i] if i < len(cells) else "") for i, name in enumerate(header)}
         result[cells[0]] = row
     return result
 
@@ -142,18 +163,27 @@ def _read_text(path: Path, name: str) -> Optional[str]:
         return None
     if os.path.islink(path):
         raise WorkspaceError(f"{name} er et symlink. Det må ikke bruges.")
-    st = path.lstat()
-    if not stat.S_ISREG(st.st_mode):
-        raise WorkspaceError(f"{name} er ikke en almindelig fil.")
-    if st.st_size > MAX_BYTES:
-        raise WorkspaceError(f"{name} er større end 10 MB.")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
     try:
-        with open(path, "r", encoding="utf-8", newline="") as fh:
-            return fh.read()
-    except UnicodeDecodeError:
-        raise WorkspaceError(f"{name} er ikke gyldig UTF-8.")
+        fd = os.open(path, flags)
     except OSError:
         raise WorkspaceError(f"{name} kunne ikke læses.")
+    try:
+        with os.fdopen(fd, "rb") as fh:
+            st = os.fstat(fh.fileno())
+            if not stat.S_ISREG(st.st_mode):
+                raise WorkspaceError(f"{name} er ikke en almindelig fil.")
+            if st.st_size > MAX_BYTES:
+                raise WorkspaceError(f"{name} er større end 10 MB.")
+            data = fh.read(MAX_BYTES + 1)
+    except OSError:
+        raise WorkspaceError(f"{name} kunne ikke læses.")
+    if len(data) > MAX_BYTES:
+        raise WorkspaceError(f"{name} er større end 10 MB.")
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise WorkspaceError(f"{name} er ikke gyldig UTF-8.")
 
 
 def load_workspace(path: Path, cwd: Path) -> Workspace:
@@ -189,8 +219,18 @@ def load_workspace(path: Path, cwd: Path) -> Workspace:
 
 
 def rule_e07(ws: Workspace, final: bool) -> List[Finding]:
-    text = strip_code(ws.rapport)
     findings: List[Finding] = []
+    unclosed = find_unclosed_fence(ws.rapport)
+    if unclosed is not None:
+        findings.append(
+            Finding(
+                rule="E07",
+                blocking=True,
+                location=f"rapport.md:{unclosed}",
+                message=UNCLOSED_FENCE_MSG,
+            )
+        )
+    text = strip_code(ws.rapport)
     pos = text.find(COMMENT_START)
     while pos != -1:
         if not FACT_MARKER_RE.match(text, pos):
@@ -229,8 +269,16 @@ def render_findings(findings: List[Finding]) -> str:
 
 def write_tjek(path: Path, section: str) -> None:
     path = Path(path)
+    try:
+        _write_tjek(path, section)
+    except OSError:
+        raise WorkspaceError("tjek.md kunne ikke skrives.")
+
+
+def _write_tjek(path: Path, section: str) -> None:
     if os.path.islink(path):
         raise WorkspaceError("tjek.md er et symlink. Det må ikke skrives.")
+    existed = os.path.lexists(path)
     existing = _read_text(path, "tjek.md")
     body = section.rstrip("\n") + "\n"
 
@@ -254,10 +302,13 @@ def write_tjek(path: Path, section: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
             fh.write(new_text)
-        os.chmod(tmp, 0o644)
+        if existed:
+            os.chmod(tmp, stat.S_IMODE(os.stat(path).st_mode))
+        else:
+            os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     except BaseException:
-        if os.path.exists(tmp):
+        if os.path.lexists(tmp):
             os.unlink(tmp)
         raise
 
@@ -272,7 +323,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         ws = load_workspace(ws_path, cwd=Path.cwd())
         findings = run_checks(ws, args.final)
         section = render_findings(findings)
-        write_tjek(ws_path / "tjek.md", section)
+        write_tjek(ws_path.resolve(strict=True) / "tjek.md", section)
     except WorkspaceError as err:
         print(err.message_da, file=sys.stderr)
         return 2

@@ -209,5 +209,54 @@ class CliTests(unittest.TestCase):
             self.assertEqual(self.run_cli(clean, elsewhere).returncode, 2)
 
 
+class UnclosedFenceTests(unittest.TestCase):
+    def test_find_unclosed_fence_returns_fence_line(self):
+        self.assertEqual(cr.find_unclosed_fence("Tekst\n```\nfortsat\n"), 2)
+
+    def test_find_unclosed_fence_none_when_closed(self):
+        self.assertIsNone(cr.find_unclosed_fence("Tekst\n```\nkode\n```\nSlut\n"))
+
+    def test_strip_code_keeps_content_after_unclosed_fence(self):
+        out = cr.strip_code("Tekst\n```\n<!-- note -->\n")
+        self.assertIn("<!-- note -->", out)
+
+    def test_unclosed_fence_flags_fence_and_later_comment(self):
+        findings = cr.rule_e07(make_workspace("Tekst\n```\nfortsat\n<!-- note -->\n"), False)
+        self.assertEqual([f.location for f in findings], ["rapport.md:2", "rapport.md:4"])
+        self.assertEqual([f.rule for f in findings], ["E07", "E07"])
+        self.assertTrue(all(f.blocking for f in findings))
+        self.assertIn("ikke lukket", findings[0].message)
+
+
+class WriteErrorTests(unittest.TestCase):
+    def test_write_tjek_preserves_existing_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = make_ws(Path(tmp), {"tjek.md": "## Statisk tjek\n\nGammel.\n"})
+            tjek = ws / "tjek.md"
+            tjek.chmod(0o600)
+            cr.write_tjek(tjek, "## Statisk tjek\n\nIngen fund.\n")
+            self.assertEqual(os.stat(tjek).st_mode & 0o777, 0o600)
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "kører som root")
+    def test_cli_write_error_exits_2_with_danish_message(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ws = make_ws(root, {"rapport.md": "Ren tekst.\n"}, name="ro")
+            ws.chmod(0o555)
+            try:
+                proc = subprocess.run(
+                    [sys.executable, str(CLI), str(ws)],
+                    cwd=str(root),
+                    env=ENV,
+                    capture_output=True,
+                    text=True,
+                )
+            finally:
+                ws.chmod(0o755)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("tjek.md kunne ikke skrives.", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
