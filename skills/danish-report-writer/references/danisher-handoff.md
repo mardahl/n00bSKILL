@@ -13,6 +13,7 @@ Repo: https://github.com/mardahl/n00bSKILL · skill path `skills/danisher/` · p
 ## 2. The writer's answer
 
 Phase `sprog` with no recorded decision: rerun `check_workspace.py`; it prints the `SPØRG:` line. Relay it and stop. Do nothing else in that turn: no language pass, no edit of `rapport.md`, no `status.md` decision, no install.
+If the script prints no `SPØRG:` line and `status.md` has no decision, danisher is already installed: hand off to it (section 6).
 
 Record the answer in `status.md` `## Beslutninger` as `- danisher: ja` or `- danisher: nej`, only after the writer has answered. "Ved ikke" means `nej`: never install on a default. If the writer ignores the question, the script asks again on the next run; record no decision for them.
 
