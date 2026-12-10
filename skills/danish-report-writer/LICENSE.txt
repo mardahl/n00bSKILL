@@ -18,17 +18,80 @@ Credit line:
   Based on danish-report-writer by Michael Mardahl, https://github.com/mardahl/n00bSKILL,
   licensed under CC BY-SA 4.0. Changes: <what you changed>.
 
-Versions released before this licence change were published under MIT and
-stay MIT for anyone who already has them.
+Versions released before the licence change in 1.0.1 were published under
+MIT and stay MIT for anyone who already has them.
 
 Code blocks inside the Markdown files may also be used under the MIT
-License: https://github.com/mardahl/n00bSKILL/blob/main/LICENSE-MIT
+License below.
 
 ------------------------------------------------------------------------
 
-SOURCES
+CODE: MIT
 
-The guidance paraphrases and links Per Salling's "Skriv bedre rapporter!"
-article series on Omatskrive.dk:
+Code in this skill (scripts/check_workspace.py, scripts/check_report.py and code blocks inside the Markdown files) is licensed under the MIT License below.
+
+MIT License
+
+Copyright (c) 2026 Michael Mardahl
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+
+SOURCES AND THIRD-PARTY NOTICES
+
+Omatskrive.dk: the guidance paraphrases and links Per Salling's "Skriv bedre
+rapporter!" article series:
 https://www.omatskrive.dk/rapportteknik/skriv-bedre-rapporter-serie/
 No text from the series is reproduced. See references/source-notes.md.
+
+Matt Pocock, mattpocock/skills (https://github.com/mattpocock/skills): the
+interview method is paraphrased from his grilling skill. No text is copied.
+His licence notice, as published in that repository:
+
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Skrivopgave.dk (Københavns Biblioteker), "Synopsis"
+(https://skrivopgave.kk.dk/begynd-her/opgavetyper/den-danskfaglige-opgave/synopsis):
+licensed CC BY-NC-SA 2.5 DK (NonCommercial). Only facts were paraphrased
+into references/profiles.md; no text was copied.
+
+Other profile sources (ministry guides, universities, agencies and others,
+P1-P19): public pages, facts paraphrased and linked. See "Profile sources" in
+references/source-notes.md for each source, link and check date.

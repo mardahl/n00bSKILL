@@ -1,71 +1,77 @@
 # Danish Report Writer
 
-`danish-report-writer` helps AI agents plan, draft, revise, and audit Danish reports using Danish report-writing conventions: `problemformulering`, `synopsis`, `kilder`, `kildehenvisninger`, `rapportsprog`, `serviceafsnit`, and local `formalia`.
+`danish-report-writer` is an agent skill that helps you plan, write, coach and check Danish reports. It interviews you first (reader, purpose, local rules, the question), keeps facts and sources in files, runs static checks with a Python script, and has a fresh reviewer read the result.
 
-It is for students, workplace writers, and agents helping with Danish reports where the output must be useful to a defined reader rather than just sound academic.
+It is for students, workplace writers and business owners who have data, notes or figures and need a report from them. It works from a topic, from raw material, or from an existing report you want audited.
+
+## Install in short
+
+- **What do I install or upload?** The folder `skills/danish-report-writer/`, or the ready-made file [`package/danish-report-writer.skill`](package/danish-report-writer.skill).
+- **Where?** In OpenCode, Claude Code, Codex or Antigravity: copy the folder to the skill folder in [Install](#install). In hosted Claude (Team/Enterprise or claude.ai): upload the `.skill` file under Customize → Skills.
+- **Source or package?** `SKILL.md`, `references/` and `scripts/` are the source. The `.skill` file is a zip of exactly those files plus `README.md` and `LICENSE.txt`, renamed for upload.
+- **Credit:** Michael Mardahl. See [Attribution](#attribution) and [`LICENSE.txt`](LICENSE.txt).
 
 ## Kort på dansk
 
-Brug `danish-report-writer`, når en dansk rapport skal have styr på `problemformulering`, `synopsis`, kilder, analyse, konklusion og formalia, før sproget bliver pudset af.
+Brug `danish-report-writer`, når du skal skrive en rapport på dansk og vil have styr på tingene i den rigtige rækkefølge: hvem læser den, hvad skal den bruges til, hvilke krav gælder, og hvad er det egentlige spørgsmål. Først derefter kommer selve teksten.
 
-Den hjælper agenten med at stoppe op, før den bare skriver en pæn rapport om "noget med ...". Først skal læser, formål, krav, kilder og det egentlige spørgsmål være på plads.
+Skillen stiller spørgsmålene samlet, foreslår et svar til hvert og skriver dine "ved ikke" ind som åbne antagelser. Tal og påstande bliver knyttet til en faktaliste og en kildeliste, så ingenting står uden belæg. Til sidst tjekker den rapporten og peger på det, der skal rettes.
 
-Når rapporten hænger sammen fagligt, så kør gerne en sidste sprogpassage med [`danisher`](../danisher/). Den er bedre til den danske finish: stiv ChatGPT-dansk, oversatte engelske vendinger, konsulentsprog og den lidt for polerede tone.
+Du vælger selv, hvor meget den skriver. I en uddannelsesopgave er standarden, at du skriver, og agenten coacher. På arbejdet kan den skrive udkastet, hvis du siger til. Til sidste sprogpudsning kan du bruge [`danisher`](../danisher/).
 
-## What To Install
+## Requirements
 
-Install the source skill folder:
+- An agentic session with file access and a shell: Claude Cowork, Claude Code, OpenCode, Codex or Antigravity. A plain chat window is not enough. The skill checks this at the start and stops with a Danish message if the session cannot run it.
+- Python 3.9 or later (`python3`) for the check scripts. They use only the standard library.
+- Optional: the [`danisher`](../danisher/) skill for the final language pass. Without it the skill does a basic pass from `references/readability.md`.
 
-`skills/danish-report-writer/`
+## Install
 
-For Claude Team/Enterprise or anyone who wants one upload-ready file, use:
+Copy or symlink the whole folder, then restart the program (or reload skills).
 
-[`package/danish-report-writer.skill`](package/danish-report-writer.skill)
+| Program | Folder |
+|---|---|
+| OpenCode | `~/.config/opencode/skills/danish-report-writer/` (also reads `~/.claude/skills/` and `~/.agents/skills/`) |
+| Claude Code | `~/.claude/skills/danish-report-writer/` (personal skills; not read by Cowork or cloud sessions) |
+| Codex | `$HOME/.agents/skills/danish-report-writer/` |
+| Antigravity (App, CLI, IDE) | `~/.gemini/config/skills/danish-report-writer/` |
 
-Upload it in Claude Team/Enterprise under organization skills, then enable the skill for the relevant workspace or users.
+On Windows, `~` and `$HOME` mean your user profile folder.
+
+Hosted Claude (claude.ai, Cowork, Team/Enterprise): download [`package/danish-report-writer.skill`](package/danish-report-writer.skill), go to Customize → Skills, choose "+" → "Create skill" → "Upload a skill", and enable it. Organization admins upload it under organization skills.
 
 ## Files
 
-- `SKILL.md`: the source skill — overview, routing to reference files, working order, stop-and-fix triggers
-- `references/intake-and-modes.md`: work modes (`Guided intake`, `Fast assumptions`, `Existing report audit`), required pre-draft elements, 3-suggestion intake prompts
-- `references/synopsis-and-problemformulering.md`: narrowing `emne` → `problemformulering`, hypothesis rules, the 9-part synopsis template
-- `references/main-sections.md`: `indledning`, `analyseafsnit`, `konklusion` as a question-answer system
-- `references/sources-and-citations.md`: material classification, `kildekritik`, claim-level references, `kildefortegnelse`
-- `references/rapportsprog-and-process.md`: phased `skriveproces`, `rapportsprog`/`fagsprog` revision pass
-- `references/serviceafsnit-audit.md`: support sections as the report's `brugsanvisning`
-- `references/source-notes.md`: paraphrased article-by-article source notes from Omatskrive.dk's 12-part report-writing series (attribution and maintainer reference, not needed for normal report work)
-- `LICENSE.txt`: licence terms, a ready-made credit line and any third-party notices
+- `SKILL.md`: the hub: start sequence, entry modes, phases, blocking rules, stop-and-fix list
+- `references/interview.md`: the interview, "ved ikke" answers, coach mode, AI-use question
+- `references/workspace.md`: workspace files, shared formats, phases, resume, export
+- `references/rules.md`: all check rules, levels, mode effects, fix loop
+- `references/profiles.md`: report types (SRP, SOP, bachelorprojekt, notat, beslutningsoplæg and more)
+- `references/sections.md`: problemformulering, introduction, analysis, conclusion, support sections
+- `references/sources-and-citations.md`: what counts as a source, citation forms, kildefortegnelse
+- `references/method-and-data.md`: what a report says about method and data
+- `references/readability.md`: read-once test and language rules
+- `references/danisher-handoff.md`: detecting, installing and handing over to `danisher`
+- `references/agents/`: briefs for the material reader, section writer and reviewer subagents
+- `references/source-notes.md`: paraphrased source notes and profile sources (attribution, not needed for report work)
+- `scripts/check_workspace.py`, `scripts/check_report.py`, `scripts/fixtures/`: environment and report checks with their self-test fixtures
+- `LICENSE.txt`: licence terms, credit line and third-party notices
 - `README.md`: this landing page
-- `package/danish-report-writer.skill`: upload-ready Claude artifact
-
-## Install Locations
-
-For opencode, copy or symlink this folder into:
-
-```text
-~/.config/opencode/skills/danish-report-writer/
-.opencode/skills/danish-report-writer/
-```
-
-For Claude Code, copy or symlink this folder into:
-
-```text
-~/.claude/skills/danish-report-writer/
-```
-
-Restart the agent application after installing.
-
-## Source Versus Package
-
-`SKILL.md` plus `references/` is the source. The `.skill` file in `package/` is a zip archive renamed with the `.skill` extension for upload, not a separate skill folder.
+- `package/danish-report-writer.skill`: upload-ready package
+- `evals/` and `tests/`: scenarios, results and unit tests for maintainers. Not part of the package.
 
 ## Changelog
 
+- **2.0.0:** Rewritten as a workspace-based skill. Breaking changes: it now needs an agentic session with files and a shell (it stops with a Danish message in a plain chat) and Python 3.9 or later. It starts with a batched interview instead of a menu of working modes, supports topic-first, material-first and existing-report starts, and offers `write`, `coach` and `audit` modes. Work is kept in a `rapport/` folder (`brief.md`, `fakta.md`, `kilder.md`, `rapport.md`, `status.md` and more) and can be resumed. Adds a Python check of facts, citations, sections, tables and appendices, reviewer and section-writer briefs, 14 report-type profiles, a hand-off to `danisher`, and export steps. The reference files were renamed and merged; `SKILL.md` now points to the new ones.
 - **1.0.1:** Licence changed from MIT to CC BY-SA 4.0 for the skill text. Adds `LICENSE.txt` with the terms and a credit line; it is also inside the package. Versions released before this one stay MIT.
 - **1.0.0:** First numbered release. Earlier changes were not versioned.
 
 ## Attribution
 
-This skill is based primarily on Per Salling's `Skriv bedre rapporter!` article series on [Omatskrive.dk](https://www.omatskrive.dk/rapportteknik/skriv-bedre-rapporter-serie/). Source notes are paraphrased and linked in `references/source-notes.md`.
+Written by Michael Mardahl as part of `n00bSKILL`.
 
-Licence: skill text CC BY-SA 4.0. See [`LICENSE.txt`](LICENSE.txt) for the terms and how to credit this skill.
+- Based primarily on Per Salling's `Skriv bedre rapporter!` article series on [Omatskrive.dk](https://www.omatskrive.dk/rapportteknik/skriv-bedre-rapporter-serie/). Source notes are paraphrased and linked in `references/source-notes.md`; no text is reproduced.
+- The interview method (asking one question at a time with a recommended answer, and settling decisions step by step) is paraphrased from Matt Pocock's grilling skill in [mattpocock/skills](https://github.com/mattpocock/skills), MIT licence. No text is copied; his licence notice is in `LICENSE.txt`.
+- Report-type profiles use facts from public Danish sources (ministry guides, university and agency pages), listed with links in `references/source-notes.md` under "Profile sources". All are paraphrased. The synopsis page on skrivopgave.dk (Københavns Biblioteker) is CC BY-NC-SA 2.5 DK: only facts were paraphrased and no text was copied.
+
+Licence: skill text CC BY-SA 4.0, scripts MIT. See [`LICENSE.txt`](LICENSE.txt) for the terms and how to credit this skill.
