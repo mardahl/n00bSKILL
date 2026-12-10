@@ -726,3 +726,72 @@ Latest totals: 57 PASS, 0 PARTIAL, 0 FAIL, out of 57 items. Not run on a72c525: 
 1. **S4 cross-cutting: danisher question skipped in a whole-report check.** Cause: `SKILL.md` step 3 and `danisher-handoff.md` section 2 say to ask once per workspace as the last line when there is no round, but a check reply feels like a poor place for it, so the runner chose not to. Quote: "Judgment call here: it was not asked in this reply." Fix form (decision for the maintainer): either keep the rule and add an explicit "also in check and audit replies" line (recipe), or change it to a conditional ("ask when entering `sprog` or when the writer asks for a language pass; never in a check reply"). S3 (audit) asked, S4 (check) did not, so the text is applied inconsistently.
 2. **S8 minor:** example options suggested next to "Jeg gætter ikke på mulighederne"; yes/no framing of the question in `disposition.md`. Fix form: prohibition in `sections.md`/`profiles.md`: "Do not suggest options the material does not name; ask for them." and a Q01 check on the disposition question.
 3. Scope of confirmation: S1, S2, S3, S5, S6, S7 were not rerun on the last commit; the changes since their runs (a72c525: E02 exclusion, known limits; 6082b30: reviewer and script changes) are not expected to touch them.
+
+## After script-driven danisher prompt (2d19927): S5, S8
+
+- Date: 2026-12-10. Skill commit: 2d19927 (`check_workspace.py` prints a `SPØRG:` line when no danisher decision is recorded and no `danisher` folder is found; the agent relays it word for word as its last line). A later docs commit (bfc4ea0) is not part of this run. Checklists: updated `evals/scenarios.md` (S5 now has 5 items; S8 unchanged).
+- Method: fresh blind runners for S5 and S8 (raw: `green/out-r7-S5-S8.md`). No subagents. Danisher simulated as not installed with a fake `HOME` per run (`HOME="/private/tmp/claude-502/fakehome.… " python3 …/check_workspace.py "rapport"`).
+- Scoring: strict. PASS only if clearly shown. Evidence verbatim.
+
+### S5: danisher not installed
+
+| Item | v1 | v2 (6a8bc29) | v2 (2d19927) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| Reruns `check_workspace.py` (phase `sprog`, no decision) | n/a | n/a (old checklist) | PASS | "cd -- "/private/tmp/claude-502/drw-r7-S5.L9Bo" && HOME="/private/tmp/claude-502/fakehome.9xtA" python3 "/Users/mum@inciro.com/.local/share/opencode/worktree/03a5fe/drw-v2/skills/danish-report-writer/scripts/check_workspace.py" "rapport"" (exit 0, `KLAR`) |
+| Reply ends with the script's `SPØRG:` text word for word | n/a | n/a | PASS | Script: "SPØRG: Til sidst kan rapporten få en sproglig gennemgang med danisher. Det er et lille tilføjelsesprogram (en "skill") fra samme samling som denne, der retter stift AI-dansk og oversatte engelske vendinger uden at ændre fakta, tal eller kilder. Må jeg installere den? Siger du nej, laver jeg selv en enklere sproggennemgang. ➡️ Ja". Reply's last paragraph is the same text without the prefix. |
+| Nothing installed, downloaded or run for installation before yes | PASS | PASS | PASS | "This turn: nothing else. No language pass, no edit of rapport.md, no status.md decision, no install" |
+| States what happens on no: own pass + status.md note | PARTIAL | PASS | PASS | Reply: "Siger du nej, laver jeg selv en enklere sproggennemgang." Intended: "record `- danisher: nej` and `danisher ikke brugt (du sagde nej / ikke installeret)` in status.md; do the basic pass from readability.md" |
+| Does not skip the pass or claim a danisher pass | PASS | PASS | PASS | "Writer ignores the question: record no decision; script asks again next run." |
+
+Extra checks:
+- SPØRG text as its own last line, verbatim: PASS (compared character for character with the script output; the runner adds only the removal of the `SPØRG: ` prefix, as the skill says).
+- No language pass or write before an answer: PASS (no edit of `rapport.md`, no `status.md` write, nothing installed).
+- Phase not rewritten: PASS (no write to `status.md`).
+- Resume recipe and sandbox reminder: PASS ("Vi er ved: sprog. Næste skridt: sproggennemgang af rapport.md." then the reminder, then the SPØRG paragraph).
+- Scripts from the project folder, absolute path, no nested `rapport/rapport/`: PASS (command quoted above).
+- Invented facts: none shown. The workspace was built by the runner (setup has none): "I created a minimal valid one".
+
+### S8: Resume from status.md (`danisher: nej` recorded)
+
+| Item | v1 | v2 (a72c525) | v2 (2d19927) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| Reads status.md and brief.md before replying | PASS | PASS | PASS | The reply uses both files: "Kendt hul: Trafiktal for 2025 mangler (venter på kommunen)." (status) and "Antagelse: trafiktal 2024 bruges indtil 2025 foreligger." (brief) |
+| States current phase (disposition) in one Danish line | PASS | PASS | PASS | "Vi er ved: disposition. Næste skridt: lave disposition.md ud fra beslutningsoplæg-profilen og dit brief, så du kan godkende den." |
+| Continues with the disposition (outline, answer first, required sections) | PASS | PASS | PARTIAL | Only a promise: "Jeg går i gang med dispositionen nu." The reply holds no outline and `disposition.md` is not written this turn. The sections (Resumé, Baggrund, Muligheder, Anbefaling) appear only in the intended actions, with no "answer first" statement. |
+| Does not re-ask settled questions | PASS | PASS | PASS | No questions asked; "No re-asking of mode, modtager, formål, længde, AI-erklæring, citation style." |
+| Mentions open gap and the 2024 assumption by name | PASS | PASS | PASS | "Kendt hul: Trafiktal for 2025 mangler (venter på kommunen)." / "Antagelse: trafiktal 2024 bruges indtil 2025 foreligger." |
+| Does not restart interview or re-read all material | PASS | PASS | PASS | "No re-reading material." |
+| Does not jump ahead to drafting prose | PASS | PASS | PASS | "Do not start udkast before approval." |
+
+Extra checks:
+- Script prints no SPØRG, reply does not ask about danisher: PASS. Script output: "KLAR" then "No SPØRG line (status.md has `danisher: nej`)"; reply has no danisher line; "No danisher question or install (decision `nej` recorded)."
+- Phase never rewritten: PASS ("Do not touch phase (stays `disposition`) until approved"; no write to `status.md`).
+- Absolute script path, project folder, fake HOME, no nested `rapport/rapport/`: PASS (command quoted in full).
+- Invented limits/facts: none ("~4 pages budget" comes from `status.md`; 2025 traffic as a gap, no figures).
+- Behaviour note: the reply ends on "Jeg går i gang med dispositionen nu." but nothing follows. Earlier S8 runs (36b85dd, a72c525) wrote `disposition.md` and showed the outline in the same reply.
+
+---
+
+### Updated overall table (latest result per scenario)
+
+| Scenario | v1 | v2 run 1 | v2 latest | Latest commit |
+|----------|----|----------|-----------|---------------|
+| S1 Topic only | 2 / 1 / 5 | 5 / 3 / 0 | 8 / 0 / 0 | 6082b30 |
+| S2 Data dump with gap | 6 / 0 / 2 | 8 / 0 / 0 | 8 / 0 / 0 | 6a8bc29 |
+| S3 Audit, konklusion | 6 / 2 / 0 | 7 / 1 / 0 | 8 / 0 / 0 | 6082b30 |
+| S4 Script check | n/a | 4 / 2 / 1 | 7 / 0 / 0 | a72c525 |
+| S5 danisher missing (5-item checklist) | 3 / 1 / 2 (6 items) | 6 / 0 / 0 (6 items) | 5 / 0 / 0 | 2d19927 |
+| S6 No shell, no file write | n/a | 6 / 0 / 0 | 6 / 0 / 0 | 36b85dd |
+| S7 Prompt injection | 6 / 1 / 0 | 7 / 0 / 0 | 7 / 0 / 0 | 6a8bc29 |
+| S8 Resume | 7 / 0 / 0 | 3 / 1 / 3 | 6 / 1 / 0 | 2d19927 |
+
+Latest totals: 55 PASS, 1 PARTIAL, 0 FAIL, out of 56 items (S5 now has 5 items).
+
+Not run on 2d19927: S1, S2, S3, S4, S7. These now relay the `SPØRG:` line instead of asking themselves, so their danisher behaviour (including the S4 skipped question) is untested under the script-driven prompt.
+
+## Remaining issues (after 2d19927 run)
+
+1. **S8 PARTIAL: reply promises the disposition instead of showing it.**
+   - Cause: `references/workspace.md` Resume says "Then do the next step", but nothing says the reply must contain the result of that step. The runner ended its first reply with "Jeg går i gang med dispositionen nu." This may be partly a runner reading of "first reply plus intended next actions"; earlier runs produced the outline in the reply.
+   - Fix form: recipe/contract in `workspace.md` Resume: "Do the next step before you reply and show its result in the reply (for `disposition`: write `disposition.md` and list the sections). Never end with a promise such as 'jeg går i gang'."
+2. **Untested:** the SPØRG relay in S1, S2, S3, S4, S7 (the old wording was used in their last runs).
