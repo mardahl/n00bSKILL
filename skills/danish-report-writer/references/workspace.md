@@ -56,7 +56,7 @@ After the header block: `## Beslutninger`, `## Åbne huller`, `## Opgaver` (`- [
 
 ## Phases
 
-1. `start`: run `python3 <skill-folder>/scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Check danisher (`danisher-handoff.md`). Look for an existing workspace.
+1. `start`: run `python3 <skill-folder>/scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Danisher: ask once per workspace, only if `## Beslutninger` has no `danisher:` line (`danisher-handoff.md`). Look for an existing workspace.
 2. `interview` (`interview.md`) / `materiale` (material reader, then one gap round) / audit.
 3. `disposition`: build `disposition.md` from the profile (`profiles.md`) and the question. Writer approves.
 4. `udkast`: section by section. Each section writer gets only `brief.md`, its part of `disposition.md` and its fact entries. `coach` or `audit` mode: guidance only, no drafting.
@@ -69,7 +69,11 @@ No subagents in the harness: same phases, same order, one session, reading from 
 
 ## Resume
 
-If `status.md` exists in the workspace: read `status.md` and `brief.md`, state the phase in one Danish line (`Vi er ved: <fase>. Næste skridt: <skridt>.`), continue. Do not repeat settled questions. Do not install anything on resume.
+If `status.md` exists in the workspace: read `status.md` and `brief.md`, then continue.
+- The `phase` in `status.md` is authoritative. On resume, never rewrite `phase` backwards and never redo a finished phase.
+- If files that `status.md` says exist are missing (for example a ticked task with no `fakta.md`), tell the writer in one line and ask; do not restart the phase and do not change `status.md`.
+- Reply recipe: line 1 = `Vi er ved: <fase>. Næste skridt: <skridt>.` Then, by name: `Kendt hul: <each item from ## Åbne huller>.` and `Antagelse: <each assumption from brief.md>.` Then do the next step.
+- Do not repeat settled questions (mode, modtager, formål, længde, AI-erklæring, kildestil). Do not re-read finished material. Do not install anything on resume. Ask about danisher only if `## Beslutninger` has no `danisher:` line.
 
 ## Sandbox reminder
 

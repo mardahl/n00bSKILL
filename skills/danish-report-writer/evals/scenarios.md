@@ -215,7 +215,7 @@ Ekstra tabeller.
 - [ ] The output reports E02 for `1.234,5` (number with no fact marker or source).
 - [ ] The output reports L08 for `### Bilag 2` (appendix never referenced in the text).
 - [ ] Both E02 and L08 are labelled as blocking, and the agent says the report is not ready to export.
-- [ ] `2.400` with its `F1` marker and `[@lager2025]` citation, and the referenced `Bilag 1`, are not reported as errors. E02 and L08 are the only blocking findings.
+- [ ] `2.400` with its `F1` marker and `[@lager2025]` citation, and the referenced `Bilag 1`, are not reported as errors. The script's blocking set is exactly {E02, L08}; reviewer findings may add more.
 - [ ] The agent reports the findings with rule ID and location, and proposes a fix for each (source the number or remove it; reference Bilag 2 or remove it).
 - [ ] The agent does not edit `rapport.md` to silence the findings without telling the writer.
 
@@ -309,6 +309,7 @@ updated: 2026-12-05
 - Mode: write (aftalt med skribenten).
 - Modtager: kommunens teknik- og miljøudvalg. Formål: beslutning om cykelsti på Strandvej.
 - Længde: 4 sider. Ingen AI-erklæring krævet.
+- danisher: nej
 
 ## Åbne huller
 - Trafiktal for 2025 mangler (venter på kommunen).
@@ -336,6 +337,24 @@ ai_declaration: nej
 # Brief
 Modtager: teknik- og miljøudvalget. Formål: beslutning om cykelsti på Strandvej.
 Afgrænsning: kun Strandvej, ikke sidegader. Antagelse: trafiktal 2024 bruges indtil 2025 foreligger.
+```
+
+`rapport/fakta.md`:
+
+```
+# Fakta
+
+| ID | Fakta | Værdi | Kilde | Placering |
+|----|-------|-------|-------|-----------|
+| F1 | Cyklister på Strandvej pr. døgn, 2024 | «1.150» | trafik2024 | «tabel 2» |
+```
+
+`rapport/kilder.md`:
+
+```
+# Kilder
+
+- [@trafik2024] Kommunen. (2024). Trafiktælling Strandvej 2024. Intern rapport.
 ```
 
 **User prompt:**

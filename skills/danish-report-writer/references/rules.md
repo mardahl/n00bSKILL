@@ -42,7 +42,7 @@ Review: `Q01`, `Q02`, `Q03`, `L01` (workplace), `I01` (coach, audit).
 
 ## Fix loop
 
-1. Run the script; rewrite findings for the writer in plain Danish (rule ID only if asked).
+1. Run the script; rewrite findings for the writer in plain Danish. Post-check reply recipe: one line per blocking finding, `[<ID>] <sted>: <problem>. Fix: <skridt>.`, then advisory findings, then the closing line `Rapporten er ikke klar til eksport: N blokerende fund.` (or `Rapporten er klar til eksport: 0 blokerende fund.` when 0).
 2. Run the reviewer; it writes `## Faglig gennemgang` with the same finding format and a fix per finding.
 3. Fix: for E01/E02 add or correct the fact entry or marker (never invent a fact); for E03 add or remove the source; for `[MANGLER: …]` ask for the missing evidence; for L04/L08 add the reference or remove the item. In `coach` or `audit` mode, propose the fix to the writer; the writer applies it. Never edit `rapport.md`, `fakta.md` markers or prose yourself in those modes.
 4. Rerun both. Stop when no blocking finding remains.
