@@ -17,7 +17,7 @@ Requires an agentic session with files and a shell (Claude Cowork, Claude Code, 
 
 ## Start sequence
 
-1. Run `python3 scripts/check_workspace.py [<workspace>]` (never `.` as workspace). `IKKE KLAR`: tell the writer in Danish, then stop: `Denne skill kræver en agent-session med adgang til filer og en shell, fx Claude Cowork, Claude Code, OpenCode, Codex eller Antigravity. Åbn rapporten i en af dem, så er jeg klar.`
+1. Run `python3 <skill-folder>/scripts/check_workspace.py rapport` (never `.` as workspace). Run every script by its absolute path inside the installed skill folder (`<skill-folder>` = the folder holding this `SKILL.md`), always from the writer's project folder, never from the skill folder. `IKKE KLAR`: tell the writer in Danish, then stop: `Denne skill kræver en agent-session med adgang til filer og en shell, fx Claude Cowork, Claude Code, OpenCode, Codex eller Antigravity. Åbn rapporten i en af dem, så er jeg klar.`
 2. Check whether `danisher` is available; ask once if not (`references/danisher-handoff.md`).
 3. `status.md` exists in the workspace: resume (`references/workspace.md` "Resume"). Otherwise start the interview.
 4. Say the sandbox reminder once now and once at export (`workspace.md`).
@@ -39,7 +39,7 @@ Work `mode` in `brief.md`: `write` (agent drafts), `coach` (agent guides, writer
 | `materiale` | Material reader fills `fakta.md` and `kilder.md`; one gap round | `agents/material-reader.md`, `sources-and-citations.md`, `method-and-data.md` |
 | `disposition` | `disposition.md` from profile and question; writer approves | `profiles.md`, `sections.md` |
 | `udkast` | Section by section from `brief.md`, own part of `disposition.md` and its facts. `coach`/`audit`: guidance only | `agents/section-writer.md`, `sections.md`, `readability.md` |
-| `tjek` | `python3 scripts/check_report.py <workspace>`, then fresh reviewer | `rules.md`, `agents/reviewer.md` |
+| `tjek` | `python3 <skill-folder>/scripts/check_report.py <workspace>`, then fresh reviewer | `rules.md`, `agents/reviewer.md` |
 | fix loop | Fix, rerun; stop at no blocking finding or accepted `## Kendte huller`. `--final` once before export | `rules.md` "Fix loop" |
 | `sprog` | `danisher` hand-off or basic pass | `danisher-handoff.md`, `readability.md` |
 | `eksport` | On request; `rapport.md` stays master | `workspace.md` "Export" |

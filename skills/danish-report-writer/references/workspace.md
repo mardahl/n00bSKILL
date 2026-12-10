@@ -4,7 +4,7 @@ Load when: you create, read, resume or export a workspace, or you need a file fo
 
 ## Folder
 
-Default `rapport/` inside the current working folder. The writer may choose another subfolder. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
+Default `rapport/` inside the current working folder (the writer's project folder). Scripts are run by absolute path as `python3 <skill-folder>/scripts/...`, from that folder, never from inside the skill folder. The writer may choose another subfolder. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
 
 ## Files and owners
 
@@ -56,11 +56,11 @@ After the header block: `## Beslutninger`, `## Åbne huller`, `## Opgaver` (`- [
 
 ## Phases
 
-1. `start`: run `python3 scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Check danisher (`danisher-handoff.md`). Look for an existing workspace.
+1. `start`: run `python3 <skill-folder>/scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Check danisher (`danisher-handoff.md`). Look for an existing workspace.
 2. `interview` (`interview.md`) / `materiale` (material reader, then one gap round) / audit.
 3. `disposition`: build `disposition.md` from the profile (`profiles.md`) and the question. Writer approves.
 4. `udkast`: section by section. Each section writer gets only `brief.md`, its part of `disposition.md` and its fact entries. `coach` or `audit` mode: guidance only, no drafting.
-5. `tjek`: `python3 scripts/check_report.py <workspace>`; then fresh reviewer subagent for review rules (`rules.md`).
+5. `tjek`: `python3 <skill-folder>/scripts/check_report.py <workspace>`; then fresh reviewer subagent for review rules (`rules.md`).
 6. Fix loop: fix (in `coach` or `audit` mode propose, the writer applies), rerun 5. Stop when no blocking finding remains, or the writer accepts the rest as `## Kendte huller` in `status.md`. Run `--final` once before export (see `rules.md` for E05).
 7. `sprog`: danisher or the basic pass in `readability.md` (`danisher-handoff.md`).
 8. `eksport` on request, then `færdig`.

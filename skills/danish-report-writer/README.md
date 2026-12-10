@@ -8,7 +8,7 @@ It is for students, workplace writers and business owners who have data, notes o
 
 - **What do I install or upload?** The folder `skills/danish-report-writer/`, or the ready-made file [`package/danish-report-writer.skill`](package/danish-report-writer.skill).
 - **Where?** In OpenCode, Claude Code, Codex or Antigravity: copy the folder to the skill folder in [Install](#install). In hosted Claude (Team/Enterprise or claude.ai): upload the `.skill` file under Customize → Skills.
-- **Source or package?** `SKILL.md`, `references/` and `scripts/` are the source. The `.skill` file is a zip of exactly those files plus `README.md` and `LICENSE.txt`, renamed for upload.
+- **Source or package?** `SKILL.md`, `references/` and `scripts/` are the source. The `.skill` file is a zip renamed for upload. It contains `SKILL.md`, `README.md`, `LICENSE.txt`, `references/` (including the source notes) and `scripts/` (including the test fixtures).
 - **Credit:** Michael Mardahl. See [Attribution](#attribution) and [`LICENSE.txt`](LICENSE.txt).
 
 ## Kort på dansk
