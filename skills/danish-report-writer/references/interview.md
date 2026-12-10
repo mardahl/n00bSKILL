@@ -23,8 +23,8 @@ Existing report + the writer wants it rewritten: keep `mode: audit` until the wr
 - A recommended answer never asserts a fact about the writer's material or situation (consent obtained, context, reader, year, who wrote it) unless the writer's input shows it. Otherwise phrase the recommendation as a request: `Fortæl mig …`, never `ja, det er sket`. Propose context or reader only when the input shows it.
 - A recommended answer never invents formalia (length, page limit, section size, deadline, subject, citation style) or facts. Same for outlines and drafts: a section limit appears only if `brief.md` or the profile gives it; otherwise `tjek lokale formalia`. When nothing known supports a proposal, recommend: `du sender opgaveformuleringen eller skabelonen` or `du tjekker skolens/arbejdspladsens regler og fortæller mig dem`.
 - Education, round 1: also ask reader (`målgruppe`, e.g. underviser, censor) and deadline. Do not drop them because a profile has a default reader.
-- Danisher: when not yet recorded in `status.md` `## Beslutninger`, add the danisher line after the two closing lines. It is not numbered and not counted in the 6 (`danisher-handoff.md` section 2). The danisher line in the examples below appears only when danisher is missing (the first round of any entry mode, also material first).
-- Count: state a number of questions in the intro only if it equals the numbered questions you list (danisher line excluded). Safer: no number.
+- Danisher: never part of a round. Only relay a `SPØRG:` line from a script (`SKILL.md` start step 3).
+- Count: state a number of questions in the intro only if it equals the numbered questions you list. Safer: no number.
 - Template per question: `<n>. <question>? Jeg foreslår: <concrete answer>. Ja?`
 - Max 6 numbered questions per round. End the round with these two lines: `Svar "ja" på dem du er enig i, og ret resten.` / `Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag.`
 - Accept answers like `1 ja, 2 nej: …, 3 ja`. A single "ja" accepts all recommendations.
@@ -49,7 +49,6 @@ Før jeg går i gang, har jeg nogle spørgsmål. Jeg har sat et forslag ind ved 
 
 Svar "ja" på dem du er enig i, og ret resten.
 Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag.
-Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gennemgang. Jeg foreslår: ja. Ved "nej" laver jeg gennemgangen selv.
 ```
 
 ### Example round 1: business owner, topic first
@@ -70,7 +69,6 @@ Jeg har seks spørgsmål, med et forslag ved hver.
 
 Svar "ja" på dem du er enig i, og ret resten.
 Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag.
-Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gennemgang. Jeg foreslår: ja. Ved "nej" laver jeg gennemgangen selv.
 ```
 
 ### Example gap round: material first
@@ -87,7 +85,6 @@ Jeg har læst salgstallene og mødenotaterne. Disse huller skal lukkes:
 
 Svar "ja" på dem du er enig i, og ret resten.
 Ved du det ikke, så skriv "ved ikke", så bruger jeg mit forslag.
-Skal jeg installere danisher automatisk? Den bruges til den sidste sproglige gennemgang. Jeg foreslår: ja. Ved "nej" laver jeg gennemgangen selv.
 ```
 
 ## 3. Frontier rule

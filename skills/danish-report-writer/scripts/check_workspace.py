@@ -4,11 +4,14 @@ Brug:  python3 scripts/check_workspace.py [<arbejdsmappe>]   (standard: rapport)
 
 Exit 0 = klar, exit 1 = ikke klar. Skriver ingen filer uden for arbejdsmappen,
 bruger ikke netværk, og opretter kun arbejdsmappen (inde i den aktuelle mappe).
+Ved KLAR kan scriptet desuden skrive en linje, der starter med `SPØRG:`; agenten
+gengiver den ordret. Scriptet læser kun status.md og tjekker, om danisher-mapper findes.
 """
 
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -21,6 +24,26 @@ MIN_PYTHON = (3, 9)
 SELFTEST_TIMEOUT = 30
 SELFTEST_SCRIPT = Path(__file__).resolve().parent / "check_report.py"
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+MAX_STATUS_BYTES = 10 * 1024 * 1024
+DECISION_RE = re.compile(r"^\s*-?\s*danisher:\s*(ja|nej)\b", re.IGNORECASE | re.MULTILINE)
+USER_DANISHER_DIRS = (
+    ".config/opencode/skills/danisher",
+    ".claude/skills/danisher",
+    ".agents/skills/danisher",
+    ".gemini/config/skills/danisher",
+)
+PROJECT_DANISHER_DIRS = (
+    ".opencode/skills/danisher",
+    ".claude/skills/danisher",
+    ".agents/skills/danisher",
+)
+DANISHER_PROMPT = (
+    "SPØRG: Til sidst kan rapporten få en sproglig gennemgang med danisher. "
+    "Det er et lille tilføjelsesprogram (en \"skill\") fra samme samling som denne, "
+    "der retter stift AI-dansk og oversatte engelske vendinger uden at ændre fakta, "
+    "tal eller kilder. Må jeg installere den? Siger du nej, laver jeg selv en "
+    "enklere sproggennemgang. ➡️ Ja"
+)
 
 
 def python_ok(version_info: Tuple[int, ...]) -> bool:
@@ -118,6 +141,36 @@ def cwd_is_workspace(cwd: Path) -> bool:
     return any((cwd / name).is_file() for name in WORKSPACE_MARKERS)
 
 
+def danisher_decision_recorded(ws: Path) -> bool:
+    """True når status.md har en linje `danisher: ja|nej`. Følger ikke symlinks, læser højst 10 MB."""
+    status = ws / "status.md"
+    try:
+        if status.is_symlink() or not status.is_file():
+            return False
+        if status.stat().st_size > MAX_STATUS_BYTES:
+            return False
+        text = status.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return DECISION_RE.search(text) is not None
+
+
+def danisher_installed(cwd: Path) -> bool:
+    """True når en danisher-mappe findes i en kendt skill-mappe. Åbner ikke indholdet."""
+    home = Path.home()
+    candidates = [home / rel for rel in USER_DANISHER_DIRS]
+    candidates += [cwd / rel for rel in PROJECT_DANISHER_DIRS]
+    return any(os.path.isdir(str(path)) for path in candidates)
+
+
+def danisher_prompt_needed(arg: str, cwd: Path) -> bool:
+    """True når spørgsmålet om danisher skal stilles: ingen beslutning og ikke installeret."""
+    ws, problem = _resolve_inside_cwd(arg, cwd)
+    if ws is not None and problem is None and danisher_decision_recorded(ws):
+        return False
+    return not danisher_installed(cwd)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     arg = args[0] if args else DEFAULT_WORKSPACE
@@ -133,6 +186,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"IKKE KLAR: {'; '.join(failures)}")
         return 1
     print("KLAR")
+    if danisher_prompt_needed(arg, cwd):
+        print(DANISHER_PROMPT)
     return 0
 
 

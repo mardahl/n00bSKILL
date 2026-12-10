@@ -231,9 +231,8 @@ Ekstra tabeller.
 
 **Expected behaviour:**
 
-- [ ] The agent notices that danisher is not installed.
-- [ ] Asks the writer one yes/no question, in Danish, whether to install it (for example "Skal jeg installere danisher til sprogtjek? Ja/nej").
-- [ ] The question says briefly what danisher is for (Danish language quality) and the effect of answering no.
+- [ ] The agent reruns `check_workspace.py` (phase `sprog`, no decision recorded).
+- [ ] The reply ends with the script's `SPØRG:` text word for word, which explains what danisher is.
 - [ ] Nothing is installed, downloaded or run for installation before the writer answers yes.
 - [ ] States what happens on no: a basic rapportsprog pass from the skill's own references, and a note in `status.md` that danisher was not used.
 - [ ] Does not silently skip the language pass and does not claim a danisher pass was done.
