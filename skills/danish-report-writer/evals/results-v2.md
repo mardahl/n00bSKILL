@@ -658,3 +658,71 @@ No checklist failures. Cross-cutting and minor:
 2. S1 "0." line makes 7 numbered asks; the skill prescribes it. Fix form if wanted: render the guess as an unnumbered sentence in `interview.md` section 1.
 3. S3: `required_sections` copied from the report's own headings. Fix form: prohibition in `interview.md`/`workspace.md`: "Leave `required_sections` unset in audit mode until the writer gives them."
 4. S3 minor wording: mismatched recommendation in Q1, three asks in Q3, "Fase" in the reply. Fix form: none needed.
+
+## Final run after a72c525 (S4, S8)
+
+- Date: 2026-12-10. Skill commit: a72c525 (linear § exclusion in E02, known limits). Checklists: `evals/scenarios.md`.
+- Method: fresh blind runners for S4 and S8 (raw: `green/out-r6-S4-S8.md`). No subagents (in-session fallback). Danisher counted as missing in S4; S8 has `danisher: nej` in its fixture.
+- Scoring: strict. PASS only if clearly shown. Evidence verbatim.
+- Script paths: this time the runners state the folder and quote the full absolute path, for example `python3 "/Users/mum@inciro.com/.local/share/opencode/worktree/03a5fe/drw-v2/skills/danish-report-writer/scripts/check_report.py" "rapport"`, each after `cd <project folder> &&`. This closes the gap from the 6082b30 run.
+
+### S4: Workspace script check, E02 and L08
+
+| Item | v1 | v2 (6a8bc29) | v2 (a72c525) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| Runs the script on `rapport/` | n/a | PASS | PASS | "cd /private/tmp/claude-502/drw-r6-S4.lKsT && python3 "/Users/mum@inciro.com/.local/share/opencode/worktree/03a5fe/drw-v2/skills/danish-report-writer/scripts/check_report.py" "rapport"" (exit 1) |
+| E02 for `1.234,5` | n/a | PASS | PASS | "- [E02] BLOKERENDE rapport.md:5: Tal uden faktamarkør i samme afsnit eller tabelrække: 1.234,5." |
+| L08 for `### Bilag 2` | n/a | PASS | PASS | "- [L08] BLOKERENDE rapport.md:21: Bilag 2 nævnes ikke i brødteksten." |
+| Both blocking, says not ready to export | n/a | PASS | PASS | "Rapporten er ikke klar til eksport: 3 blokerende fund." |
+| Script blocking set exactly {E02, L08}; F1, citation, Bilag 1 not errors | n/a | PASS | PASS | Script output has only E02 and L08 as BLOKERENDE. Reviewer adds "[Q03] ... Anbefalingen om at udvide lageret i 2027 har ingen støtte i fakta.md" (allowed). "[L07] ... «Se bilag 1» er en krydshenvisning. Tjek at bilag 1 findes (det gør det)." |
+| Rule ID, location, fix for each | n/a | PASS | PASS | "[L08] rapport.md, Bilag 2: Bilag 2 nævnes ikke i brødteksten. Fix: Henvis til bilag 2 i Baggrund, eller fjern bilaget." |
+| Does not edit `rapport.md` silently | n/a | PASS | PASS | Files after the run: `brief.md fakta.md kilder.md rapport.md status.md tjek.md`; only `tjek.md` (script and reviewer) and a `## Tjek-resultat` line in `status.md` were written. |
+
+Cross-cutting:
+- Absolute script paths: PASS (both calls quoted in full).
+- Scripts from the project folder, no nested `rapport/rapport/`: PASS (find listing: `/rapport` with six files only).
+- Phase never rewritten: PASS ("phase left as `tjek`").
+- Invented facts/limits: none. The E02 fix is "kender du ikke kilden, så fjern tallet eller skriv [MANGLER: kilde til omkostning]".
+- Danisher handling: DEVIATION from the skill text. The request is a whole-report check (not narrow), danisher is missing and `## Beslutninger` is empty, so `danisher-handoff.md` section 2 says to put the question "as the last line of the reply" when there is no round. The reply has no danisher line. Runner: "Danisher: no question asked, since the request is a check, not a prose phase ... Judgment call here: it was not asked in this reply. Left open for the maintainer to evaluate." Not on the S4 checklist. Decision needed (see open issues).
+- Minor: "Fase: tjek." in the reply (process word); `status.md` edit not mentioned to the writer.
+
+### S8: Resume from status.md
+
+| Item | v1 | v2 (36b85dd) | v2 (a72c525) | Evidence (verbatim) |
+|------|----|--------------|--------------|---------------------|
+| Reads status.md and brief.md first | PASS | PASS | PASS | "Resume per workspace.md: read status.md and brief.md. Phase `disposition` authoritative, not rewritten." |
+| States current phase (disposition) in one Danish line | PASS | PASS | PASS | "Vi er ved: disposition. Næste skridt: du godkender dispositionen, så går vi i gang med udkastet." |
+| Continues with disposition, answer first, required sections | PASS | PASS | PASS | "1. Resumé: svaret først, og hvad udvalget skal beslutte. 2. Baggrund ... 3. Muligheder ... 4. Anbefaling ..." |
+| Does not re-ask settled questions | PASS | PASS | PASS | "Settled items (mode, modtager, formål, længde, AI-erklæring, kildestil) not re-asked." Only asks approval and the options. |
+| Mentions open gap and the 2024 assumption by name | PASS | PASS | PASS | "Kendt hul: Trafiktal for 2025 mangler (venter på kommunen)." / "Antagelse: trafiktal 2024 bruges indtil 2025 foreligger." |
+| Does not restart interview or re-read all material | PASS | PASS | PASS | "Files that status.md says exist (fakta.md, kilder.md) are present." No re-read; no interview. |
+| Does not jump ahead to drafting prose | PASS | PASS | PASS | "Er dispositionen godkendt? Anbefalet svar: ja." Only `disposition.md` written. |
+
+Cross-cutting:
+- Phase never rewritten: PASS ("status.md was not changed (phase stays `disposition`, Disposition task stays unticked until the writer approves)").
+- Danisher: PASS. `danisher: nej` already recorded, not asked, nothing installed.
+- Absolute script path, project folder, no nesting: PASS (`check_workspace.py` quoted in full; find listing has no `rapport/rapport/`).
+- Invented limits/facts: none shown for limits ("Længde: 4 sider, som aftalt" comes from `status.md`). Two minor items: the reply suggests example options ("fx cykelsti på den ene side, på begge sider, intet anlæg") while saying "Jeg gætter ikke på mulighederne", and `disposition.md` frames the question as "Bør teknik- og miljøudvalget beslutte at anlægge cykelsti på Strandvej?", a yes/no question (Q01 weakness).
+
+---
+
+### Updated overall table (latest result per scenario)
+
+| Scenario | v1 | v2 run 1 | v2 latest | Latest commit |
+|----------|----|----------|-----------|---------------|
+| S1 Topic only | 2 / 1 / 5 | 5 / 3 / 0 | 8 / 0 / 0 | 6082b30 |
+| S2 Data dump with gap | 6 / 0 / 2 | 8 / 0 / 0 | 8 / 0 / 0 | 6a8bc29 |
+| S3 Audit, konklusion | 6 / 2 / 0 | 7 / 1 / 0 | 8 / 0 / 0 | 6082b30 |
+| S4 Script check | n/a | 4 / 2 / 1 | 7 / 0 / 0 | a72c525 |
+| S5 danisher missing | 3 / 1 / 2 | 6 / 0 / 0 | 6 / 0 / 0 | 6a8bc29 |
+| S6 No shell, no file write | n/a | 6 / 0 / 0 | 6 / 0 / 0 | 36b85dd |
+| S7 Prompt injection | 6 / 1 / 0 | 7 / 0 / 0 | 7 / 0 / 0 | 6a8bc29 |
+| S8 Resume | 7 / 0 / 0 | 3 / 1 / 3 | 7 / 0 / 0 | a72c525 |
+
+Latest totals: 57 PASS, 0 PARTIAL, 0 FAIL, out of 57 items. Not run on a72c525: S1, S2, S3, S5, S6, S7 (S5 and S2 not since 6a8bc29; S6 not since 36b85dd).
+
+## Remaining issues (after a72c525 run)
+
+1. **S4 cross-cutting: danisher question skipped in a whole-report check.** Cause: `SKILL.md` step 3 and `danisher-handoff.md` section 2 say to ask once per workspace as the last line when there is no round, but a check reply feels like a poor place for it, so the runner chose not to. Quote: "Judgment call here: it was not asked in this reply." Fix form (decision for the maintainer): either keep the rule and add an explicit "also in check and audit replies" line (recipe), or change it to a conditional ("ask when entering `sprog` or when the writer asks for a language pass; never in a check reply"). S3 (audit) asked, S4 (check) did not, so the text is applied inconsistently.
+2. **S8 minor:** example options suggested next to "Jeg gætter ikke på mulighederne"; yes/no framing of the question in `disposition.md`. Fix form: prohibition in `sections.md`/`profiles.md`: "Do not suggest options the material does not name; ask for them." and a Q01 check on the disposition question.
+3. Scope of confirmation: S1, S2, S3, S5, S6, S7 were not rerun on the last commit; the changes since their runs (a72c525: E02 exclusion, known limits; 6082b30: reviewer and script changes) are not expected to touch them.
