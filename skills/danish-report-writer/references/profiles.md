@@ -4,7 +4,7 @@ Load when: the brief names a `profile:`, or you must choose section order, lengt
 
 How to use: pick the profile id from `brief.md`. Local rules from the school, institution, supervisor or employer always win over this file. Where a field says `tjek lokale formalia`, no public source fixes it: ask the user for the local rule, do not guess. Source ids (`P1`, `P2` …) point to the `## Profile sources` section in `source-notes.md`. Numbers below are copied from those sources only.
 
-Rules: `Q04` (required sections present) is blocking for every profile. `L01` (main answer first in a summary) is blocking for workplace profiles only. `L05` (headings state the point) is advisory for workplace profiles only. All other rules follow the rule table in `SKILL.md`.
+Rule levels and mode effects: `rules.md` only (this file does not restate them). Per profile, only the scope of `L01` (main answer first) and `L05` (headings state the point) is given: both apply to workplace profiles only.
 
 `required_sections` format: semicolon-separated items, checked case-insensitively by the script. Inside one item, `|` separates alternative heading names; any one present satisfies the item (e.g. `Resumé|Abstract|Sammenfatning;Litteraturliste|Kildefortegnelse`). Where the defaults below use alternatives, edit them in `brief.md` if the local heading is named differently.
 
@@ -37,7 +37,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`. One example: max 30 `normalsider` of 2400 characters incl. spaces; front page, summary, contents, references and appendices excluded (P12, engineering, 2018 guide).
 - Citation: `tjek lokale formalia`; default per `sources-and-citations.md`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P12, P6.
 
 ### `synopsis`
@@ -48,7 +48,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia` (varies by subject and level).
 - Citation: `tjek lokale formalia`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `Q01`–`Q04`, `E01`–`E05`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P5, P7, P6.
 
 ### `mundtlig-synopsis`
@@ -59,7 +59,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: 2–3 pages is common; ask the teacher for the exact number (P5). One subject guide (samfundsfag) recommends max 2–3 pages excl. reference list (P19).
 - Citation: include a reference list (P5, P19); style `tjek lokale formalia`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `Q01`, `Q02`, `E01`–`E05`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P5, P19.
 
 ### `srp`
@@ -71,7 +71,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Citation: precise enough for the reader to find the source; the system may differ by school and subject; be consistent (P1).
 - Missing summary is a defect in the overall assessment (P1). Answer the assignment text (`opgaveformulering`) given by the school (P1).
 - `required_sections`: Resumé|Abstract; Indholdsfortegnelse; Litteraturliste|Kildefortegnelse
-- Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`, `I01` in coach mode.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P1.
 
 ### `sop`
@@ -82,7 +82,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length (hhx): 15–20 `normalsider` of 2400 characters; front page, contents, notes, reference list, figures and appendices excluded (P2).
 - Citation: `tjek lokale formalia`; P2 only requires references and a reference list.
 - `required_sections`: Resumé|Abstract; Indholdsfortegnelse; Indledning; Metodeovervejelser; Konklusion; Litteraturliste|Kildefortegnelse
-- Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P2.
 
 ### `sro`
@@ -93,7 +93,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: about six to eight pages, per the curriculum quoted in P1. The curriculum sets no detailed frame; the school decides how pages are counted, so check the school guide.
 - Citation: `tjek lokale formalia`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `Q01`–`Q04`, `E01`–`E05`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P1.
 
 ### `praktikrapport`
@@ -104,7 +104,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`. One example: max 8 `normalsider` of 2400 characters incl. spaces and footnotes; each figure counts 800 characters; front page, contents, reference list, log and appendices excluded (P3, IT security, KEA).
 - Citation: `tjek lokale formalia`; P3 requires a reference list covering all cited sources.
 - `required_sections`: tjek lokale formalia. Example list (P3, KEA only): problem statement or work tasks; main sections incl. reflections; conclusion; reference list.
-- Blocking: `Q01`, `Q02`, `Q03`, `E01`–`E05`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P3, P4.
 
 ### `bachelorprojekt`
@@ -115,7 +115,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length varies. Examples: max 25 `normalsider` of 2400 characters per student, excl. appendices, summary and reference list; two students 37.5 (P8, psychology AU); 25–30 `normalsider` for one student (P9, AAU); CBS example: 40 `normalsider` for 1 student, up to 80 for 4–5, summary of 1–3 pages counts toward the limit, plus a separate 1–4 page management report (P11); DTU: agreed with main supervisor (P10). Use `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`.
 - `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé. All sampled programmes require a summary; DTU and AAU require it in English (P9, P10).
-- Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P6, P8, P9, P10, P11.
 
 ### `pbl-projekt`
@@ -126,7 +126,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: depends on group size. Example, AAU bachelor project: 1 student 25–30 `normalsider`; 2–3 students 45–55; 4–5 students 50–60 (P9). Other AAU modules differ.
 - Citation: `tjek lokale formalia`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
+- Workplace profile: no (`L01` and `L05` do not apply).
 - Sources: P9, P12.
 
 ## Workplace and public-sector profiles (answer first)
@@ -139,7 +139,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`. The AU guide puts a decision paper at 1–2 pages, max 3 (P13); use that only if the reader expects it.
 - Citation: only where sources are used; default per `sources-and-citations.md`.
 - `required_sections`: tjek lokale formalia
-- Blocking: `L01`, `Q01`–`Q04`, `E01`–`E05`. Advisory: `L05`.
+- Workplace profile: `L01` and `L05` apply (levels: `rules.md`).
 - Sources: P14, P13.
 
 ### `beslutningsoplaeg`
@@ -150,7 +150,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: ideal 1–2 pages, max 3; move the rest to appendices (P13).
 - Citation: appendices numbered and named (`Bilag 1: …`); other sources `tjek lokale formalia`.
 - `required_sections`: Resumé|Sammenfatning; Indstilling
-- Blocking: `L01`, `Q03`, `E01`–`E05`, `L08`. Advisory: `L05`.
+- Workplace profile: `L01` and `L05` apply (levels: `rules.md`).
 - Sources: P13.
 
 ### `evalueringsrapport`
@@ -161,7 +161,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`.
 - `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé
-- Blocking: `L01`, `Q03`, `E01`–`E05`. Advisory: `L05`.
+- Workplace profile: `L01` and `L05` apply (levels: `rules.md`).
 - Sources: P15, P16.
 
 ### `statusrapport`
@@ -172,7 +172,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`.
 - Citation: normally none; internal documents named in text.
 - `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé|Executive summary|Overordnet status
-- Blocking: `L01`, `E01`, `E02`, `Q03`. Advisory: `L05`.
+- Workplace profile: `L01` and `L05` apply (levels: `rules.md`).
 - Sources: P18.
 
 ### `analyserapport`
@@ -183,5 +183,5 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`; default APA 7 for workplace if nothing is given, stated as assumption.
 - `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé
-- Blocking: `L01`, `Q03`, `E01`–`E05`. Advisory: `L05`.
+- Workplace profile: `L01` and `L05` apply (levels: `rules.md`).
 - Sources: P17, P15, P16.

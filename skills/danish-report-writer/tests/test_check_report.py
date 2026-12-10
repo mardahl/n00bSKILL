@@ -589,6 +589,113 @@ class RegressionTests(unittest.TestCase):
             self.assertTrue(proc.stdout.strip())
             self.assertEqual(list(root.iterdir()), [])
 
+class FinalReviewTests(unittest.TestCase):
+    def test_q04_ignores_heading_numbers_emphasis_and_colon(self):
+        ws = ws_of(
+            "## 1. Resumé\n\n## 2.1 Indledning\n\n## **Analyse**\n\n## 3. Konklusion:\n",
+            brief={"required_sections": "Resumé;Indledning;Analyse;Konklusion"},
+        )
+        self.assertEqual(cr.rule_q04(ws, False), [])
+
+    def test_q04_still_blocks_missing_numbered(self):
+        ws = ws_of("## 1. Indledning\n", brief={"required_sections": "Indledning;Konklusion"})
+        self.assertEqual(len(cr.rule_q04(ws, False)), 1)
+
+    def test_e02_ignores_legal_ordinals_hyphen_and_urls(self):
+        for text in (
+            "COVID-19 ramte os alle.\n",
+            "Efter servicelovens § 85, stk. 2 og nr. 3 gælder det.\n",
+            "I 2. halvår og i det 21. århundrede skete det.\n",
+            "Se https://example.dk/lta/2018/502 og www.example.dk/side/77.\n",
+        ):
+            self.assertEqual(cr.rule_e02(ws_of(text), False), [], text)
+
+    def test_e02_still_flags_after_new_exclusions(self):
+        self.assertEqual(len(cr.rule_e02(ws_of("Der kom 4.500 gæster til COVID-19 mødet.\n"), False)), 1)
+
+    def test_parse_header_strips_matching_quotes(self):
+        h = cr.parse_header('---\nmode: "write"\nrequired_sections: \'A;B\'\nx: "a\n---\n')
+        self.assertEqual(h["mode"], "write")
+        self.assertEqual(h["required_sections"], "A;B")
+        self.assertEqual(h["x"], '"a')
+
+    def test_l04_bold_caption_and_dotted_numbers(self):
+        ws = ws_of("Tekst om data.\n\n**Tabel 1:** Overblik\n\nTabel 2.1: Mere\n\nSlut.\n")
+        findings = cr.rule_l04(ws, False)
+        self.assertEqual({f.message.split(" ")[0] + " " + f.message.split(" ")[1] for f in findings}, {"Tabel 1", "Tabel 2.1"})
+        ok = ws_of("Se tabel 1.\n\n**Tabel 1:** Overblik\n\nSe tabel 2.1.\n\nTabel 2.1: Mere\n")
+        self.assertEqual(cr.rule_l04(ok, False), [])
+
+    def test_l08_level_one_bilag(self):
+        ws = ws_of("## Konklusion\n\nIntet her.\n\n# Bilag 1\n\nData.\n")
+        self.assertEqual(rules_of(cr.rule_l08(ws, False)), {"L08"})
+
+    def test_pathological_inputs_are_fast(self):
+        import time
+        cases = {
+            "heading": "#" + " " * 200000 + "x " + "#" * 100 + " y\n",
+            "heading2": "## " + "a " * 100000 + "\n",
+            "comments": "<!--\n" * 5000,
+            "comments_inline": "<!-- " * 5000 + "\n",
+            "cites": "[@a " * 50000 + "\n",
+            "digits": "1" * 200000 + "a\n",
+            "numbering": "## " + "1." * 100000 + "x\n",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in cases.items():
+                ws = cr.Workspace(
+                    brief={"mode": "write", "required_sections": "Indledning"},
+                    status={}, rapport=text, fakta={}, kilder={}, status_text="",
+                )
+                start = time.monotonic()
+                cr.run_checks(ws, True)
+                self.assertLess(time.monotonic() - start, 2.0, name)
+        long_kilde = "- [@a] " + " " * 200000 + "x"
+        start = time.monotonic()
+        cr.parse_kilder(long_kilde + "\n" + "- [@b]" + " " * 200000 + "\n")
+        self.assertLess(time.monotonic() - start, 2.0)
+
+    def test_load_rejects_workspace_equal_cwd(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_ws(root, {"rapport.md": "Tekst.\n"}, name="x")
+            (root / "rapport.md").write_text("Tekst.\n", encoding="utf-8")
+            with self.assertRaises(cr.WorkspaceError):
+                cr.load_workspace(root, cwd=root)
+            with self.assertRaises(cr.WorkspaceError):
+                cr.load_workspace(Path("."), cwd=root)
+
+    def test_load_rejects_symlinked_parent_component(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            real = root / "real"
+            (real / "sub").mkdir(parents=True)
+            (real / "sub" / "rapport.md").write_text("Tekst.\n", encoding="utf-8")
+            (root / "link").symlink_to(real, target_is_directory=True)
+            with self.assertRaises(cr.WorkspaceError):
+                cr.load_workspace(root / "link" / "sub", cwd=root)
+
+    def test_load_accepts_relative_and_absolute_plain_dirs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            ws = make_ws(root, {"rapport.md": "Tekst.\n"})
+            self.assertEqual(cr.load_workspace(ws, cwd=root).rapport, "Tekst.\n")
+            old = os.getcwd()
+            os.chdir(root)
+            try:
+                self.assertEqual(cr.load_workspace(Path("ws"), cwd=root).rapport, "Tekst.\n")
+            finally:
+                os.chdir(old)
+
+    def test_write_tjek_uses_lstat_for_dangling_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ws = make_ws(root, {"rapport.md": "x\n"})
+            (ws / "tjek.md").symlink_to(root / "missing-target")
+            with self.assertRaises(cr.WorkspaceError):
+                cr.write_tjek(ws / "tjek.md", "## Statisk tjek\n")
+            self.assertFalse((root / "missing-target").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

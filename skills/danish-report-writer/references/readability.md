@@ -18,7 +18,7 @@ Type, level and mode effects of every rule are in `rules.md` only.
 
 **L03** explain a term before it is used.
 - Dårligt: `Resultatet viser en høj churn. Churn er forklaret i bilag 2.`
-- Godt: `Churn, altså andelen kunder der forlader os, var høj.`
+- Godt: `Churn, altså andelen af kunder, der forlader os, var høj.`
 
 **L04** every table and figure is referenced in the text, before it or next to it.
 - Dårligt: `Tabel 2: Salg pr. måned` står alene; teksten nævner den aldrig.
@@ -34,7 +34,7 @@ Type, level and mode effects of every rule are in `rules.md` only.
 
 **L07** no forward references to content the reader needs now. The script lists every cross-reference for review.
 - Dårligt: `Som forklaret i afsnit 6 er modellen vigtig; se afsnit 6 for resultatet.`
-- Godt: `Modellen forudsiger salget med 5 % usikkerhed; antagelserne står i metodeafsnittet foran.`
+- Godt: `Modellen forudsiger salget med 5 % usikkerhed; antagelserne står i metodeafsnittet ovenfor.`
 
 **L08** every appendix is referenced from the main text.
 - Dårligt: `## Bilag 3` findes, men teksten nævner kun bilag 1 og 2.

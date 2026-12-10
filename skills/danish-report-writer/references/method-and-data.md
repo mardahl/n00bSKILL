@@ -23,7 +23,7 @@ When the report uses interviews, surveys or other data about identifiable people
 - how data is stored and when it is deleted, if that is relevant to the reader;
 - which legal basis applies, when the report is a workplace or public-sector report that processes personal data (`GDPR`: General Data Protection Regulation). Point to the organisation's own policy instead of inventing details.
 
-Interview with consent: a recording or quote needs the interviewee's agreement before it is used. If the writer has not said whether consent exists, ask once in the interview round (recommended answer: `ja, samtykke er indhentet`) and record the answer as stated by the writer. You do not verify it.
+Interview with consent: a recording or quote needs the interviewee's agreement before it is used. If the writer has not said whether consent exists, ask once in the interview round (recommended answer: `Fortæl mig, om deltagerne har givet samtykke`) and record the answer as stated by the writer. If the writer has not said, write `[MANGLER: samtykke]` in the method section. You do not verify it.
 
 ## Confidential business data
 

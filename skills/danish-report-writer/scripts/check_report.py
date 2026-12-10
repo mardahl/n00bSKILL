@@ -28,7 +28,7 @@ COMMENT_START = "<!--"
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 FAKTA_ID_RE = re.compile(r"F\d+")
-KILDE_RE = re.compile(r"^\s*-\s*\[@([A-Za-z0-9_-]+)\]\s*(.*?)\s*$")
+KILDE_RE = re.compile(r"^\s*-\s*\[@([A-Za-z0-9_-]+)\]\s*(.*)$")
 TABLE_SEP_RE = re.compile(r"^:?-+:?$")
 UNCLOSED_FENCE_MSG = "Kodeblok er ikke lukket. Luk den, ellers kan tjekket ikke læse resten korrekt."
 
@@ -57,6 +57,12 @@ class Workspace:
     status_text: str
 
 
+def _unquote(value: str) -> str:
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1].strip()
+    return value
+
+
 def parse_header(text: str) -> Dict[str, str]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
@@ -69,7 +75,7 @@ def parse_header(text: str) -> Dict[str, str]:
             key, _, value = line.partition(":")
             key = key.strip()
             if key:
-                header[key] = value.strip()
+                header[key] = _unquote(value.strip())
     return {}
 
 
@@ -149,7 +155,7 @@ def parse_kilder(text: str) -> Dict[str, str]:
     for line in text.splitlines():
         m = KILDE_RE.match(line)
         if m:
-            entries[m.group(1)] = m.group(2)
+            entries[m.group(1)] = m.group(2).strip()
     return entries
 
 
@@ -188,15 +194,38 @@ def _read_text(path: Path, name: str) -> Optional[str]:
 
 def load_workspace(path: Path, cwd: Path) -> Workspace:
     path = Path(path)
-    if os.path.islink(path):
-        raise WorkspaceError("Arbejdsmappen må ikke være et symlink.")
+    cwd_resolved = Path(cwd).resolve(strict=True)
+    rel: Optional[Path] = None
+    bases = [Path(os.path.normpath(str(cwd))), cwd_resolved]
+    for base in bases:
+        candidate = Path(os.path.normpath(str(path if path.is_absolute() else base / path)))
+        try:
+            rel = candidate.relative_to(base)
+            break
+        except ValueError:
+            pass
+        # Absolut sti via en symlinket forfader over cwd (fx /var -> /private/var på macOS).
+        for anc in candidate.parents:
+            if os.path.realpath(anc) == str(cwd_resolved):
+                rel = candidate.relative_to(anc)
+                break
+        if rel is not None:
+            break
+    if rel is None:
+        raise WorkspaceError("Arbejdsmappen skal ligge under den aktuelle mappe.")
+    if rel == Path("."):
+        raise WorkspaceError("Arbejdsmappen må ikke være den aktuelle mappe.")
+    current = cwd_resolved
+    for part in rel.parts:
+        current = current / part
+        if os.path.islink(current):
+            raise WorkspaceError("Arbejdsmappen er eller indeholder et symlink.")
     try:
-        resolved = path.resolve(strict=True)
+        resolved = current.resolve(strict=True)
     except (FileNotFoundError, RuntimeError):
         raise WorkspaceError(f"Arbejdsmappen findes ikke: {path}")
     if not resolved.is_dir():
         raise WorkspaceError(f"Arbejdsmappen er ikke en mappe: {path}")
-    cwd_resolved = Path(cwd).resolve(strict=True)
     if not _is_within(resolved, cwd_resolved):
         raise WorkspaceError("Arbejdsmappen skal ligge under den aktuelle mappe.")
 
@@ -247,11 +276,11 @@ def rule_e07(ws: Workspace, final: bool) -> List[Finding]:
     return findings
 
 
-HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
-CAPTION_RE = re.compile(r"^\s*(Tabel|Figur)\s+(\d+)\s*:", re.IGNORECASE)
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+CAPTION_RE = re.compile(r"^\s*[*_]*(Tabel|Figur)\s+(\d+(?:\.\d+)*)[*_]*\s*:", re.IGNORECASE)
+NUMBERED_RE = re.compile(r"^\d+(?:\.\d+)*\.?\s+")
 MARKER_ID_RE = re.compile(r"<!--\s*(F\d+)\s*-->")
-COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-CITE_RE = re.compile(r"\[(@[^\]\n]*)\]")
+CITE_RE = re.compile(r"\[(@[^\[\]\n]*)\]")
 CITE_KEY_RE = re.compile(r"@([A-Za-z0-9_-]+)")
 NUMBER_RE = re.compile(
     r"(?<!\w)(?<!\d[.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?:(\s?%))?(?!\w)"
@@ -261,6 +290,11 @@ MONTHS = (
     "|jan|feb|mar|apr|jun|jul|aug|sept|sep|okt|nov|dec"
 )
 E02_EXCLUDE_RES = [
+    re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE),
+    re.compile(r"§+\s*\d+[a-z]?"),
+    re.compile(r"\b(?:stk|nr)\.\s*\d+", re.IGNORECASE),
+    re.compile(r"\b[A-Za-zÆØÅæøå]+-\d+\b"),
+    re.compile(r"\b\d{1,2}\.[ \t]+(?=[a-zæøå])"),
     re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})\b"),
     re.compile(r"\bkl\.?\s*\d{1,2}[.:]\d{2}\b", re.IGNORECASE),
     re.compile(r"\b(?:19|20)\d\d\s*[/–-]\s*(?:(?:19|20)\d\d|\d\d)\b"),
@@ -302,7 +336,7 @@ def _headings(stripped: str) -> List[Tuple[int, int, str]]:
     for i, line in enumerate(stripped.splitlines(), start=1):
         m = HEADING_RE.match(line)
         if m:
-            result.append((i, len(m.group(1)), m.group(2).strip()))
+            result.append((i, len(m.group(1)), m.group(2).rstrip().rstrip("#").strip()))
     return result
 
 
@@ -336,12 +370,19 @@ def _body_text(stripped: str) -> str:
     return "\n".join(lines)
 
 
+def _norm_heading(text: str) -> str:
+    """Små bogstaver uden omsluttende */_, forudgående afsnitsnummer og afsluttende kolon."""
+    t = text.strip().strip("*_ \t")
+    t = NUMBERED_RE.sub("", t, count=1).strip("*_ \t")
+    return t.rstrip(":").strip().lower()
+
+
 def rule_q04(ws: Workspace, final: bool) -> List[Finding]:
     raw = ws.brief.get("required_sections")
     if raw is None:
         return [Finding("Q04", False, "brief.md", "required_sections mangler i brief.md. Tjek af obligatoriske afsnit er sprunget over.")]
     required = [s.strip() for s in raw.split(";") if s.strip()]
-    present = {h[2].lower() for h in _headings(strip_code(ws.rapport))}
+    present = {_norm_heading(h[2]) for h in _headings(strip_code(ws.rapport))}
     findings = []
     for item in required:
         # "A|B|C": ét af alternativerne skal findes som overskrift.
@@ -392,13 +433,13 @@ def rule_e02(ws: Workspace, final: bool) -> List[Finding]:
         raw = "\n".join(t for _, t in block if not CAPTION_RE.match(t))
         if FACT_MARKER_RE.search(raw):
             continue
-        cleaned = CITE_RE.sub(" ", COMMENT_RE.sub(" ", raw))
+        cleaned = CITE_RE.sub(" ", FACT_MARKER_RE.sub(" ", raw))
         nums = _numbers_in(cleaned)
         if not nums:
             continue
         line = block[0][0]
         for ln, t in block:
-            if _numbers_in(CITE_RE.sub(" ", COMMENT_RE.sub(" ", t))):
+            if _numbers_in(CITE_RE.sub(" ", FACT_MARKER_RE.sub(" ", t))):
                 line = ln
                 break
         if advisory:
@@ -460,7 +501,7 @@ def rule_e05(ws: Workspace, final: bool) -> List[Finding]:
 
 
 def rule_l02(ws: Workspace, final: bool) -> List[Finding]:
-    text = _blank(CITE_RE, _blank(COMMENT_RE, _body_text(strip_code(ws.rapport))))
+    text = _blank(CITE_RE, _blank(FACT_MARKER_RE, _body_text(strip_code(ws.rapport))))
     findings: List[Finding] = []
     seen = set()
     for m in ABBREV_RE.finditer(text):
@@ -479,7 +520,7 @@ def rule_l02(ws: Workspace, final: bool) -> List[Finding]:
 
 
 def _mentions(text: str, kind: str, num: str) -> bool:
-    return re.search(r"\b" + kind + r"\s+" + num + r"\b", text, re.IGNORECASE) is not None
+    return re.search(r"\b" + kind + r"\s+" + re.escape(num) + r"(?!\w|\.\d)", text, re.IGNORECASE) is not None
 
 
 def rule_l04(ws: Workspace, final: bool) -> List[Finding]:
@@ -517,7 +558,7 @@ def rule_l07(ws: Workspace, final: bool) -> List[Finding]:
 def rule_l08(ws: Workspace, final: bool) -> List[Finding]:
     stripped = strip_code(ws.rapport)
     heads = _headings(stripped)
-    appendices = [(ln, lvl, m.group(1)) for ln, lvl, txt in heads if lvl >= 2 for m in [BILAG_HEADING_RE.match(txt)] if m]
+    appendices = [(ln, lvl, m.group(1)) for ln, lvl, txt in heads for m in [BILAG_HEADING_RE.match(txt)] if m]
     if not appendices:
         return []
     total = len(stripped.splitlines())
@@ -541,7 +582,7 @@ def rule_i02(ws: Workspace, final: bool) -> List[Finding]:
         return []
     for line in ws.status_text.splitlines():
         m = HEADING_RE.match(line)
-        if m and m.group(2).strip().lower() == "ai-hjælp":
+        if m and m.group(2).rstrip().rstrip("#").strip().lower() == "ai-hjælp":
             return []
     return [Finding("I02", False, "status.md", "AI-erklæring er sat til ja, men status.md har ingen overskrift «AI-hjælp».")]
 
@@ -578,9 +619,13 @@ def write_tjek(path: Path, section: str) -> None:
 
 
 def _write_tjek(path: Path, section: str) -> None:
-    if os.path.islink(path):
+    try:
+        st_link = os.lstat(path)
+    except FileNotFoundError:
+        st_link = None
+    if st_link is not None and stat.S_ISLNK(st_link.st_mode):
         raise WorkspaceError("tjek.md er et symlink. Det må ikke skrives.")
-    existed = os.path.lexists(path)
+    existed = st_link is not None
     existing = _read_text(path, "tjek.md")
     body = section.rstrip("\n") + "\n"
 
@@ -605,7 +650,7 @@ def _write_tjek(path: Path, section: str) -> None:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
             fh.write(new_text)
         if existed:
-            os.chmod(tmp, stat.S_IMODE(os.stat(path).st_mode))
+            os.chmod(tmp, stat.S_IMODE(st_link.st_mode))
         else:
             os.chmod(tmp, 0o644)
         os.replace(tmp, path)

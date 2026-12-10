@@ -4,7 +4,7 @@ Load when: you create, read, resume or export a workspace, or you need a file fo
 
 ## Folder
 
-Default `rapport/` inside the current working folder (the writer's project folder). Every script call is `cd <project folder> && python3 <skill-folder>/scripts/...` (absolute script path), never from inside the skill folder or from inside the workspace. `check_workspace.py` refuses to run when the current folder holds `status.md` or `brief.md`. The writer may choose another subfolder. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
+Default `rapport/` inside the current working folder (the writer's project folder). Every script call is `cd -- "<project folder>" && python3 "<skill-folder>/scripts/..." "<workspace>"` (absolute script path), never from inside the skill folder or from inside the workspace. `check_workspace.py` refuses to run when the current folder holds `status.md` or `brief.md`. The writer may choose another subfolder; record it in `status.md` `## Beslutninger`. Never use `.` as workspace. Scripts refuse symlinks and folders outside the current working folder.
 
 ## Files and owners
 
@@ -36,7 +36,7 @@ Rules:
 
 **Citation in `rapport.md`**: `[@key]` or `[@key, s. 12]`; several: `[@a; @b]`.
 
-**Captions**: a line starting `Tabel N:` or `Figur N:` (N integer). Appendices: headings `## Bilag N` (any level ≥2) under a level-1 or level-2 heading `Bilag`.
+**Captions**: a line starting `Tabel N:` or `Figur N:` (N integer or `2.1`; bold around the label is fine). Appendices: headings `Bilag N` (any level) under a level-1 or level-2 heading `Bilag`.
 
 **`tjek.md`**: the script owns the section from `## Statisk tjek` up to the next `## ` heading or end of file and replaces only that section; the reviewer owns `## Faglig gennemgang`; the main agent owns `## Sprogkommentarer`. Accepted blocking findings go in `## Kendte huller` in `status.md`, not here. Finding line format: `- [<RULE>] <BLOKERENDE|RÅD> <location>: <Danish message>`. Reviewer findings (not script findings) may add a second indented line `  Fix: <Danish, one concrete step>`.
 
@@ -56,11 +56,11 @@ After the header block: `## Beslutninger`, `## Åbne huller`, `## Opgaver` (`- [
 
 ## Phases
 
-1. `start`: run `python3 <skill-folder>/scripts/check_workspace.py [<workspace>]`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Danisher: ask once per workspace, only if `## Beslutninger` has no `danisher:` line (`danisher-handoff.md`). Look for an existing workspace.
+1. `start` (not for narrow requests, `SKILL.md`): run `cd -- "<project folder>" && python3 "<skill-folder>/scripts/check_workspace.py" "<workspace>"`. The script also runs `check_report.py --selftest`. `IKKE KLAR` → tell the writer in Danish that the skill needs an agentic session with files and a shell (Claude Cowork, Claude Code, OpenCode, Codex or Antigravity), then stop. Danisher: ask once per workspace, only if `## Beslutninger` has no `danisher:` line (`danisher-handoff.md`). Look for an existing workspace.
 2. `interview` (`interview.md`) / `materiale` (material reader, then one gap round) / audit.
 3. `disposition`: build `disposition.md` from the profile (`profiles.md`) and the question. Writer approves.
 4. `udkast`: section by section. Each section writer gets only `brief.md`, its part of `disposition.md` and its fact entries. `coach` or `audit` mode: guidance only, no drafting.
-5. `tjek`: `python3 <skill-folder>/scripts/check_report.py <workspace>`; then fresh reviewer subagent for review rules (`rules.md`).
+5. `tjek`: `cd -- "<project folder>" && python3 "<skill-folder>/scripts/check_report.py" "<workspace>"`; then fresh reviewer subagent for review rules (`rules.md`).
 6. Fix loop: fix (in `coach` or `audit` mode propose, the writer applies), rerun 5. Stop when no blocking finding remains, or the writer accepts the rest as `## Kendte huller` in `status.md`. Run `--final` once before export (see `rules.md` for E05).
 7. `sprog`: danisher or the basic pass in `readability.md` (`danisher-handoff.md`).
 8. `eksport` on request, then `færdig`.

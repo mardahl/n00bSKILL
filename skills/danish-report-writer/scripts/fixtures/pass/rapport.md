@@ -13,7 +13,7 @@ Tabel 1: Udvalgte tal for befolkningen
 | Indbyggere | 5.903.000 <!-- F1 --> |
 | Årlig vækst | 3,5 % <!-- F2 --> |
 
-## Analyse
+## 2. Analyse
 
 Væksten på 3,5 % <!-- F2 --> [@dst2025, s. 4] betyder flere rejser hver dag. Samtidig pendler 12 % <!-- F3 --> af de ansatte langt til arbejde [@trafik2024].
 
