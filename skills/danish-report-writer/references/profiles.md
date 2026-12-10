@@ -6,7 +6,7 @@ How to use: pick the profile id from `brief.md`. Local rules from the school, in
 
 Rules: `Q04` (required sections present) is blocking for every profile. `L01` (main answer first in a summary) is blocking for workplace profiles only. `L05` (headings state the point) is advisory for workplace profiles only. All other rules follow the rule table in `SKILL.md`.
 
-`required_sections` format: semicolon-separated heading texts, checked case-insensitively by the script. If the local heading differs (`Sammenfatning`, `Ledelsesresumé`, `Abstract`, `Kildefortegnelse`), replace the default in `brief.md`.
+`required_sections` format: semicolon-separated items, checked case-insensitively by the script. Inside one item, `|` separates alternative heading names; any one present satisfies the item (e.g. `Resumé|Abstract|Sammenfatning;Litteraturliste|Kildefortegnelse`). Where the defaults below use alternatives, edit them in `brief.md` if the local heading is named differently.
 
 ## Overview
 
@@ -70,7 +70,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Length: 15–20 `normalsider` of 2400 characters incl. spaces; the summary counts, front page, contents, notes, reference list, figures and tables do not; appendices are not assessed (P1). Some subjects (e.g. maths, physics) may use a page count instead (P1).
 - Citation: precise enough for the reader to find the source; the system may differ by school and subject; be consistent (P1).
 - Missing summary is a defect in the overall assessment (P1). Answer the assignment text (`opgaveformulering`) given by the school (P1).
-- `required_sections`: Resumé; Indholdsfortegnelse; Litteraturliste
+- `required_sections`: Resumé|Abstract; Indholdsfortegnelse; Litteraturliste|Kildefortegnelse
 - Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`, `I01` in coach mode.
 - Sources: P1.
 
@@ -81,7 +81,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - First: assignment text and `resumé`; the summary sits before contents and introduction (P2).
 - Length (hhx): 15–20 `normalsider` of 2400 characters; front page, contents, notes, reference list, figures and appendices excluded (P2).
 - Citation: `tjek lokale formalia`; P2 only requires references and a reference list.
-- `required_sections`: Resumé; Indholdsfortegnelse; Indledning; Metodeovervejelser; Konklusion; Litteraturliste
+- `required_sections`: Resumé|Abstract; Indholdsfortegnelse; Indledning; Metodeovervejelser; Konklusion; Litteraturliste|Kildefortegnelse
 - Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
 - Sources: P2.
 
@@ -112,9 +112,9 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - Typical reader: supervisor and external `censor`.
 - Section order: standard elements (P6): `Abstract`, `Indledning`, `Problemformulering`, `Metode`, `Redegørelse og teori`, `Analyse`, `Diskussion`, `Konklusion`, `Perspektivering`; order and names vary by subject (IMRAD in natural science).
 - First: `tjek lokale formalia`; sampled programmes require a summary (P8, P9, P10).
-- Length varies. Examples: max 25 `normalsider` excl. appendices, summary and reference list (P8, psychology AU); 25–30 `normalsider` for one student (P9, AAU); max 80 pages (P11, CBS); DTU: agreed with main supervisor (P10). Use `tjek lokale formalia`.
+- Length varies. Examples: max 25 `normalsider` of 2400 characters per student, excl. appendices, summary and reference list; two students 37.5 (P8, psychology AU); 25–30 `normalsider` for one student (P9, AAU); CBS example: 40 `normalsider` for 1 student, up to 80 for 4–5, summary of 1–3 pages counts toward the limit, plus a separate 1–4 page management report (P11); DTU: agreed with main supervisor (P10). Use `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`.
-- `required_sections`: Resumé. All sampled programmes require a summary; DTU and AAU require it in English (P9, P10), so rename to `Abstract` where that is the local heading.
+- `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé. All sampled programmes require a summary; DTU and AAU require it in English (P9, P10).
 - Blocking: `Q01`–`Q04`, `E01`–`E05`, `L04`, `L08`.
 - Sources: P6, P8, P9, P10, P11.
 
@@ -149,7 +149,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - First: `Resumé` then `Indstilling`.
 - Length: ideal 1–2 pages, max 3; move the rest to appendices (P13).
 - Citation: appendices numbered and named (`Bilag 1: …`); other sources `tjek lokale formalia`.
-- `required_sections`: Resumé; Indstilling
+- `required_sections`: Resumé|Sammenfatning; Indstilling
 - Blocking: `L01`, `Q03`, `E01`–`E05`, `L08`. Advisory: `L05`.
 - Sources: P13.
 
@@ -160,7 +160,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - First: short summary with assignment (`opdrag`), purpose, method choice and results; keep it as short as possible (P15). Public examples place a management summary in chapter 1 (P16).
 - Length: `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`.
-- `required_sections`: Resumé. Local names such as `Ledelsesresumé` or `Sammenfatning` replace it.
+- `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé
 - Blocking: `L01`, `Q03`, `E01`–`E05`. Advisory: `L05`.
 - Sources: P15, P16.
 
@@ -171,7 +171,7 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - First: executive summary (`Resumé`).
 - Length: `tjek lokale formalia`.
 - Citation: normally none; internal documents named in text.
-- `required_sections`: Resumé. Local name may be `Executive summary` or `Overordnet status`.
+- `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé|Executive summary|Overordnet status
 - Blocking: `L01`, `E01`, `E02`, `Q03`. Advisory: `L05`.
 - Sources: P18.
 
@@ -182,6 +182,6 @@ Rules: `Q04` (required sections present) is blocking for every profile. `L01` (m
 - First: `Sammenfatning` with conclusions and recommendations.
 - Length: `tjek lokale formalia`.
 - Citation: `tjek lokale formalia`; default APA 7 for workplace if nothing is given, stated as assumption.
-- `required_sections`: Sammenfatning. Rename to the commissioner's heading (`Resumé`, `Ledelsesresumé`).
+- `required_sections`: Resumé|Abstract|Sammenfatning|Ledelsesresumé
 - Blocking: `L01`, `Q03`, `E01`–`E05`. Advisory: `L05`.
 - Sources: P17, P15, P16.

@@ -342,11 +342,15 @@ def rule_q04(ws: Workspace, final: bool) -> List[Finding]:
         return [Finding("Q04", False, "brief.md", "required_sections mangler i brief.md. Tjek af obligatoriske afsnit er sprunget over.")]
     required = [s.strip() for s in raw.split(";") if s.strip()]
     present = {h[2].lower() for h in _headings(strip_code(ws.rapport))}
-    return [
-        Finding("Q04", True, "rapport.md", f"Obligatorisk afsnit mangler: {name}.")
-        for name in required
-        if name.lower() not in present
-    ]
+    findings = []
+    for item in required:
+        # "A|B|C": ét af alternativerne skal findes som overskrift.
+        alts = [a.strip() for a in item.split("|") if a.strip()]
+        if not alts or any(a.lower() in present for a in alts):
+            continue
+        label = " | ".join(alts) if len(alts) > 1 else alts[0]
+        findings.append(Finding("Q04", True, "rapport.md", f"Obligatorisk afsnit mangler: {label}."))
+    return findings
 
 
 def rule_e01(ws: Workspace, final: bool) -> List[Finding]:

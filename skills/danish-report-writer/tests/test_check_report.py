@@ -289,6 +289,18 @@ class RuleQ04Tests(unittest.TestCase):
         ws = ws_of("### baggrund\n", brief={"required_sections": "Baggrund"})
         self.assertEqual(cr.rule_q04(ws, False), [])
 
+    def test_q04_alternatives_any_matches(self):
+        ws = ws_of("## Abstract\n\n## Kildefortegnelse\n", brief={"required_sections": "Resumé|Abstract|Sammenfatning; Litteraturliste|Kildefortegnelse"})
+        self.assertEqual(cr.rule_q04(ws, False), [])
+
+    def test_q04_alternatives_none_matches_blocks(self):
+        ws = ws_of("## Baggrund\n", brief={"required_sections": "Resumé|Abstract|Sammenfatning"})
+        findings = cr.rule_q04(ws, False)
+        self.assertEqual(len(findings), 1)
+        self.assertTrue(findings[0].blocking)
+        for alt in ("Resumé", "Abstract", "Sammenfatning"):
+            self.assertIn(alt, findings[0].message)
+
     def test_q04_missing_key_is_advice(self):
         findings = cr.rule_q04(ws_of("# T\n", brief={}), False)
         self.assertEqual(len(findings), 1)
