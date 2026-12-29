@@ -1,0 +1,9 @@
+id = "local-llm-turbo"
+name = "Local LLM Turbo"
+version = "2.0.0"
+contract = "1.21"
+description = "Local LLM steering, adaptive reasoning control, compaction, and token savings"
+capabilities = ["server-write"]
+
+[[stores]]
+name = "delivery"

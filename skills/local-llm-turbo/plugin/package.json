@@ -1,0 +1,1 @@
+{"name":"local-llm-turbo","type":"module","exports":{".":"./index.js","./gui-experimental":"./gui/plugin.toml"}}
