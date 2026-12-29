@@ -76,10 +76,6 @@ After an interrupt, the plugin sends a continuation prompt and reduces or disabl
 
 ## Changelog
 
-- **2.0.0:** First release in n00bSKILL. Bundles the plugin at its own version 2.0.0: local LLM steering (`steer`, `steer-now`), adaptive reasoning control, context compaction, token-savings tracking (`turbo_stats`), background task management (`shell_task`), and an experimental GUI variant. The version number follows the plugin, not the repo item, so it matches what `update-from-panda` syncs from Panda.
-
-## Attribution
-
-- The plugin is built from the TypeScript plugin sources published from Mac Studio Panda and synced to machines with the `update-from-panda` skill. This folder holds a snapshot of that build; the live version comes from Panda.
+- **2.0.0:** First release in n00bSKILL. Bundles the plugin at its own version 2.0.0: local LLM steering (`steer`, `steer-now`), adaptive reasoning control, context compaction, token-savings tracking (`turbo_stats`), background task management (`shell_task`), and an experimental GUI variant.
 
 Licence: skill text CC BY-SA 4.0, plugin code MIT. See [`LICENSE.txt`](LICENSE.txt) for the terms and how to credit this skill.
