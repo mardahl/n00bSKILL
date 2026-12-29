@@ -13,6 +13,7 @@ Skills for AI agents. Most of them are about writing, in Danish and in English. 
 | [`self-contained-output`](skills/self-contained-output/) | Removes leftover chat references from files that have to stand on their own, so scripts, READMEs, configs, and UI copy make sense to someone who never saw the conversation. |
 | [`ocdhandoff`](skills/ocdhandoff/) | Hands a long conversation off to a fresh OpenCode session instead of letting it be compacted. For OpenCode Desktop only; ships with a companion plugin that opens the new session as a background tab and asks the model to offer a handoff when the context grows large. |
 | [`pnp-powershell-expert`](skills/pnp-powershell-expert/) | Helps write and debug PnP.PowerShell scripts for SharePoint Online. It covers the traps that fail silently or give misleading errors: `ReadOnlyEnforced` fields, video thumbnails, playlist lists, `Invoke-PnPSPRestMethod`, subweb scope, SPFx deploys, and link rewriting. |
+| [`humor-writing`](skills/humor-writing/) | Writes, revises, diagnoses, and localizes humor for any topic, voice, and audience: jokes, captions, comic dialogue, sketches, stand-up, satire. It builds original premises from comic mechanisms, edits for surprise and delivery, and won't add humor unless asked. |
 
 ## Repo layout
 

@@ -1,0 +1,21 @@
+humor-writing
+Copyright (c) 2026 Michael Mardahl
+Source: https://github.com/mardahl/n00bSKILL/tree/main/skills/humor-writing
+
+SKILL TEXT: CC BY-SA 4.0
+
+The text of this skill (SKILL.md, README and worked examples) is licensed
+under the Creative Commons Attribution-ShareAlike 4.0 International License:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+You may copy, change and republish it, including commercially, if you:
+  1. credit the author and link to the source,
+  2. say whether you changed it, and
+  3. publish your version under CC BY-SA 4.0.
+
+Credit line:
+  Based on humor-writing by Michael Mardahl, https://github.com/mardahl/n00bSKILL,
+  licensed under CC BY-SA 4.0. Changes: <what you changed>.
+
+The skill cites one research paper (see Attribution in README.md). The paper
+is linked, not copied; its own licence terms apply to the paper itself.
